@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AR Counter-Strike</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    body {
+      background: #000;
+      color: #0f0;
+      font-family: monospace;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+    /* Kamera ekrani */
+    #camera {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+    /* O'yin interfeysi (HUD) */
+    #hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+    /* Yuqori panel: HP va Patron */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 20px;
+      font-size: 22px;
+      font-weight: bold;
+      text-shadow: 2px 2px 4px #000;
+    }
+    .hp-box { color: #ff4444; }
+    .ammo-box { color: #ffbb33; }
+
+    /* O'rtadagi pritsel (Crosshair) */
+    #crosshair {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      transition: transform 0.08s ease;
+    }
+    .ch-line {
+      position: absolute;
+      background: #00ff00;
+      box-shadow: 0 0 4px #000;
+    }
+    .ch-top { width: 2px; height: 12px; top: 0; left: 19px; }
+    .ch-bottom { width: 2px; height: 12px; bottom: 0; left: 19px; }
+    .ch-left { width: 12px; height: 2px; left: 0; top: 19px; }
+    .ch-right { width: 12px; height: 2px; right: 0; top: 19px; }
+    .ch-dot {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: red;
+      border-radius: 50%;
+      top: 18px;
+      left: 18px;
+    }
+
+    /* Otish paytidagi chaqnash (Muzzle Flash) */
+    #flash {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 220, 100, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 3;
+      transition: opacity 0.05s;
+    }
+
+    /* Boshqaruv tugmalari */
+    .controls {
+      position: fixed;
+      bottom: 25px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 25px;
+      z-index: 4;
+      pointer-events: auto;
+    }
+    .btn {
+      border: 2px solid rgba(255,255,255,0.6);
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.5);
+      color: white;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+    .btn:active {
+      transform: scale(0.92);
+      background: rgba(255, 60, 60, 0.7);
+    }
+    #reload-btn {
+      width: 75px;
+      height: 75px;
+      font-size: 14px;
+      color: #ffbb33;
+      border-color: #ffbb33;
+    }
+    #fire-btn {
+      width: 105px;
+      height: 105px;
+      font-size: 20px;
+      color: #ff4444;
+      border-color: #ff4444;
+    }
+
+    /* Kamera ruxsat ekrani */
+    #start-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #111;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+    #start-btn {
+      margin-top: 20px;
+      padding: 15px 40px;
+      font-size: 20px;
+      background: #00aa00;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    /* Ekran qimirlashi (Recoil) */
+    @keyframes shake {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-4px, 4px); }
+      50% { transform: translate(4px, -4px); }
+      75% { transform: translate(-2px, -2px); }
+      100% { transform: translate(0, 0); }
+    }
+    .shake {
+      animation: shake 0.12s linear;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Kamera -->
+  <video id="camera" autoplay playsinline></video>
+  <div id="flash"></div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="top-bar">
+      <div class="hp-box">❤️ HP: <span id="hp">100</span></div>
+      <div class="ammo-box">🔫 <span id="ammo">30</span> / <span id="reserve">90</span></div>
+    </div>
+
+    <div id="crosshair">
+      <div class="ch-line ch-top"></div>
+      <div class="ch-line ch-bottom"></div>
+      <div class="ch-line ch-left"></div>
+      <div class="ch-line ch-right"></div>
+      <div class="ch-dot"></div>
+    </div>
+  </div>
+
+  <!-- Tugmalar -->
+  <div class="controls">
+    <button id="reload-btn" class="btn">RELOAD</button>
+    <button id="fire-btn" class="btn">OTISH</button>
+  </div>
+
+  <!-- Boshlash ekrani -->
+  <div id="start-screen">
+    <h1 style="color: #0f0; margin-bottom: 10px;">AR COUNTER-STRIKE</h1>
+    <p style="color: #ccc;">O‘yinni boshlash uchun kameraga ruxsat bering</p>
+    <button id="start-btn">BOSHLASH</button>
+  </div>
+
+  <script>
+    const video = document.getElementById('camera');
+    const startScreen = document.getElementById('start-screen');
+    const startBtn = document.getElementById('start-btn');
+    const fireBtn = document.getElementById('fire-btn');
+    const reloadBtn = document.getElementById('reload-btn');
+    const ammoEl = document.getElementById('ammo');
+    const reserveEl = document.getElementById('reserve');
+    const crosshair = document.getElementById('crosshair');
+    const flash = document.getElementById('flash');
+
+    let ammo = 30;
+    let reserve = 90;
+    let isReloading = false;
+    let audioCtx = null;
+
+    // 1. Kamerani ishga tushirish
+    startBtn.addEventListener('click', async () => {
+      try {
+        // Ovoz tizimini ishga tushirish
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        // Orqa kamerani so'rash
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { exact: "environment" } },
+          audio: false
+        });
+        video.srcObject = stream;
+        startScreen.style.display = 'none';
+      } catch (err) {
+        // Agar "exact: environment" ishlamasa, oddiy kamerani ochish
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: "environment" },
+            audio: false
+          });
+          video.srcObject = stream;
+          startScreen.style.display = 'none';
+        } catch (e) {
+          alert("Kamera ochilmadi! HTTPS (GitHub Pages) orqali oching va ruxsat bering.");
+        }
+      }
+    });
+
+    // O'q ovozini yaratish (faylsiz)
+    function playShotSound() {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.12);
+      gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.12);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.12);
+    }
+
+    // Qayta o'qlash ovozi
+    function playReloadSound() {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(600, audioCtx.currentTime + 0.15);
+      gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.3);
+    }
+
+    // 2. Otish funksiyasi
+    fireBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      shoot();
+    });
+    fireBtn.addEventListener('click', shoot);
+
+    function shoot() {
+      if (isReloading) return;
+      if (ammo <= 0) {
+        reload();
+        return;
+      }
+
+      ammo--;
+      ammoEl.textContent = ammo;
+      playShotSound();
+
+      // Telefon vibratsiyasi (agar qo'llab-quvvatlasa)
+      if (navigator.vibrate) navigator.vibrate(40);
+
+      // Chaqnash va pritsel kengayishi
+      flash.style.opacity = 1;
+      crosshair.style.transform = 'translate(-50%, -50%) scale(1.6)';
+      video.classList.remove('shake');
+      void video.offsetWidth; // Animatsiyani qayta boshlash
+      video.classList.add('shake');
+
+      setTimeout(() => {
+        flash.style.opacity = 0;
+        crosshair.style.transform = 'translate(-50%, -50%) scale(1)';
+      }, 70);
+    }
+
+    // 3. Qayta o'qlash (Reload)
+    reloadBtn.addEventListener('click', reload);
+
+    function reload() {
+      if (isReloading || ammo === 30 || reserve <= 0) return;
+      isReloading = true;
+      reloadBtn.textContent = '...';
+      playReloadSound();
+
+      setTimeout(() => {
+        const needed = 30 - ammo;
+        const taken = Math.min(needed, reserve);
+        ammo += taken;
+        reserve -= taken;
+        ammoEl.textContent = ammo;
+        reserveEl.textContent = reserve;
+        reloadBtn.textContent = 'RELOAD';
+        isReloading = false;
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
