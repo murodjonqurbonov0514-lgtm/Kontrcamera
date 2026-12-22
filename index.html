@@ -10,7 +10,7 @@
 
         #camera-feed {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            object-fit: cover; z-index: 1; background: #111;
+            object-fit: cover; z-index: 1; background: #000;
         }
         #fx-layer {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
@@ -121,6 +121,10 @@
             box-shadow: 0 0 8px rgba(255, 50, 0, 0.8);
         }
 
+        #btn-cam {
+            background: #22c55e; color: #000; border: none; padding: 6px 8px;
+            border-radius: 9px; font-weight: bold; font-size: 11px; cursor: pointer;
+        }
         #btn-mode {
             background: #00ccff; color: #000; border: none; padding: 6px 9px;
             border-radius: 9px; font-weight: bold; font-size: 11px; cursor: pointer;
@@ -194,6 +198,7 @@
     <div id="hud-top">
         <div class="hud-badge">🔥 <span id="weapon-name">AK-74</span> | 🎯 <span id="score">0</span></div>
         <div style="display:flex; gap:5px;">
+            <button id="btn-cam" onclick="startCamera()">📷</button>
             <button id="btn-mode" onclick="toggleFireMode()">AUTO</button>
             <button id="btn-code">🔑 KOD</button>
         </div>
@@ -285,4 +290,308 @@
         <button class="w-btn active" id="btn-w-ak74" onclick="selectWeapon('ak74')">🔫 AK-74</button>
         <button class="w-btn locked" id="btn-w-glock" onclick="selectWeapon('glock')">🔒 Glock 17</button>
         <button class="w-btn locked" id="btn-w-m9" onclick="selectWeapon('m9')">🔒 Beretta M9</button>
-        <button class="w-btn locked" id="btn-w-pm" onclick="selectWeapon('pm')">🔒 Makarov</button
+        <button class="w-btn locked" id="btn-w-pm" onclick="selectWeapon('pm')">🔒 Makarov</button>
+        <button class="w-btn locked" id="btn-w-svd" onclick="selectWeapon('svd')">🔒 SVD</button>
+        <button class="w-btn locked" id="btn-w-rpg7" onclick="selectWeapon('rpg7')">🔒 RPG-7</button>
+        <button class="w-btn locked" id="btn-w-grenade" onclick="selectWeapon('grenade')">🔒 Granata</button>
+    </div>
+
+    <button id="btn-fire">OTISH</button>
+
+    <div id="lobby-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>🎮 Kontrcamera 4K</h2>
+            <p style="font-size:12px; color:#aaa; margin-top:4px;">Do'stlar bilan bir xonaga kiring</p>
+            <input type="text" id="player-name" placeholder="Ismingiz (masalan: Murodjon)">
+            <input type="text" id="room-code" placeholder="Xona kodi (masalan: 777)" value="777">
+            <div class="team-select">
+                <button class="team-pick active-blue" id="pick-blue" onclick="pickTeam('blue')">🔵 KO'K</button>
+                <button class="team-pick" id="pick-red" onclick="pickTeam('red')">🔴 QIZIL</button>
+            </div>
+            <button class="full-btn btn-green" onclick="joinRoom()">O'YINNI BOSHLASH</button>
+        </div>
+    </div>
+
+    <div id="code-modal" class="modal-overlay">
+        <div class="modal-box" style="border-color:#ff9900;">
+            <h3>Maxfiy kodni kiriting</h3>
+            <p style="font-size:12px; color:#aaa; margin-top:4px;">Kodlar: <b>GLOCK</b>, <b>M9</b>, <b>PM</b>, <b>SVD</b>, <b>RPG7</b>, <b>GRENADE</b>, <b>ALL</b></p>
+            <input type="text" id="code-input" placeholder="Masalan: ALL" style="text-transform:uppercase;">
+            <div class="modal-btns">
+                <button class="btn-green" id="apply-code">OCHISH</button>
+                <button class="btn-gray" id="close-modal">YOPISH</button>
+            </div>
+            <div id="code-msg"></div>
+        </div>
+    </div>
+
+    <div id="dead-modal" class="modal-overlay">
+        <div class="modal-box" style="border-color:#ff3333;">
+            <h2 style="color:#ff3333;">💀 SIZ MAG'LUB BO'LDINGIZ</h2>
+            <p style="font-size:13px; color:#ccc; margin:10px 0;">Qayta jangga qaytish uchun tugmani bosing</p>
+            <button class="full-btn btn-green" onclick="respawn()">QAYTA TIRILISH</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+    <script>
+        const firebaseConfig = { databaseURL: "https://kontrcamera-default-rtdb.firebaseio.com/" };
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        const video = document.getElementById('camera-feed');
+        let currentStream = null;
+        async function startCamera() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast("Brauzer kamerani qo'llamaydi");
+                return;
+            }
+            if (currentStream) {
+                currentStream.getTracks().forEach(t => t.stop());
+            }
+            try {
+                currentStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: "environment" } },
+                    audio: false
+                });
+                video.srcObject = currentStream;
+                await video.play();
+            } catch (err) {
+                try {
+                    currentStream = await navigator.mediaDevices.getUserMedia({
+                        video: true,
+                        audio: false
+                    });
+                    video.srcObject = currentStream;
+                    await video.play();
+                } catch (e) {
+                    showToast("📷 Kamera ruxsati berilmadi");
+                }
+            }
+        }
+        startCamera();
+
+        const weaponInfo = {
+            ak74:    { name: 'AK-74',      icon: '🔫', anim: 'anim-rifle',   dmg: 18, pts: 10, unlocked: true },
+            glock:   { name: 'Glock 17',   icon: '🔫', anim: 'anim-pistol',  dmg: 15, pts: 12, unlocked: false },
+            m9:      { name: 'Beretta M9', icon: '🔫', anim: 'anim-pistol',  dmg: 15, pts: 12, unlocked: false },
+            pm:      { name: 'Makarov',    icon: '🔫', anim: 'anim-pistol',  dmg: 14, pts: 10, unlocked: false },
+            svd:     { name: 'SVD',        icon: '🎯', anim: 'anim-sniper',  dmg: 65, pts: 45, unlocked: false },
+            rpg7:    { name: 'RPG-7',      icon: '🚀', anim: 'anim-rpg',     dmg: 95, pts: 60, unlocked: false },
+            grenade: { name: 'Granata',    icon: '💣', anim: 'anim-grenade', dmg: 80, pts: 40, unlocked: false }
+        };
+
+        let currentWeapon = 'ak74', autoMode = true, autoTimer = null, score = 0;
+        let myId = 'p_' + Math.random().toString(36).substr(2, 7);
+        let myName = "O'yinchi", myTeam = 'blue', roomCode = '777', myHp = 100;
+        let selectedTargetId = null, roomRef = null;
+
+        function pickTeam(t) {
+            myTeam = t;
+            document.getElementById('pick-blue').className = 'team-pick' + (t === 'blue' ? ' active-blue' : '');
+            document.getElementById('pick-red').className = 'team-pick' + (t === 'red' ? ' active-red' : '');
+        }
+
+        function joinRoom() {
+            myName = document.getElementById('player-name').value.trim() || ('Jangchi-' + Math.floor(Math.random() * 99));
+            roomCode = document.getElementById('room-code').value.trim().toUpperCase() || '777';
+            document.getElementById('lobby-modal').style.display = 'none';
+            initAudio();
+            startCamera();
+
+            roomRef = db.ref('rooms/' + roomCode + '/players');
+            const myRef = roomRef.child(myId);
+            myRef.set({ name: myName, team: myTeam, hp: 100, score: 0 });
+            myRef.onDisconnect().remove();
+
+            roomRef.on('value', snap => {
+                const players = snap.val() || {};
+                const panel = document.getElementById('targets-panel');
+                panel.innerHTML = '<div style="font-size:10px; text-align:right; color:#aaa;">Raqibni belgilang:</div>';
+
+                if (players[myId]) {
+                    const newHp = players[myId].hp;
+                    if (newHp < myHp) {
+                        flashScreen('rgba(255, 0, 0, 0.55)');
+                        if (navigator.vibrate) navigator.vibrate([100, 30, 100]);
+                        showToast(`⚠️ -${myHp - newHp} HP`);
+                    }
+                    myHp = newHp;
+                    updateHpUI();
+                    if (myHp <= 0) { stopAutoFire(); document.getElementById('dead-modal').style.display = 'flex'; }
+                }
+
+                Object.keys(players).forEach(id => {
+                    if (id === myId) return;
+                    const p = players[id];
+                    const btn = document.createElement('button');
+                    btn.className = `target-btn team-${p.team}` + (id === selectedTargetId ? ' selected' : '');
+                    btn.textContent = `${p.team === 'blue' ? '🔵' : '🔴'} ${p.name} (${p.hp} HP)`;
+                    btn.onclick = () => {
+                        selectedTargetId = (selectedTargetId === id) ? null : id;
+                        document.getElementById('crosshair').classList.toggle('locked', !!selectedTargetId);
+                        showToast(selectedTargetId ? `🎯 Nishon: ${p.name}` : 'Nishon bekor qilindi');
+                    };
+                    panel.appendChild(btn);
+                });
+            });
+        }
+
+        function updateHpUI() {
+            document.getElementById('hp-text').textContent = `❤️ Jon: ${Math.max(0, myHp)}/100`;
+            const fill = document.getElementById('hp-fill');
+            fill.style.width = Math.max(0, myHp) + '%';
+            fill.style.background = myHp > 50 ? '#00ff66' : (myHp > 25 ? '#ffaa00' : '#ff2200');
+        }
+
+        function respawn() {
+            myHp = 100; updateHpUI();
+            document.getElementById('dead-modal').style.display = 'none';
+            if (roomRef) roomRef.child(myId).update({ hp: 100 });
+        }
+
+        function showToast(text) {
+            const t = document.getElementById('hit-toast');
+            t.textContent = text; t.style.opacity = '1';
+            setTimeout(() => { t.style.opacity = '0'; }, 900);
+        }
+
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+        function initAudio() {
+            if (!audioCtx) audioCtx = new AudioCtx();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+        function createNoise(dur) {
+            const b = audioCtx.createBuffer(1, audioCtx.sampleRate * dur, audioCtx.sampleRate);
+            const d = b.getChannelData(0);
+            for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+            return b;
+        }
+        function play5DSound(type) {
+            initAudio();
+            const now = audioCtx.currentTime;
+            const n = audioCtx.createBufferSource();
+            const f = audioCtx.createBiquadFilter();
+            const g = audioCtx.createGain();
+            if (type === 'ak74') {
+                n.buffer = createNoise(0.14); f.type = 'bandpass'; f.frequency.value = 1100;
+                g.gain.setValueAtTime(0.9, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.13);
+            } else if (type === 'glock' || type === 'm9' || type === 'pm') {
+                n.buffer = createNoise(0.12); f.type = 'highpass'; f.frequency.value = type === 'glock' ? 1450 : (type === 'm9' ? 1150 : 850);
+                g.gain.setValueAtTime(0.85, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.11);
+            } else if (type === 'svd') {
+                n.buffer = createNoise(0.45); f.type = 'bandpass'; f.frequency.value = 700;
+                g.gain.setValueAtTime(1.2, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.44);
+            } else if (type === 'rpg7') {
+                n.buffer = createNoise(0.9); f.type = 'lowpass'; f.frequency.setValueAtTime(1200, now); f.frequency.exponentialRampToValueAtTime(120, now + 0.85);
+                g.gain.setValueAtTime(0.95, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.88);
+            } else if (type === 'grenade') {
+                setTimeout(() => {
+                    const t = audioCtx.currentTime;
+                    const gn = audioCtx.createBufferSource(); gn.buffer = createNoise(1.0);
+                    const gf = audioCtx.createBiquadFilter(); gf.type = 'lowpass'; gf.frequency.setValueAtTime(550, t); gf.frequency.exponentialRampToValueAtTime(50, t + 0.95);
+                    const gg = audioCtx.createGain(); gg.gain.setValueAtTime(1.2, t); gg.gain.exponentialRampToValueAtTime(0.01, t + 0.98);
+                    gn.connect(gf); gf.connect(gg); gg.connect(audioCtx.destination); gn.start(t);
+                    flashScreen('rgba(255, 130, 0, 0.65)');
+                    if (navigator.vibrate) navigator.vibrate([120, 40, 200]);
+                }, 550);
+                return;
+            }
+            n.connect(f); f.connect(g); g.connect(audioCtx.destination); n.start(now);
+        }
+
+        function flashScreen(color) {
+            const fx = document.getElementById('fx-layer');
+            fx.style.background = color;
+            setTimeout(() => fx.style.background = 'transparent', 90);
+        }
+        function toggleFireMode() {
+            autoMode = !autoMode;
+            const b = document.getElementById('btn-mode');
+            b.textContent = autoMode ? 'AUTO' : 'SEMI';
+            b.style.background = autoMode ? '#00ccff' : '#cccccc';
+        }
+        function selectWeapon(w) {
+            if (!weaponInfo[w].unlocked) {
+                document.getElementById('code-modal').style.display = 'flex';
+                document.getElementById('code-msg').textContent = `${weaponInfo[w].name} ni ochish uchun kod kiriting!`;
+                return;
+            }
+            stopAutoFire(); currentWeapon = w;
+            document.querySelectorAll('.weapon-4k').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.w-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById('svg-' + w).classList.add('active');
+            document.getElementById('btn-w-' + w).classList.add('active');
+            document.getElementById('weapon-name').textContent = weaponInfo[w].name;
+            document.getElementById('btn-mode').style.display = (w === 'ak74') ? 'inline-block' : 'none';
+        }
+        function fireOnce() {
+            if (myHp <= 0) return;
+            initAudio();
+            const info = weaponInfo[currentWeapon];
+            const svg = document.getElementById('svg-' + currentWeapon);
+            const muzzle = document.getElementById('muzzle-flash');
+            svg.classList.remove('anim-rifle', 'anim-pistol', 'anim-sniper', 'anim-rpg', 'anim-grenade');
+            void svg.offsetWidth; svg.classList.add(info.anim);
+            play5DSound(currentWeapon);
+            if (currentWeapon !== 'grenade') {
+                muzzle.style.opacity = '1';
+                setTimeout(() => muzzle.style.opacity = '0', currentWeapon === 'rpg7' ? 160 : 55);
+                flashScreen(currentWeapon === 'rpg7' ? 'rgba(255,100,0,0.4)' : 'rgba(255,220,100,0.22)');
+                if (navigator.vibrate) navigator.vibrate(currentWeapon === 'svd' || currentWeapon === 'rpg7' ? 120 : 35);
+            }
+            if (roomRef && selectedTargetId) {
+                roomRef.child(selectedTargetId).child('hp').transaction(hp => hp === null ? hp : Math.max(0, hp - info.dmg));
+                showToast(`💥 TEGDI! -${info.dmg} HP`);
+            }
+            score += info.pts;
+            document.getElementById('score').textContent = score;
+            if (roomRef) roomRef.child(myId).update({ score: score });
+        }
+        function stopAutoFire() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+        const fireBtn = document.getElementById('btn-fire');
+        fireBtn.addEventListener('pointerdown', (e) => {
+            e.preventDefault(); fireOnce();
+            if (currentWeapon === 'ak74' && autoMode) { stopAutoFire(); autoTimer = setInterval(fireOnce, 115); }
+        });
+        window.addEventListener('pointerup', stopAutoFire);
+        window.addEventListener('pointercancel', stopAutoFire);
+
+        const weaponBox = document.getElementById('weapon-container');
+        window.addEventListener('deviceorientation', (e) => {
+            if (e.gamma !== null && e.beta !== null) {
+                const mx = Math.max(-25, Math.min(25, e.gamma * 0.8));
+                const my = Math.max(-15, Math.min(15, (e.beta - 45) * 0.5));
+                weaponBox.style.transform = `translate3d(${mx}px, ${my}px, 0) rotateY(${-mx * 0.6}deg) rotateX(${my * 0.4}deg)`;
+            }
+        });
+
+        function unlockWeapon(key) {
+            weaponInfo[key].unlocked = true;
+            const b = document.getElementById('btn-w-' + key);
+            b.classList.remove('locked');
+            b.textContent = `${weaponInfo[key].icon} ${weaponInfo[key].name}`;
+        }
+        document.getElementById('btn-code').onclick = () => {
+            document.getElementById('code-modal').style.display = 'flex';
+            document.getElementById('code-msg').textContent = '';
+        };
+        document.getElementById('close-modal').onclick = () => {
+            document.getElementById('code-modal').style.display = 'none';
+        };
+        document.getElementById('apply-code').onclick = () => {
+            const val = document.getElementById('code-input').value.trim().toUpperCase();
+            const msg = document.getElementById('code-msg');
+            const codes = { GLOCK: 'glock', M9: 'm9', PM: 'pm', SVD: 'svd', RPG7: 'rpg7', GRENADE: 'grenade' };
+            if (codes[val]) { unlockWeapon(codes[val]); selectWeapon(codes[val]); msg.textContent = `✅ ${weaponInfo[codes[val]].name} ochildi!`; }
+            else if (val === 'ALL') { Object.keys(codes).forEach(k => unlockWeapon(codes[k])); msg.textContent = '✅ Barcha qurollar ochildi!'; }
+            else { msg.textContent = '❌ Noto‘g‘ri kod!'; return; }
+            document.getElementById('code-input').value = '';
+            setTimeout(() => document.getElementById('code-modal').style.display = 'none', 650);
+        };
+    </script>
+</body>
+</html>
