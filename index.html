@@ -3,206 +3,446 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Kontrcamera 5D AR</title>
+<title>Kontrcamera 5D AR - Cinematic Edition</title>
 <style>
-  * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
-  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: Arial, sans-serif; color: #fff; }
-  #camera { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 1; background: #111; }
-  #flash { position: fixed; inset: 0; pointer-events: none; z-index: 5; background: transparent; transition: background 0.08s; }
-  #muzzle-flash {
-    position: fixed; left: 50%; bottom: 28%; width: 120px; height: 120px;
-    transform: translate(-50%, 50%); border-radius: 50%;
-    background: radial-gradient(circle, rgba(255,255,200,0.95) 0%, rgba(255,140,0,0.7) 45%, rgba(255,0,0,0) 75%);
-    opacity: 0; pointer-events: none; z-index: 6;
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap');
+
+  * { box-sizing: border-box; user-select: none; -webkit-user-select: none; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden; background: #050505;
+    font-family: 'Rajdhani', Arial, sans-serif; color: #fff;
   }
+
+  /* Cinematic Camera & Screen Filters */
+  #camera-container {
+    position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1;
+    overflow: hidden;
+  }
+  #camera {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: contrast(1.2) brightness(0.95) saturate(1.1) sepia(0.05);
+    transition: transform 0.05s ease-out;
+  }
+
+  /* Kinematografik Vignette & Film Grain */
+  #cinematic-overlay {
+    position: fixed; inset: 0; pointer-events: none; z-index: 2;
+    background: 
+      radial-gradient(circle, rgba(0,0,0,0) 40%, rgba(0,0,0,0.65) 85%, rgba(0,0,0,0.9) 100%),
+      repeating-linear-gradient(rgba(18, 16, 16, 0) 0px, rgba(18, 16, 16, 0.08) 1px, rgba(18, 16, 16, 0) 2px);
+    box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.85);
+  }
+
+  /* Hitmarker effect */
+  #hitmarker {
+    position: fixed; left: 50%; top: 50%; width: 40px; height: 40px;
+    transform: translate(-50%, -50%) scale(0.6); z-index: 6; pointer-events: none;
+    opacity: 0; transition: opacity 0.05s;
+  }
+  #hitmarker::before, #hitmarker::after {
+    content: ''; position: absolute; width: 100%; height: 100%;
+    border: 3px solid #ff2a2a; border-radius: 2px;
+  }
+  #hitmarker::before { transform: rotate(45deg); border-left: none; border-right: none; }
+  #hitmarker::after { transform: rotate(-45deg); border-left: none; border-right: none; }
+  #hitmarker.active { opacity: 1; transform: translate(-50%, -50%) scale(1); animation: hitPulse 0.15s ease-out; }
+
+  @keyframes hitPulse {
+    0% { transform: translate(-50%, -50%) scale(0.7); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.1); }
+    100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+  }
+
+  /* Flash & Muzzle Effects */
+  #flash { position: fixed; inset: 0; pointer-events: none; z-index: 5; background: transparent; transition: background 0.05s; }
+  
+  #muzzle-flash {
+    position: fixed; left: 50%; bottom: 32%; width: 160px; height: 160px;
+    transform: translate(-50%, 50%) scale(0.5); border-radius: 50%;
+    background: radial-gradient(circle, #fff 0%, #ffdf6d 25%, #ff5500 55%, rgba(255,0,0,0) 75%);
+    filter: blur(4px) drop-shadow(0 0 30px #ff5500);
+    opacity: 0; pointer-events: none; z-index: 7;
+  }
+
+  /* Taktik crosshair */
   #crosshair {
-    position: fixed; left: 50%; top: 50%; width: 44px; height: 44px;
+    position: fixed; left: 50%; top: 50%; width: 50px; height: 50px;
     transform: translate(-50%, -50%); z-index: 4; pointer-events: none;
   }
-  #crosshair::before, #crosshair::after { content: ''; position: absolute; background: rgba(0,255,100,0.9); }
-  #crosshair::before { left: 50%; top: 0; width: 2px; height: 100%; transform: translateX(-50%); }
-  #crosshair::after { top: 50%; left: 0; height: 2px; width: 100%; transform: translateY(-50%); }
+  #crosshair .circle {
+    position: absolute; inset: 8px; border: 1.5px solid rgba(0, 255, 128, 0.4);
+    border-radius: 50%;
+  }
+  #crosshair .line { position: absolute; background: rgba(0, 255, 128, 0.95); box-shadow: 0 0 5px rgba(0, 255, 128, 0.8); }
+  #crosshair .top { left: 50%; top: 0; width: 2px; height: 10px; transform: translateX(-50%); }
+  #crosshair .bottom { left: 50%; bottom: 0; width: 2px; height: 10px; transform: translateX(-50%); }
+  #crosshair .left { top: 50%; left: 0; height: 2px; width: 10px; transform: translateY(-50%); }
+  #crosshair .right { top: 50%; right: 0; height: 2px; width: 10px; transform: translateY(-50%); }
   #crosshair .dot {
-    position: absolute; left: 50%; top: 50%; width: 6px; height: 6px;
-    background: #ff2e2e; border-radius: 50%; transform: translate(-50%, -50%);
+    position: absolute; left: 50%; top: 50%; width: 5px; height: 5px;
+    background: #ff3333; border-radius: 50%; transform: translate(-50%, -50%);
+    box-shadow: 0 0 6px #ff3333;
   }
 
+  /* Scope Snayper durbini (SVD uchun) */
+  #sniper-scope {
+    position: fixed; inset: 0; z-index: 8; pointer-events: none;
+    background: radial-gradient(circle at center, transparent 32%, rgba(0,0,0,0.95) 35%, #000 50%);
+    display: none; align-items: center; justify-content: center;
+  }
+  #sniper-scope::before {
+    content: ''; position: absolute; width: 100%; height: 1px; background: rgba(255,0,0,0.6);
+  }
+  #sniper-scope::after {
+    content: ''; position: absolute; height: 100%; width: 1px; background: rgba(255,0,0,0.6);
+  }
+
+  /* Yuqori Taktik HUD */
   #hud-top {
-    position: fixed; top: 8px; left: 8px; right: 8px; z-index: 10;
-    display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; pointer-events: none;
+    position: fixed; top: 12px; left: 12px; right: 12px; z-index: 10;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; pointer-events: none;
   }
-  .hud-box {
-    background: rgba(0,0,0,0.65); border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 10px; padding: 6px 10px; font-size: 12px; pointer-events: auto;
+  .hud-card {
+    background: rgba(10, 15, 20, 0.75);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 255, 128, 0.25);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6), inset 0 0 10px rgba(0, 255, 128, 0.1);
+    border-radius: 8px; padding: 10px 14px; pointer-events: auto;
+    font-family: 'Orbitron', sans-serif; text-transform: uppercase;
   }
-  #hp-bar-wrap { width: 110px; height: 10px; background: #333; border-radius: 5px; overflow: hidden; margin-top: 3px; }
-  #hp-bar { width: 100%; height: 100%; background: linear-gradient(90deg, #00e676, #ffea00, #ff1744); transition: width 0.2s; }
+  .hud-title { font-size: 10px; color: #00ff80; letter-spacing: 1.5px; font-weight: bold; margin-bottom: 3px; }
+  .hud-val { font-size: 16px; font-weight: 900; color: #fff; }
+  
+  #hp-bar-wrap {
+    width: 130px; height: 6px; background: rgba(255,255,255,0.1);
+    border-radius: 3px; overflow: hidden; margin-top: 5px;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  #hp-bar { width: 100%; height: 100%; background: linear-gradient(90deg, #00ff80, #ffea00, #ff2a2a); transition: width 0.2s; }
 
+  /* Onlayn Raqiblar Ro‘yxati */
   #players-panel {
-    position: fixed; top: 68px; left: 8px; z-index: 10;
-    background: rgba(0,0,0,0.65); border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 10px; padding: 6px; max-width: 170px; max-height: 150px; overflow-y: auto; font-size: 12px;
+    position: fixed; top: 82px; left: 12px; z-index: 10;
+    background: rgba(10, 15, 20, 0.75); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 60, 60, 0.25); border-radius: 8px;
+    padding: 8px; max-width: 180px; max-height: 160px; overflow-y: auto; pointer-events: auto;
   }
+  .panel-header { font-size: 11px; font-weight: bold; color: #ff5252; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 1px; }
   .player-btn {
-    display: block; width: 100%; text-align: left; margin-top: 4px; padding: 4px 6px;
-    border-radius: 6px; border: 1px solid #444; background: #1e1e1e; color: #fff; font-size: 11px;
+    display: block; width: 100%; text-align: left; margin-top: 4px; padding: 6px 8px;
+    border-radius: 5px; border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(20, 25, 30, 0.85); color: #ccc; font-size: 11px; font-family: 'Rajdhani', sans-serif;
+    transition: all 0.2s;
   }
-  .player-btn.selected { border-color: #ff3b30; background: rgba(255,59,48,0.35); }
+  .player-btn.selected {
+    border-color: #ff3b30; background: rgba(255, 59, 48, 0.25); color: #fff;
+    box-shadow: 0 0 10px rgba(255, 59, 48, 0.3);
+  }
 
+  /* Qurol Sahnasi (FPS Birinchi shaxs ko‘rinishi) */
   #weapon-stage {
-    position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%);
-    width: min(92vw, 420px); height: 220px; z-index: 4; pointer-events: none;
+    position: fixed; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: min(100vw, 520px); height: 280px; z-index: 4; pointer-events: none;
     display: flex; align-items: flex-end; justify-content: center;
   }
-  .weapon-svg { width: 100%; height: 100%; display: none; filter: drop-shadow(0 12px 18px rgba(0,0,0,0.85)); }
+  .weapon-svg {
+    width: 100%; height: 100%; display: none;
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,0.95)) contrast(1.1) brightness(0.95);
+    transform-origin: bottom right;
+  }
   .weapon-svg.active { display: block; }
 
-  .anim-rifle { animation: recoilRifle 0.11s ease-out; }
-  .anim-pistol { animation: recoilPistol 0.12s ease-out; }
-  .anim-sniper { animation: recoilSniper 0.28s ease-out; }
-  .anim-rpg { animation: recoilRpg 0.35s ease-out; }
-  .anim-grenade { animation: throwGrenade 0.35s ease-out; }
+  /* Recoil animatsiyalari */
+  .anim-rifle { animation: recoilRifle 0.12s ease-out; }
+  .anim-pistol { animation: recoilPistol 0.13s ease-out; }
+  .anim-sniper { animation: recoilSniper 0.3s ease-out; }
+  .anim-rpg { animation: recoilRpg 0.4s ease-out; }
+  .anim-grenade { animation: throwGrenade 0.4s ease-out; }
 
-  @keyframes recoilRifle { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(18px) scale(1.06); } 100% { transform: translateY(0) scale(1); } }
-  @keyframes recoilPistol { 0% { transform: translateY(0); } 40% { transform: translateY(22px) rotate(-3deg); } 100% { transform: translateY(0); } }
-  @keyframes recoilSniper { 0% { transform: translateY(0) scale(1); } 30% { transform: translateY(32px) scale(1.1); } 100% { transform: translateY(0) scale(1); } }
-  @keyframes recoilRpg { 0% { transform: translateY(0); } 25% { transform: translateY(40px) scale(1.12); } 100% { transform: translateY(0); } }
-  @keyframes throwGrenade { 0% { transform: translateY(0); } 50% { transform: translateY(-45px) scale(0.8); opacity: 0.4; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+  @keyframes recoilRifle {
+    0% { transform: translateY(0) rotate(0deg) scale(1); }
+    35% { transform: translateY(22px) translateX(6px) rotate(-1.5deg) scale(1.04); }
+    100% { transform: translateY(0) rotate(0deg) scale(1); }
+  }
+  @keyframes recoilPistol {
+    0% { transform: translateY(0) rotate(0deg); }
+    35% { transform: translateY(28px) rotate(-4deg) scale(1.05); }
+    100% { transform: translateY(0) rotate(0deg); }
+  }
+  @keyframes recoilSniper {
+    0% { transform: translateY(0) scale(1); }
+    25% { transform: translateY(42px) translateX(12px) rotate(-3deg) scale(1.08); }
+    100% { transform: translateY(0) scale(1); }
+  }
+  @keyframes recoilRpg {
+    0% { transform: translateY(0); }
+    25% { transform: translateY(50px) rotate(-2deg) scale(1.1); }
+    100% { transform: translateY(0); }
+  }
+  @keyframes throwGrenade {
+    0% { transform: translateY(0); }
+    40% { transform: translateY(-60px) rotate(15deg) scale(0.7); opacity: 0.3; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
+  }
 
-  #hud-bottom {
-    position: fixed; bottom: 12px; left: 10px; right: 10px; z-index: 12;
-    display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none;
+  /* Kamera Silkinişi (Screen Shake) */
+  .shake { animation: screenShake 0.15s ease-out; }
+  @keyframes screenShake {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    20% { transform: translate(-4px, 5px) rotate(-0.5deg); }
+    40% { transform: translate(3px, -4px) rotate(0.5deg); }
+    60% { transform: translate(-2px, 3px) rotate(-0.2deg); }
+    80% { transform: translate(2px, -2px) rotate(0.2deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
   }
-  .btn-col { display: flex; flex-direction: column; gap: 6px; pointer-events: auto; }
-  button.ctrl {
-    padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.25);
-    background: rgba(20,20,20,0.8); color: #fff; font-weight: bold; font-size: 12px;
-  }
-  #btn-fire {
-    width: 86px; height: 86px; border-radius: 50%; border: 3px solid #ff5252;
-    background: rgba(220,20,20,0.75); color: #fff; font-size: 15px; font-weight: bold;
-    pointer-events: auto; box-shadow: 0 0 20px rgba(255,0,0,0.5);
-  }
-  #btn-fire:active { transform: scale(0.92); background: rgba(255,0,0,0.95); }
 
-  #overlay {
-    position: fixed; inset: 0; z-index: 99; background: rgba(0,0,0,0.94);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center;
-  }
-  #overlay input {
-    width: 240px; padding: 12px; margin: 6px 0; border-radius: 8px;
-    border: 1px solid #555; background: #1a1a1a; color: #fff; font-size: 15px; text-align: center;
-  }
-  #btn-start {
-    margin-top: 12px; padding: 14px 30px; border-radius: 10px; border: none;
-    background: #00c853; color: #000; font-weight: bold; font-size: 16px; cursor: pointer;
-  }
-  #dead-screen {
-    display: none; position: fixed; inset: 0; z-index: 25; background: rgba(140,0,0,0.75);
-    flex-direction: column; align-items: center; justify-content: center; text-align: center;
-  }
+  /* Yuqori Qurol Tablari */
   #weapon-bar {
-    position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 15;
-    display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; max-width: 55vw;
+    position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 15;
+    display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; max-width: 55vw;
   }
   .w-tab {
-    padding: 4px 7px; font-size: 10px; border-radius: 6px; border: 1px solid #555;
-    background: rgba(0,0,0,0.75); color: #ccc;
+    padding: 6px 10px; font-size: 11px; font-family: 'Orbitron', sans-serif;
+    border-radius: 6px; border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(10,15,20,0.85); color: #aaa; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s;
   }
-  .w-tab.active { border-color: #00e676; color: #00e676; font-weight: bold; }
+  .w-tab.active {
+    border-color: #00ff80; color: #00ff80; font-weight: bold;
+    box-shadow: 0 0 12px rgba(0, 255, 128, 0.4);
+    background: rgba(0, 255, 128, 0.15);
+  }
+
+  /* Pastki boshqaruv paneli */
+  #hud-bottom {
+    position: fixed; bottom: 16px; left: 16px; right: 16px; z-index: 12;
+    display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none;
+  }
+  .btn-col { display: flex; flex-direction: column; gap: 8px; pointer-events: auto; }
+  button.ctrl {
+    padding: 10px 16px; border-radius: 8px; border: 1px solid rgba(0, 255, 128, 0.3);
+    background: rgba(10, 15, 20, 0.85); color: #00ff80; font-family: 'Orbitron', sans-serif;
+    font-weight: bold; font-size: 11px; letter-spacing: 1px; cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5); transition: all 0.15s;
+  }
+  button.ctrl:active { background: rgba(0, 255, 128, 0.25); transform: scale(0.95); }
+
+  #btn-fire {
+    width: 90px; height: 90px; border-radius: 50%; border: 3px solid #ff3b30;
+    background: radial-gradient(circle, #ff3b30 0%, #990000 100%);
+    color: #fff; font-family: 'Orbitron', sans-serif; font-size: 16px; font-weight: 900;
+    pointer-events: auto; box-shadow: 0 0 25px rgba(255, 59, 48, 0.6), inset 0 0 15px rgba(255,255,255,0.3);
+    cursor: pointer; text-transform: uppercase; letter-spacing: 1px;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.08s;
+  }
+  #btn-fire:active { transform: scale(0.9); background: #ff1e11; box-shadow: 0 0 35px rgba(255, 30, 17, 0.8); }
+
+  /* Kirish ekrani (Overlay) */
+  #overlay {
+    position: fixed; inset: 0; z-index: 99; background: radial-gradient(circle at center, #0a1118 0%, #030508 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center;
+    font-family: 'Orbitron', sans-serif;
+  }
+  #overlay h2 { font-size: 24px; font-weight: 900; letter-spacing: 3px; color: #00ff80; text-shadow: 0 0 20px rgba(0, 255, 128, 0.6); margin-bottom: 20px; }
+  #overlay input {
+    width: 260px; padding: 14px; margin: 8px 0; border-radius: 8px;
+    border: 1px solid rgba(0, 255, 128, 0.4); background: rgba(10, 20, 30, 0.85);
+    color: #fff; font-size: 15px; text-align: center; font-family: 'Rajdhani', sans-serif;
+    box-shadow: inset 0 0 10px rgba(0,255,128,0.1);
+  }
+  #btn-start {
+    margin-top: 16px; padding: 16px 36px; border-radius: 10px; border: none;
+    background: linear-gradient(135deg, #00e676 0%, #00b0ff 100%);
+    color: #000; font-weight: 900; font-size: 16px; letter-spacing: 2px; cursor: pointer;
+    box-shadow: 0 0 25px rgba(0, 230, 118, 0.5); transition: transform 0.2s;
+  }
+  #btn-start:active { transform: scale(0.95); }
+
+  /* O‘lim ekrani */
+  #dead-screen {
+    display: none; position: fixed; inset: 0; z-index: 25; background: radial-gradient(circle, rgba(160,0,0,0.85) 0%, rgba(30,0,0,0.98) 100%);
+    flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    font-family: 'Orbitron', sans-serif;
+  }
+  #dead-screen h1 { font-size: 32px; font-weight: 900; color: #ff2a2a; text-shadow: 0 0 25px #ff0000; margin-bottom: 20px; letter-spacing: 3px; }
+  #dead-btn {
+    padding: 14px 28px; border-radius: 8px; border: none; background: #00ff80;
+    color: #000; font-weight: bold; font-size: 15px; letter-spacing: 1.5px; cursor: pointer;
+  }
 </style>
 </head>
 <body>
 
-<video id="camera" autoplay playsinline muted></video>
+<div id="camera-container">
+  <video id="camera" autoplay playsinline muted></video>
+</div>
+<div id="cinematic-overlay"></div>
 <div id="flash"></div>
 <div id="muzzle-flash"></div>
-<div id="crosshair"><div class="dot"></div></div>
+<div id="hitmarker"></div>
+<div id="sniper-scope"></div>
+
+<div id="crosshair">
+  <div class="circle"></div>
+  <div class="line top"></div>
+  <div class="line bottom"></div>
+  <div class="line left"></div>
+  <div class="line right"></div>
+  <div class="dot"></div>
+</div>
 
 <div id="hud-top">
-  <div class="hud-box">
-    <div><b id="me-name">O‘yinchi</b> | Jon: <span id="hp-text">100</span></div>
+  <div class="hud-card">
+    <div class="hud-title">PLAYER // HEALTH</div>
+    <div class="hud-val"><span id="me-name">O‘yinchi</span> : <span id="hp-text">100</span> HP</div>
     <div id="hp-bar-wrap"><div id="hp-bar"></div></div>
-    <div style="margin-top:3px;">Kills: <span id="my-kills">0</span> | Deaths: <span id="my-deaths">0</span></div>
+    <div style="margin-top: 6px; font-size: 10px; color: #aaa;">KILLS: <span id="my-kills" style="color:#00ff80">0</span> | DEATHS: <span id="my-deaths" style="color:#ff3333">0</span></div>
   </div>
-  <div class="hud-box" style="text-align:right;">
-    <div id="weapon-name">AK-74</div>
-    <div>O‘q: <span id="ammo-text">30</span></div>
+  <div class="hud-card" style="text-align: right;">
+    <div class="hud-title" id="weapon-cal">5.45×39mm</div>
+    <div class="hud-val" id="weapon-name">AK-74</div>
+    <div style="margin-top: 5px; font-size: 12px; font-weight: bold; color: #00ff80;">AMMO: <span id="ammo-text" style="font-size:16px;">30</span></div>
   </div>
 </div>
 
 <div id="weapon-bar"></div>
 
 <div id="players-panel">
-  <b>Raqiblar (tanlang):</b>
-  <div id="players-list">Kutilmoqda...</div>
+  <div class="panel-header">TARGET SQUAD:</div>
+  <div id="players-list">Qidirilmoqda...</div>
 </div>
 
 <div id="weapon-stage">
-  <svg id="svg-ak74" class="weapon-svg active" viewBox="0 0 400 220">
+  <!-- AK-74 Realistic Military FPS View -->
+  <svg id="svg-ak74" class="weapon-svg active" viewBox="0 0 500 300">
     <defs>
-      <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#555"/><stop offset="50%" stop-color="#222"/><stop offset="100%" stop-color="#111"/></linearGradient>
-      <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a85d28"/><stop offset="100%" stop-color="#5c2c0c"/></linearGradient>
+      <linearGradient id="ak-metal" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#2d3136"/><stop offset="50%" stop-color="#191c20"/><stop offset="100%" stop-color="#0e1012"/>
+      </linearGradient>
+      <linearGradient id="ak-wood" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#8b4513"/><stop offset="50%" stop-color="#5c2e0b"/><stop offset="100%" stop-color="#3d1e07"/>
+      </linearGradient>
+      <linearGradient id="ak-mag" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#a04000"/><stop offset="60%" stop-color="#6e2c00"/><stop offset="100%" stop-color="#3e1900"/>
+      </linearGradient>
     </defs>
-    <rect x="180" y="95" width="40" height="55" rx="6" fill="url(#metal)"/>
-    <rect x="188" y="35" width="24" height="75" rx="5" fill="url(#metal)"/>
-    <rect x="194" y="10" width="12" height="35" fill="#111"/>
-    <path d="M170 150 L230 150 L245 220 L155 220 Z" fill="url(#wood)"/>
-    <rect x="185" y="120" width="30" height="55" rx="5" fill="url(#wood)"/>
+    <!-- Barrel & Gas tube -->
+    <rect x="235" y="40" width="16" height="120" fill="url(#ak-metal)" stroke="#111" stroke-width="1.5"/>
+    <rect x="238" y="20" width="10" height="25" fill="#111"/>
+    <polygon points="233,20 253,20 248,32 238,32" fill="#222"/>
+    <line x1="243" y1="5" x2="243" y2="20" stroke="#111" stroke-width="3"/>
+    <!-- Tactical Handguard (Wood / Grip) -->
+    <path d="M225 110 L260 110 L268 180 L220 180 Z" fill="url(#ak-wood)" stroke="#222" stroke-width="1.5"/>
+    <rect x="228" y="115" width="30" height="60" rx="3" fill="#3d1e07" opacity="0.3"/>
+    <!-- Receiver / Body -->
+    <rect x="215" y="150" width="60" height="90" rx="6" fill="url(#ak-metal)" stroke="#111" stroke-width="2"/>
+    <rect x="228" y="145" width="34" height="25" rx="3" fill="#25282d"/>
+    <!-- Magazine (Curved AK-74 mag) -->
+    <path d="M245 220 C255 240 268 285 272 300 L235 300 C230 280 222 235 222 220 Z" fill="url(#ak-mag)" stroke="#222" stroke-width="2"/>
+    <line x1="230" y1="240" x2="242" y2="285" stroke="#111" stroke-width="1.5"/>
+    <line x1="240" y1="240" x2="252" y2="285" stroke="#111" stroke-width="1.5"/>
+    <!-- Pistol grip / Hands -->
+    <path d="M210 230 L230 230 L220 295 L195 295 Z" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
+    <rect x="180" y="240" width="35" height="55" rx="5" fill="#333" opacity="0.8"/>
   </svg>
-  <svg id="svg-glock" class="weapon-svg" viewBox="0 0 400 220">
-    <rect x="178" y="75" width="44" height="90" rx="8" fill="#222"/>
-    <rect x="184" y="55" width="32" height="35" rx="4" fill="#333"/>
-    <rect x="192" y="42" width="16" height="18" fill="#111"/>
-    <rect x="182" y="155" width="36" height="65" rx="6" fill="#1a1a1a"/>
+
+  <!-- Glock 17 Tactical FPV -->
+  <svg id="svg-glock" class="weapon-svg" viewBox="0 0 500 300">
+    <defs>
+      <linearGradient id="glock-slide" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#40454d"/><stop offset="50%" stop-color="#212429"/><stop offset="100%" stop-color="#14161a"/>
+      </linearGradient>
+    </defs>
+    <!-- Slide & Barrel -->
+    <rect x="215" y="70" width="60" height="120" rx="4" fill="url(#glock-slide)" stroke="#000" stroke-width="2"/>
+    <rect x="223" y="55" width="44" height="18" fill="#111"/>
+    <rect x="242" y="42" width="6" height="14" fill="#000"/>
+    <!-- Frame / Grip -->
+    <path d="M218 170 L268 170 L262 275 L215 275 Z" fill="#1a1c1e" stroke="#000" stroke-width="2.5"/>
+    <!-- Textures / Rails -->
+    <rect x="222" y="190" width="38" height="65" rx="4" fill="#121315" stroke="#25282d"/>
+    <line x1="225" y1="205" x2="255" y2="205" stroke="#000" stroke-width="2"/>
+    <line x1="225" y1="225" x2="255" y2="225" stroke="#000" stroke-width="2"/>
+    <line x1="225" y1="245" x2="255" y2="245" stroke="#000" stroke-width="2"/>
+    <rect x="228" y="160" width="22" height="16" rx="3" fill="#2a2e35"/>
   </svg>
-  <svg id="svg-m9" class="weapon-svg" viewBox="0 0 400 220">
-    <rect x="180" y="70" width="40" height="95" rx="7" fill="#3a3a3a"/>
-    <rect x="190" y="38" width="20" height="40" rx="3" fill="#222"/>
-    <rect x="184" y="155" width="32" height="65" rx="6" fill="#181818"/>
+
+  <!-- Beretta M9 Military FPV -->
+  <svg id="svg-m9" class="weapon-svg" viewBox="0 0 500 300">
+    <defs>
+      <linearGradient id="m9-metal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#555d66"/><stop offset="50%" stop-color="#2d3238"/><stop offset="100%" stop-color="#17191c"/>
+      </linearGradient>
+    </defs>
+    <rect x="218" y="65" width="54" height="125" rx="5" fill="url(#m9-metal)" stroke="#000" stroke-width="2"/>
+    <rect x="226" y="45" width="38" height="22" fill="#1b1d21"/>
+    <path d="M220 170 L268 170 L258 275 L212 275 Z" fill="#1f2226" stroke="#000" stroke-width="2.5"/>
+    <rect x="222" y="190" width="32" height="65" rx="3" fill="#111"/>
   </svg>
-  <svg id="svg-pm" class="weapon-svg" viewBox="0 0 400 220">
-    <rect x="183" y="82" width="34" height="80" rx="7" fill="#2b2b2b"/>
-    <rect x="193" y="52" width="14" height="35" fill="#151515"/>
-    <rect x="185" y="155" width="30" height="65" rx="6" fill="#6b2e14"/>
+
+  <!-- Makarov PM FPV -->
+  <svg id="svg-pm" class="weapon-svg" viewBox="0 0 500 300">
+    <defs>
+      <linearGradient id="pm-grip" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#802010"/><stop offset="100%" stop-color="#401005"/>
+      </linearGradient>
+    </defs>
+    <rect x="222" y="80" width="48" height="105" rx="6" fill="#2d3035" stroke="#000" stroke-width="2"/>
+    <rect x="233" y="62" width="26" height="20" fill="#16181b"/>
+    <path d="M224 165 L264 165 L254 265 L216 265 Z" fill="url(#pm-grip)" stroke="#220000" stroke-width="2"/>
+    <circle cx="236" cy="215" r="5" fill="#d4af37"/>
   </svg>
-  <svg id="svg-svd" class="weapon-svg" viewBox="0 0 400 220">
-    <rect x="192" y="0" width="16" height="130" fill="#1c1c1c"/>
-    <rect x="176" y="75" width="48" height="75" rx="6" fill="#2b2b2b"/>
-    <circle cx="200" cy="65" r="18" fill="#111" stroke="#444" stroke-width="4"/>
-    <path d="M174 150 L226 150 L240 220 L160 220 Z" fill="#6e3a16"/>
+
+  <!-- SVD Sniper FPV -->
+  <svg id="svg-svd" class="weapon-svg" viewBox="0 0 500 300">
+    <rect x="238" y="0" width="14" height="130" fill="#222" stroke="#000"/>
+    <path d="M220 120 L270 120 L275 190 L215 190 Z" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
+    <!-- PSO-1 Sniper Scope -->
+    <circle cx="245" cy="85" r="22" fill="#1b201a" stroke="#3a4537" stroke-width="3"/>
+    <rect x="238" y="75" width="14" height="40" fill="#2c3329"/>
+    <line x1="220" y1="85" x2="270" y2="85" stroke="#ff3333" stroke-width="2"/>
+    <!-- Wood Stock -->
+    <path d="M210 185 L280 185 L290 295 L200 295 Z" fill="#6e3112" stroke="#331405" stroke-width="2"/>
   </svg>
-  <svg id="svg-rpg7" class="weapon-svg" viewBox="0 0 400 220">
-    <rect x="172" y="70" width="56" height="150" rx="14" fill="#3f4d2d"/>
-    <polygon points="200,5 232,75 168,75" fill="#556b2f"/>
-    <rect x="182" y="72" width="36" height="14" fill="#222"/>
+
+  <!-- RPG-7 Military FPV -->
+  <svg id="svg-rpg7" class="weapon-svg" viewBox="0 0 500 300">
+    <rect x="215" y="70" width="60" height="230" rx="15" fill="#4d5a38" stroke="#1c2214" stroke-width="3"/>
+    <!-- Rocket Warhead -->
+    <polygon points="245,2 278,65 212,65" fill="#3a4529" stroke="#1c2214" stroke-width="2"/>
+    <rect x="230" y="65" width="30" height="15" fill="#222"/>
+    <rect x="225" y="110" width="40" height="30" fill="#5c3c12" stroke="#222"/>
   </svg>
-  <svg id="svg-grenade" class="weapon-svg" viewBox="0 0 400 220">
-    <ellipse cx="200" cy="140" rx="46" ry="58" fill="#3b5e2b" stroke="#1f3316" stroke-width="5"/>
-    <rect x="182" y="65" width="36" height="22" rx="4" fill="#555"/>
-    <circle cx="228" cy="78" r="10" fill="none" stroke="#ccc" stroke-width="4"/>
+
+  <!-- Granata F1 Military FPV -->
+  <svg id="svg-grenade" class="weapon-svg" viewBox="0 0 500 300">
+    <ellipse cx="245" cy="155" rx="52" ry="70" fill="#2e4228" stroke="#131f11" stroke-width="4"/>
+    <rect x="228" y="70" width="34" height="25" rx="3" fill="#4a5247" stroke="#111"/>
+    <circle cx="265" cy="82" r="11" fill="none" stroke="#ccc" stroke-width="3"/>
   </svg>
 </div>
 
 <div id="hud-bottom">
   <div class="btn-col">
     <button class="ctrl" id="btn-mode" onclick="toggleMode()">AUTO</button>
-    <button class="ctrl" onclick="reloadWeapon()">Qayta o‘qlash</button>
-    <button class="ctrl" onclick="enterUnlockCode()">Kod kiritish</button>
+    <button class="ctrl" onclick="reloadWeapon()">RELOAD</button>
+    <button class="ctrl" onclick="enterUnlockCode()">UNLOCK CODE</button>
   </div>
-  <button id="btn-fire">OTISH</button>
+  <button id="btn-fire">FIRE</button>
 </div>
 
 <div id="overlay">
   <h2>KONTRCAMERA 5D AR</h2>
-  <input id="inp-name" placeholder="Ismingiz" value="Player">
-  <input id="inp-room" placeholder="Xona kodi (masalan: 777)" value="777">
-  <button id="btn-start" type="button" onclick="startGame()">O‘YINNI BOSHLASH</button>
+  <div style="font-size: 11px; color: #00ff80; margin-bottom: 15px; letter-spacing: 1px;">CINEMATOGRAPHIC COMBAT SIMULATION</div>
+  <input id="inp-name" placeholder="ISMIZNI KIRITING" value="Player">
+  <input id="inp-room" placeholder="XONA KODI (Masalan: 777)" value="777">
+  <button id="btn-start" type="button" onclick="startGame()">MISSION START</button>
 </div>
 
 <div id="dead-screen">
-  <h1>SIZ YENGILDINGIZ!</h1>
-  <button style="padding:12px 24px;border-radius:10px;border:none;background:#00e676;font-weight:bold;font-size:15px;" onclick="respawn()">QAYTA TIRILISH</button>
+  <h1>YOU WERE ELIMINATED</h1>
+  <button id="dead-btn" onclick="respawn()">RESPAWN</button>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -217,17 +457,17 @@ try {
     db = firebase.database();
   }
 } catch (e) {
-  console.log("Firebase xatosi:", e);
+  console.log("Firebase error:", e);
 }
 
 const weaponInfo = {
-  ak74:    { name: "AK-74",      damage: 25,  ammo: 30, maxAmmo: 30, anim: "anim-rifle",   unlocked: true },
-  glock:   { name: "Glock 17",   damage: 18,  ammo: 17, maxAmmo: 17, anim: "anim-pistol",  unlocked: false },
-  m9:      { name: "Beretta M9", damage: 20,  ammo: 15, maxAmmo: 15, anim: "anim-pistol",  unlocked: false },
-  pm:      { name: "Makarov PM", damage: 15,  ammo: 8,  maxAmmo: 8,  anim: "anim-pistol",  unlocked: false },
-  svd:     { name: "SVD Sniper", damage: 65,  ammo: 10, maxAmmo: 10, anim: "anim-sniper",  unlocked: false },
-  rpg7:    { name: "RPG-7",      damage: 100, ammo: 2,  maxAmmo: 2,  anim: "anim-rpg",     unlocked: false },
-  grenade: { name: "Granata",    damage: 85,  ammo: 3,  maxAmmo: 3,  anim: "anim-grenade", unlocked: false }
+  ak74:    { name: "AK-74",      cal: "5.45×39mm",  damage: 25,  ammo: 30, maxAmmo: 30, anim: "anim-rifle",   unlocked: true },
+  glock:   { name: "Glock 17",   cal: "9×19mm Parabellum", damage: 18,  ammo: 17, maxAmmo: 17, anim: "anim-pistol",  unlocked: false },
+  m9:      { name: "Beretta M9", cal: "9×19mm NATO", damage: 20,  ammo: 15, maxAmmo: 15, anim: "anim-pistol",  unlocked: false },
+  pm:      { name: "Makarov PM", cal: "9×18mm PM", damage: 15,  ammo: 8,  maxAmmo: 8,  anim: "anim-pistol",  unlocked: false },
+  svd:     { name: "SVD Sniper", cal: "7.62×54mmR", damage: 65,  ammo: 10, maxAmmo: 10, anim: "anim-sniper",  unlocked: false },
+  rpg7:    { name: "RPG-7",      cal: "85mm PG-7V", damage: 100, ammo: 2,  maxAmmo: 2,  anim: "anim-rpg",     unlocked: false },
+  grenade: { name: "Granata F1", cal: "HE Frag", damage: 85,  ammo: 3,  maxAmmo: 3,  anim: "anim-grenade", unlocked: false }
 };
 
 let currentWeapon = 'ak74';
@@ -252,36 +492,51 @@ function initAudio() {
   } catch (e) {}
 }
 
-function play5DSound(w) {
+function play5DSound(w, isHit = false) {
   try {
     initAudio();
     if (!audioCtx) return;
     const now = audioCtx.currentTime;
+
+    if (isHit) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(800, now);
+      osc.frequency.exponentialRampToValueAtTime(300, now + 0.08);
+      gain.gain.setValueAtTime(0.3, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+      osc.start(now); osc.stop(now + 0.09);
+      return;
+    }
+
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     osc.connect(gain);
     gain.connect(audioCtx.destination);
+
     if (w === 'rpg7' || w === 'grenade') {
       osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(110, now);
-      osc.frequency.exponentialRampToValueAtTime(28, now + 0.35);
-      gain.gain.setValueAtTime(0.6, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.38);
-      osc.start(now); osc.stop(now + 0.4);
+      osc.frequency.setValueAtTime(130, now);
+      osc.frequency.exponentialRampToValueAtTime(20, now + 0.4);
+      gain.gain.setValueAtTime(0.7, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.42);
+      osc.start(now); osc.stop(now + 0.45);
     } else if (w === 'svd') {
       osc.type = 'square';
-      osc.frequency.setValueAtTime(240, now);
-      osc.frequency.exponentialRampToValueAtTime(45, now + 0.22);
-      gain.gain.setValueAtTime(0.5, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
-      osc.start(now); osc.stop(now + 0.26);
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(35, now + 0.25);
+      gain.gain.setValueAtTime(0.6, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+      osc.start(now); osc.stop(now + 0.28);
     } else {
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(w === 'ak74' ? 190 : 320, now);
-      osc.frequency.exponentialRampToValueAtTime(55, now + 0.09);
-      gain.gain.setValueAtTime(0.4, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
-      osc.start(now); osc.stop(now + 0.11);
+      osc.frequency.setValueAtTime(w === 'ak74' ? 180 : 280, now);
+      osc.frequency.exponentialRampToValueAtTime(50, now + 0.1);
+      gain.gain.setValueAtTime(0.5, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.11);
+      osc.start(now); osc.stop(now + 0.12);
     }
   } catch (e) {}
 }
@@ -289,7 +544,7 @@ function play5DSound(w) {
 function flashScreen(color) {
   const f = document.getElementById('flash');
   f.style.background = color;
-  setTimeout(() => { f.style.background = 'transparent'; }, 90);
+  setTimeout(() => { f.style.background = 'transparent'; }, 80);
 }
 
 async function startCamera() {
@@ -299,7 +554,7 @@ async function startCamera() {
       document.getElementById('camera').srcObject = stream;
     }
   } catch (e) {
-    console.log("Kamera ruxsati berilmadi:", e);
+    console.log("Camera access not granted:", e);
   }
 }
 
@@ -321,8 +576,19 @@ function selectWeapon(w) {
   document.querySelectorAll('.weapon-svg').forEach(el => el.classList.remove('active'));
   document.getElementById('svg-' + w).classList.add('active');
   document.getElementById('weapon-name').textContent = weaponInfo[w].name;
+  document.getElementById('weapon-cal').textContent = weaponInfo[w].cal;
   document.getElementById('ammo-text').textContent = weaponInfo[w].ammo;
   document.getElementById('btn-mode').style.display = (w === 'ak74') ? 'inline-block' : 'none';
+  
+  const scope = document.getElementById('sniper-scope');
+  const crosshair = document.getElementById('crosshair');
+  if (w === 'svd') {
+    scope.style.display = 'flex';
+    crosshair.style.display = 'none';
+  } else {
+    scope.style.display = 'none';
+    crosshair.style.display = 'block';
+  }
   renderWeaponBar();
 }
 
@@ -337,7 +603,7 @@ function reloadWeapon() {
 }
 
 function enterUnlockCode() {
-  const code = (prompt("Qurol kodini kiriting (RPG7, GRENADE, GLOCK, M9, PM, SVD, ALL):") || "").trim().toUpperCase();
+  const code = (prompt("QUROL KODINI KIRITING (RPG7, GRENADE, GLOCK, M9, PM, SVD, ALL):") || "").trim().toUpperCase();
   if (code === 'RPG7') weaponInfo.rpg7.unlocked = true;
   else if (code === 'GRENADE') weaponInfo.grenade.unlocked = true;
   else if (code === 'GLOCK') weaponInfo.glock.unlocked = true;
@@ -371,7 +637,11 @@ function startGame() {
         updatePlayersUI(data);
         if (data[myId]) {
           const me = data[myId];
-          if (me.hp < myHp) flashScreen('rgba(255,0,0,0.55)');
+          if (me.hp < myHp) {
+            flashScreen('rgba(255,0,0,0.45)');
+            document.body.classList.add('shake');
+            setTimeout(() => document.body.classList.remove('shake'), 150);
+          }
           myHp = me.hp ?? 100;
           myKills = me.kills || 0;
           myDeaths = me.deaths || 0;
@@ -386,10 +656,10 @@ function startGame() {
         }
       });
     } catch (e) {
-      document.getElementById('players-list').textContent = 'Onlayn xato';
+      document.getElementById('players-list').textContent = 'OFFLINE REJIM';
     }
   } else {
-    document.getElementById('players-list').textContent = 'Oflayn rejim';
+    document.getElementById('players-list').textContent = 'OFFLINE REJIM';
   }
 }
 
@@ -398,7 +668,7 @@ function updatePlayersUI(data) {
   list.innerHTML = '';
   const ids = Object.keys(data).filter(id => id !== myId);
   if (ids.length === 0) {
-    list.textContent = 'Raqiblar yo‘q';
+    list.textContent = 'RAQIB YO‘Q';
     selectedTargetId = null;
     return;
   }
@@ -407,7 +677,7 @@ function updatePlayersUI(data) {
     const p = data[id];
     const btn = document.createElement('button');
     btn.className = 'player-btn' + (id === selectedTargetId ? ' selected' : '');
-    btn.textContent = `${p.name} | HP: ${p.hp ?? 100} | K:${p.kills || 0}`;
+    btn.textContent = `[SQUAD] ${p.name} | HP: ${p.hp ?? 100} | K:${p.kills || 0}`;
     btn.onclick = () => { selectedTargetId = id; updatePlayersUI(lastPlayersData); };
     list.appendChild(btn);
   });
@@ -420,6 +690,15 @@ function respawn() {
   if (roomRef) roomRef.child('players/' + myId).update({ hp: 100 });
 }
 
+function showHitmarker() {
+  const hm = document.getElementById('hitmarker');
+  hm.classList.remove('active');
+  void hm.offsetWidth;
+  hm.classList.add('active');
+  play5DSound('hit', true);
+  setTimeout(() => hm.classList.remove('active'), 150);
+}
+
 function fireOnce() {
   if (isDead || myHp <= 0) return;
   const info = weaponInfo[currentWeapon];
@@ -430,16 +709,24 @@ function fireOnce() {
   initAudio();
   const svg = document.getElementById('svg-' + currentWeapon);
   const muzzle = document.getElementById('muzzle-flash');
+  const cam = document.getElementById('camera');
+
   svg.classList.remove('anim-rifle', 'anim-pistol', 'anim-sniper', 'anim-rpg', 'anim-grenade');
+  cam.classList.remove('shake');
   void svg.offsetWidth;
+  void cam.offsetWidth;
+
   svg.classList.add(info.anim);
+  cam.classList.add('shake');
+  setTimeout(() => cam.classList.remove('shake'), 150);
+
   play5DSound(currentWeapon);
 
   if (currentWeapon !== 'grenade') {
     muzzle.style.opacity = '1';
-    setTimeout(() => { muzzle.style.opacity = '0'; }, currentWeapon === 'rpg7' ? 160 : 55);
-    flashScreen(currentWeapon === 'rpg7' ? 'rgba(255,100,0,0.45)' : 'rgba(255,220,100,0.22)');
-    if (navigator.vibrate) navigator.vibrate(currentWeapon === 'svd' || currentWeapon === 'rpg7' ? 120 : 35);
+    setTimeout(() => { muzzle.style.opacity = '0'; }, currentWeapon === 'rpg7' ? 180 : 60);
+    flashScreen(currentWeapon === 'rpg7' ? 'rgba(255,100,0,0.5)' : 'rgba(255,220,100,0.25)');
+    if (navigator.vibrate) navigator.vibrate(currentWeapon === 'svd' || currentWeapon === 'rpg7' ? 140 : 45);
   }
 
   if (roomRef && selectedTargetId && lastPlayersData[selectedTargetId]) {
@@ -447,6 +734,9 @@ function fireOnce() {
     if ((target.hp ?? 100) <= 0) return;
     const newHp = Math.max(0, (target.hp ?? 100) - info.damage);
     const targetRef = roomRef.child('players/' + selectedTargetId);
+    
+    showHitmarker();
+
     if (newHp <= 0) {
       targetRef.update({ hp: 0, deaths: (target.deaths || 0) + 1 });
       roomRef.child('players/' + myId + '/kills').transaction(k => (k || 0) + 1);
@@ -464,7 +754,7 @@ fireBtn.addEventListener('pointerdown', (e) => {
   fireOnce();
   if (currentWeapon === 'ak74' && fireMode === 'AUTO') {
     clearInterval(autoTimer);
-    autoTimer = setInterval(fireOnce, 120);
+    autoTimer = setInterval(fireOnce, 115);
   }
 });
 window.addEventListener('pointerup', () => clearInterval(autoTimer));
