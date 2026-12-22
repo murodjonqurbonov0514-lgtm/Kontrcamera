@@ -123,4 +123,100 @@
         }
         .target-btn {
             background: rgba(20, 20, 20, 0.85); color: #fff; border: 1.5px solid #555;
-            padding: 5px 8px; border-radius: 8px; font-size:
+            padding: 5px 8px; border-radius: 8px; font-size: 11px; font-weight: bold;
+            text-align: left; cursor: pointer;
+        }
+        .target-btn.team-blue { border-left: 4px solid #00aaff; }
+        .target-btn.team-red { border-left: 4px solid #ff3333; }
+        .target-btn.selected {
+            border-color: #ffdd00; background: rgba(255, 50, 0, 0.45);
+            box-shadow: 0 0 8px rgba(255, 50, 0, 0.8);
+        }
+
+        #btn-mode {
+            background: #00ccff; color: #000; border: none; padding: 6px 9px;
+            border-radius: 9px; font-weight: bold; font-size: 11px; cursor: pointer;
+        }
+        #btn-code {
+            background: #ff9900; color: #000; border: none; padding: 6px 10px;
+            border-radius: 9px; font-weight: bold; font-size: 11px; cursor: pointer;
+        }
+
+        /* Qurol almashtirish ro'yxati */
+        #weapon-switcher {
+            position: fixed; bottom: 16px; left: 10px; z-index: 10;
+            display: flex; flex-direction: column; gap: 5px;
+            max-height: 44vh; overflow-y: auto; padding-right: 4px;
+        }
+        .w-btn {
+            background: rgba(20, 20, 20, 0.85); color: #fff; border: 1.5px solid #555;
+            padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: bold;
+            cursor: pointer; text-align: left; white-space: nowrap;
+        }
+        .w-btn.active { border-color: #00ff66; background: rgba(0, 255, 102, 0.25); color: #00ff66; }
+        .w-btn.locked { opacity: 0.45; }
+
+        /* Otish tugmasi */
+        #btn-fire {
+            position: fixed; bottom: 22px; right: 20px; z-index: 10;
+            width: 84px; height: 84px; border-radius: 50%;
+            background: radial-gradient(circle, #ff3300, #880000);
+            border: 3px solid #fff; color: #fff; font-weight: bold; font-size: 15px;
+            box-shadow: 0 0 22px rgba(255, 51, 0, 0.8); cursor: pointer;
+            touch-action: none;
+        }
+        #btn-fire:active { transform: scale(0.92); }
+
+        /* Modallar (Lobby, Kod, O'lim ekrani) */
+        .modal-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+            z-index: 50; justify-content: center; align-items: center; padding: 20px;
+        }
+        #lobby-modal { display: flex; }
+        .modal-box {
+            background: #16181c; border: 2px solid #00ff66; border-radius: 16px;
+            padding: 18px; width: 100%; max-width: 340px; text-align: center;
+        }
+        .modal-box input {
+            width: 100%; padding: 11px; margin: 8px 0; border-radius: 8px;
+            border: 1px solid #444; background: #000; color: #00ff66;
+            font-size: 16px; text-align: center;
+        }
+        .team-select { display: flex; gap: 10px; margin: 10px 0; }
+        .team-pick {
+            flex: 1; padding: 10px; border-radius: 8px; border: 2px solid #444;
+            background: #222; color: #fff; font-weight: bold; cursor: pointer;
+        }
+        .team-pick.active-blue { border-color: #00aaff; background: rgba(0,170,255,0.25); }
+        .team-pick.active-red { border-color: #ff3333; background: rgba(255,51,51,0.25); }
+        .modal-btns { display: flex; gap: 10px; margin-top: 10px; }
+        .modal-btns button, .full-btn {
+            flex: 1; width: 100%; padding: 11px; border: none; border-radius: 8px;
+            font-weight: bold; font-size: 14px; cursor: pointer;
+        }
+        .btn-green { background: #00ff66; color: #000; }
+        .btn-gray { background: #444; color: #fff; }
+        #code-msg { margin-top: 10px; font-size: 13px; color: #ffdd00; min-height: 18px; }
+    </style>
+</head>
+<body>
+
+    <video id="camera-feed" autoplay playsinline muted></video>
+    <div id="fx-layer"></div>
+    <div id="crosshair"></div>
+    <div id="hit-toast"></div>
+
+    <!-- Yuqori HUD -->
+    <div id="hud-top">
+        <div class="hud-badge">🔥 <span id="weapon-name">AK-74</span> | 🎯 <span id="score">0</span></div>
+        <div style="display:flex; gap:5px;">
+            <button id="btn-mode" onclick="toggleFireMode()">AUTO</button>
+            <button id="btn-code">🔑 KOD</button>
+        </div>
+    </div>
+
+    <!-- O'yinchi HP -->
+    <div id="hp-bar-wrap">
+        <div id="hp-text">❤️ Jon: 100/100</div>
+        <div id="hp-track"><div id="hp-fill"></div></div>
+    </div>
