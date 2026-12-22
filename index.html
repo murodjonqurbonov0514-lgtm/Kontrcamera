@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+[22.12.2026 21:32] Murodjon Qurbonov: <!DOCTYPE html>
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
@@ -19,53 +19,53 @@
 
         #crosshair {
             position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            width: 38px; height: 38px; z-index: 4; pointer-events: none;
+            width: 40px; height: 40px; z-index: 4; pointer-events: none;
         }
         #crosshair::before, #crosshair::after {
             content: ''; position: absolute; background: #00ff66; box-shadow: 0 0 10px #00ff66;
         }
-        #crosshair::before { top: 18px; left: 0; width: 38px; height: 2px; }
-        #crosshair::after { top: 0; left: 18px; width: 2px; height: 38px; }
+        #crosshair::before { top: 19px; left: 0; width: 40px; height: 2px; }
+        #crosshair::after { top: 0; left: 19px; width: 2px; height: 40px; }
         #crosshair.locked::before, #crosshair.locked::after {
-            background: #ff2200; box-shadow: 0 0 12px #ff2200;
+            background: #ff1100; box-shadow: 0 0 14px #ff1100;
         }
 
         #weapon-container {
-            position: fixed; bottom: -18px; right: 2%; width: 82vw; max-width: 460px;
+            position: fixed; bottom: -16px; right: 0; width: 88vw; max-width: 500px;
             z-index: 3; pointer-events: none;
-            perspective: 1000px; transform-style: preserve-3d;
-            transition: transform 0.06s ease-out;
+            perspective: 1100px; transform-style: preserve-3d;
+            transition: transform 0.05s ease-out;
         }
         .weapon-4k {
             display: none; width: 100%; height: auto; transform-origin: bottom right;
-            filter: drop-shadow(0 20px 26px rgba(0,0,0,0.92)) contrast(1.18) saturate(1.1);
+            filter: drop-shadow(0 22px 28px rgba(0,0,0,0.95)) contrast(1.22) saturate(1.15);
         }
         .weapon-4k.active { display: block; }
 
         @keyframes recoilRifle {
             0% { transform: translateZ(0) rotateX(0deg) translate(0, 0); }
-            30% { transform: translateZ(-55px) rotateX(18deg) rotateY(-5deg) translate(14px, 20px); }
+            30% { transform: translateZ(-60px) rotateX(20deg) rotateY(-6deg) translate(16px, 22px); }
             100% { transform: translateZ(0) rotateX(0deg) translate(0, 0); }
         }
         @keyframes recoilPistol {
             0% { transform: translateZ(0) rotateX(0deg) translate(0, 0); }
-            30% { transform: translateZ(-40px) rotateX(25deg) translate(8px, 16px); }
+            30% { transform: translateZ(-45px) rotateX(28deg) translate(10px, 18px); }
             100% { transform: translateZ(0) rotateX(0deg) translate(0, 0); }
         }
         @keyframes recoilSniper {
             0% { transform: translateZ(0) rotateX(0deg) translate(0, 0); }
-            25% { transform: translateZ(-80px) rotateX(26deg) translate(24px, 32px); }
+            25% { transform: translateZ(-85px) rotateX(28deg) translate(28px, 34px); }
             100% { transform: translateZ(0) rotateX(0deg) translate(0, 0); }
         }
         @keyframes recoilRPG {
             0% { transform: translateZ(0) rotateX(0deg) translate(0, 0); }
-            25% { transform: translateZ(-95px) rotateX(28deg) translate(35px, 40px) scale(1.08); }
+            25% { transform: translateZ(-100px) rotateX(30deg) translate(38px, 44px) scale(1.09); }
             100% { transform: translateZ(0) rotateX(0deg) translate(0, 0); }
         }
         @keyframes throwGrenade {
             0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-            40% { transform: translate(-60px, -180px) scale(0.7) rotate(-45deg); opacity: 0.9; }
-            60% { transform: translate(-100px, -280px) scale(0.2) rotate(-90deg); opacity: 0; }
+            40% { transform: translate(-60px, -190px) scale(0.7) rotate(-50deg); opacity: 0.9; }
+            60% { transform: translate(-110px, -290px) scale(0.2) rotate(-100deg); opacity: 0; }
             100% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
         }
         .anim-rifle { animation: recoilRifle 0.1s ease-out; }
@@ -73,66 +73,69 @@
         .anim-sniper { animation: recoilSniper 0.35s ease-out; }
         .anim-rpg { animation: recoilRPG 0.45s ease-out; }
         .anim-grenade { animation: throwGrenade 0.7s ease-in-out; }
-
-        #muzzle-flash {
-            position: absolute; top: 22%; left: 12%; width: 130px; height: 130px;
-            background: radial-gradient(circle, #fff 8%, #ffcc00 40%, rgba(255,60,0,0) 75%);
+[22.12.2026 21:32] Murodjon Qurbonov: #muzzle-flash {
+            position: absolute; top: 26%; left: 10%; width: 160px; height: 160px;
+            background: radial-gradient(circle, #fff 10%, #ffdd00 35%, rgba(255,60,0,0.6) 60%, rgba(255,60,0,0) 80%);
             border-radius: 50%; opacity: 0; pointer-events: none; z-index: 4;
             transform: translate(-50%, -50%);
+            mix-blend-mode: screen;
+        }
+        #kill-feed {
+            position: fixed; top: 88px; left: 8px; z-index: 12;
+            font-size: 11px; font-weight: bold; color: #ffdd00;
+            text-shadow: 0 2px 6px #000; pointer-events: none;
+            display: flex; flex-direction: column; gap: 3px;
         }
         #hit-toast {
-            position: fixed; top: 40%; left: 50%; transform: translate(-50%, -50%);
-            font-size: 19px; font-weight: bold; color: #ffdd00;
-            text-shadow: 0 2px 10px #000; z-index: 15; pointer-events: none;
+            position: fixed; top: 38%; left: 50%; transform: translate(-50%, -50%);
+            font-size: 20px; font-weight: bold; color: #ffdd00;
+            text-shadow: 0 2px 12px #000; z-index: 15; pointer-events: none;
             opacity: 0; transition: opacity 0.2s; text-align: center;
         }
 
         #hud-top {
             position: fixed; top: 8px; left: 8px; right: 8px; z-index: 10;
-            display: flex; justify-content: space-between; align-items: center; gap: 5px;
+            display: flex; justify-content: space-between; align-items: center; gap: 4px;
         }
         .hud-badge {
-            background: rgba(0, 0, 0, 0.78); border: 1px solid #00ff66;
-            padding: 6px 9px; border-radius: 10px; font-size: 12px; font-weight: bold;
+            background: rgba(0, 0, 0, 0.8); border: 1px solid #00ff66;
+            padding: 5px 8px; border-radius: 9px; font-size: 11px; font-weight: bold;
         }
         #hp-bar-wrap {
-            position: fixed; top: 46px; left: 8px; z-index: 10;
-            background: rgba(0,0,0,0.75); border: 1px solid #444;
-            border-radius: 8px; padding: 4px 8px; width: 165px;
+            position: fixed; top: 42px; left: 8px; z-index: 10;
+            background: rgba(0,0,0,0.78); border: 1px solid #444;
+            border-radius: 8px; padding: 4px 8px; width: 175px;
         }
-        #hp-text { font-size: 11px; font-weight: bold; margin-bottom: 3px; }
+        #hp-text { font-size: 11px; font-weight: bold; margin-bottom: 3px; display:flex; justify-content:space-between; }
         #hp-track { width: 100%; height: 8px; background: #333; border-radius: 4px; overflow: hidden; }
         #hp-fill { width: 100%; height: 100%; background: #00ff66; transition: width 0.2s; }
 
         #targets-panel {
-            position: fixed; top: 46px; right: 8px; z-index: 10;
-            display: flex; flex-direction: column; gap: 4px; max-width: 170px;
-            max-height: 28vh; overflow-y: auto;
+            position: fixed; top: 42px; right: 8px; z-index: 10;
+            display: flex; flex-direction: column; gap: 4px; max-width: 175px;
+            max-height: 30vh; overflow-y: auto;
         }
         .target-btn {
-            background: rgba(20, 20, 20, 0.85); color: #fff; border: 1.5px solid #555;
+            background: rgba(15, 15, 15, 0.88); color: #fff; border: 1.5px solid #555;
             padding: 5px 8px; border-radius: 8px; font-size: 11px; font-weight: bold;
             text-align: left; cursor: pointer;
         }
         .target-btn.team-blue { border-left: 4px solid #00aaff; }
         .target-btn.team-red { border-left: 4px solid #ff3333; }
+        .target-btn.dead { opacity: 0.4; text-decoration: line-through; }
         .target-btn.selected {
-            border-color: #ffdd00; background: rgba(255, 50, 0, 0.45);
-            box-shadow: 0 0 8px rgba(255, 50, 0, 0.8);
+            border-color: #ffdd00; background: rgba(255, 40, 0, 0.5);
+            box-shadow: 0 0 10px rgba(255, 40, 0, 0.85);
         }
 
-        #btn-cam {
-            background: #22c55e; color: #000; border: none; padding: 6px 8px;
-            border-radius: 9px; font-weight: bold; font-size: 11px; cursor: pointer;
+        .top-btn {
+            border: none; padding: 6px 8px; border-radius: 8px;
+            font-weight: bold; font-size: 11px; cursor: pointer; color: #000;
         }
-        #btn-mode {
-            background: #00ccff; color: #000; border: none; padding: 6px 9px;
-            border-radius: 9px; font-weight: bold; font-size: 11px; cursor: pointer;
-        }
-        #btn-code {
-            background: #ff9900; color: #000; border: none; padding: 6px 10px;
-            border-radius: 9px; font-weight: bold; font-size: 11px; cursor: pointer;
-        }
+        #btn-cam { background: #22c55e; }
+        #btn-board { background: #a855f7; color: #fff; }
+        #btn-mode { background: #00ccff; }
+        #btn-code { background: #ff9900; }
 
         #weapon-switcher {
             position: fixed; bottom: 16px; left: 10px; z-index: 10;
@@ -148,23 +151,23 @@
         .w-btn.locked { opacity: 0.45; }
 
         #btn-fire {
-            position: fixed; bottom: 22px; right: 20px; z-index: 10;
-            width: 84px; height: 84px; border-radius: 50%;
-            background: radial-gradient(circle, #ff3300, #880000);
+[22.12.2026 21:32] Murodjon Qurbonov: position: fixed; bottom: 22px; right: 20px; z-index: 10;
+            width: 86px; height: 86px; border-radius: 50%;
+            background: radial-gradient(circle, #ff3300, #770000);
             border: 3px solid #fff; color: #fff; font-weight: bold; font-size: 15px;
-            box-shadow: 0 0 22px rgba(255, 51, 0, 0.8); cursor: pointer;
+            box-shadow: 0 0 24px rgba(255, 51, 0, 0.85); cursor: pointer;
             touch-action: none;
         }
         #btn-fire:active { transform: scale(0.92); }
 
         .modal-overlay {
-            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9);
-            z-index: 50; justify-content: center; align-items: center; padding: 20px;
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92);
+            z-index: 50; justify-content: center; align-items: center; padding: 16px;
         }
         #lobby-modal { display: flex; }
         .modal-box {
-            background: #16181c; border: 2px solid #00ff66; border-radius: 16px;
-            padding: 18px; width: 100%; max-width: 340px; text-align: center;
+            background: #14161a; border: 2px solid #00ff66; border-radius: 16px;
+            padding: 18px; width: 100%; max-width: 360px; text-align: center;
         }
         .modal-box input {
             width: 100%; padding: 11px; margin: 8px 0; border-radius: 8px;
@@ -176,8 +179,8 @@
             flex: 1; padding: 10px; border-radius: 8px; border: 2px solid #444;
             background: #222; color: #fff; font-weight: bold; cursor: pointer;
         }
-        .team-pick.active-blue { border-color: #00aaff; background: rgba(0,170,255,0.25); }
-        .team-pick.active-red { border-color: #ff3333; background: rgba(255,51,51,0.25); }
+        .team-pick.active-blue { border-color: #00aaff; background: rgba(0,170,255,0.28); }
+        .team-pick.active-red { border-color: #ff3333; background: rgba(255,51,51,0.28); }
         .modal-btns { display: flex; gap: 10px; margin-top: 10px; }
         .modal-btns button, .full-btn {
             flex: 1; width: 100%; padding: 11px; border: none; border-radius: 8px;
@@ -186,6 +189,10 @@
         .btn-green { background: #00ff66; color: #000; }
         .btn-gray { background: #444; color: #fff; }
         #code-msg { margin-top: 10px; font-size: 13px; color: #ffdd00; min-height: 18px; }
+
+        table.scoreboard { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12px; }
+        table.scoreboard th, table.scoreboard td { padding: 6px 4px; border-bottom: 1px solid #333; text-align: center; }
+        table.scoreboard th { color: #00ff66; font-size: 11px; }
     </style>
 </head>
 <body>
@@ -194,18 +201,20 @@
     <div id="fx-layer"></div>
     <div id="crosshair"></div>
     <div id="hit-toast"></div>
+    <div id="kill-feed"></div>
 
     <div id="hud-top">
-        <div class="hud-badge">🔥 <span id="weapon-name">AK-74</span> | 🎯 <span id="score">0</span></div>
-        <div style="display:flex; gap:5px;">
-            <button id="btn-cam" onclick="startCamera()">📷</button>
-            <button id="btn-mode" onclick="toggleFireMode()">AUTO</button>
-            <button id="btn-code">🔑 KOD</button>
+        <div class="hud-badge">🔥 <span id="weapon-name">AK-74</span> | 🏆 <span id="kd-mini">0 / 0</span></div>
+        <div style="display:flex; gap:4px;">
+            <button id="btn-cam" class="top-btn" onclick="startCamera()">📷</button>
+            <button id="btn-board" class="top-btn" onclick="openBoard()">🏆</button>
+            <button id="btn-mode" class="top-btn" onclick="toggleFireMode()">AUTO</button>
+            <button id="btn-code" class="top-btn">🔑</button>
         </div>
     </div>
 
     <div id="hp-bar-wrap">
-        <div id="hp-text">❤️ Jon: 100/100</div>
+        <div id="hp-text"><span>❤️ Jon: 100</span><span id="score">0 pt</span></div>
         <div id="hp-track"><div id="hp-fill"></div></div>
     </div>
 
@@ -216,73 +225,86 @@
     <div id="weapon-container">
         <div id="muzzle-flash"></div>
 
-        <svg id="svg-ak74" class="weapon-4k active" viewBox="0 0 460 230" xmlns="http://www.w3.org/2000/svg">
+        <!-- AK-74 4K -->
+        <svg id="svg-ak74" class="weapon-4k active" viewBox="0 0 500 240" xmlns="http://www.w3.org/2000/svg">
             <defs>
-                <linearGradient id="akMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8b949e"/><stop offset="40%" stop-color="#3c4248"/><stop offset="100%" stop-color="#090a0c"/></linearGradient>
-                <linearGradient id="akWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c96b2c"/><stop offset="100%" stop-color="#3d1706"/></linearGradient>
-                <linearGradient id="akPlum" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5d3f35"/><stop offset="100%" stop-color="#170d0a"/></linearGradient>
+                <linearGradient id="akSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b0b8c1"/><stop offset="25%" stop-color="#586069"/><stop offset="60%" stop-color="#24292e"/><stop offset="100%" stop-color="#050608"/></linearGradient>
+[22.12.2026 21:32] Murodjon Qurbonov: <linearGradient id="akWood4k" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e07a32"/><stop offset="50%" stop-color="#9c4212"/><stop offset="100%" stop-color="#3b1504"/></linearGradient>
+                <linearGradient id="akBakelite" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#c2591a"/><stop offset="100%" stop-color="#4f1e06"/></linearGradient>
             </defs>
-            <rect x="8" y="74" width="26" height="16" fill="url(#akMetal)" stroke="#111" stroke-width="1.5" rx="2"/>
-            <rect x="34" y="77" width="136" height="10" fill="url(#akMetal)" rx="1"/>
-            <rect x="46" y="64" width="96" height="9" fill="#2c3136" stroke="#111" rx="2"/>
-            <polygon points="42,77 48,54 56,54 58,77" fill="url(#akMetal)"/>
-            <path d="M128 69 L204 69 L204 98 L128 93 Z" fill="url(#akWood)" stroke="#2b1104" stroke-width="2"/>
-            <rect x="198" y="67" width="138" height="36" fill="url(#akMetal)" stroke="#0d0f12" stroke-width="2" rx="4"/>
-            <rect x="220" y="74" width="70" height="8" fill="#0d0f12" rx="2"/>
-            <path d="M210 103 Q194 156 166 190 L198 196 Q228 156 238 103 Z" fill="url(#akWood)" stroke="#2e1205" stroke-width="2"/>
-            <path d="M286 103 L305 168 L334 162 L312 103 Z" fill="url(#akPlum)" stroke="#111" stroke-width="2"/>
-            <path d="M336 75 L444 92 L438 148 L336 103 Z" fill="url(#akPlum)" stroke="#111" stroke-width="2"/>
+            <rect x="10" y="76" width="32" height="16" fill="url(#akSteel)" stroke="#0d1117" stroke-width="1.5" rx="2"/>
+            <rect x="42" y="79" width="142" height="10" fill="url(#akSteel)" rx="1"/>
+            <rect x="52" y="65" width="104" height="9" fill="url(#akSteel)" stroke="#0d1117" rx="2"/>
+            <polygon points="48,79 54,52 62,52 64,79" fill="url(#akSteel)" stroke="#0d1117"/>
+            <path d="M138 69 L216 69 L216 101 L138 96 Z" fill="url(#akWood4k)" stroke="#2b1104" stroke-width="2"/>
+            <rect x="150" y="76" width="52" height="4" fill="#2b1104" rx="2"/>
+            <rect x="150" y="86" width="52" height="4" fill="#2b1104" rx="2"/>
+            <rect x="210" y="67" width="146" height="38" fill="url(#akSteel)" stroke="#050608" stroke-width="2" rx="4"/>
+            <rect x="234" y="74" width="76" height="9" fill="#090a0c" rx="2"/>
+            <line x1="216" y1="71" x2="350" y2="71" stroke="#fff" stroke-opacity="0.28" stroke-width="1.5"/>
+            <path d="M222 105 Q204 162 174 198 L208 206 Q240 162 252 105 Z" fill="url(#akBakelite)" stroke="#2e1205" stroke-width="2"/>
+            <path d="M302 105 L324 176 L354 168 L330 105 Z" fill="#1e1918" stroke="#000" stroke-width="2"/>
+            <path d="M356 76 L474 96 L468 156 L356 106 Z" fill="url(#akWood4k)" stroke="#2b1104" stroke-width="2"/>
         </svg>
 
-        <svg id="svg-glock" class="weapon-4k" viewBox="0 0 340 230" xmlns="http://www.w3.org/2000/svg">
-            <rect x="65" y="60" width="190" height="42" fill="#3a4046" stroke="#0d0d0d" stroke-width="2.5" rx="3"/>
-            <rect x="75" y="54" width="12" height="6" fill="#00ff66"/>
-            <rect x="232" y="54" width="12" height="6" fill="#00ff66"/>
-            <path d="M210 66 v30 M218 66 v30 M226 66 v30 M234 66 v30" stroke="#111" stroke-width="3"/>
-            <path d="M72 102 L248 102 L240 124 L205 124 L224 202 L172 206 L154 124 L80 120 Z" fill="#181a1c" stroke="#333" stroke-width="2"/>
-            <path d="M138 124 L144 148 L166 148" stroke="#1a1a1a" stroke-width="6" fill="none"/>
+        <!-- Glock 17 4K -->
+        <svg id="svg-glock" class="weapon-4k" viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="gSlide" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8b949e"/><stop offset="40%" stop-color="#3c4248"/><stop offset="100%" stop-color="#111"/></linearGradient>
+            </defs>
+            <rect x="70" y="60" width="204" height="44" fill="url(#gSlide)" stroke="#000" stroke-width="2.5" rx="3"/>
+            <line x1="76" y1="65" x2="268" y2="65" stroke="#fff" stroke-opacity="0.3" stroke-width="2"/>
+            <rect x="82" y="53" width="12" height="7" fill="#00ff66"/>
+            <rect x="246" y="53" width="12" height="7" fill="#00ff66"/>
+            <path d="M220 68 v30 M228 68 v30 M236 68 v30 M244 68 v30" stroke="#090a0c" stroke-width="3.5"/>
+            <path d="M78 104 L264 104 L256 128 L218 128 L238 212 L182 216 L164 128 L86 124 Z" fill="#181a1c" stroke="#333" stroke-width="2"/>
+            <path d="M148 128 L154 152 L178 152" stroke="#1a1a1a" stroke-width="6" fill="none"/>
         </svg>
 
-        <svg id="svg-m9" class="weapon-4k" viewBox="0 0 360 230" xmlns="http://www.w3.org/2000/svg">
-            <rect x="46" y="72" width="34" height="16" fill="#374151" rx="2"/>
-            <rect x="78" y="64" width="188" height="36" fill="#4b5563" stroke="#0f1115" stroke-width="2" rx="4"/>
-            <path d="M84 100 L258 100 L248 124 L212 124 L234 206 L178 210 L160 124 L92 118 Z" fill="#1c1f24" stroke="#333" stroke-width="2"/>
-            <path d="M192 130 L222 130 L228 194 L194 196 Z" fill="#121212" stroke="#444" stroke-width="2"/>
+        <!-- Beretta M9 4K -->
+        <svg id="svg-m9" class="weapon-4k" viewBox="0 0 380 240" xmlns="http://www.w3.org/2000/svg">
+            <rect x="46" y="72" width="38" height="16" fill="url(#akSteel)" rx="2"/>
+            <rect x="82" y="64" width="198" height="38" fill="url(#akSteel)" stroke="#050608" stroke-width="2" rx="4"/>
+            <path d="M88 102 L270 102 L260 128 L224 128 L246 214 L188 218 L168 128 L98 122 Z" fill="#1c1f24" stroke="#333" stroke-width="2"/>
+            <path d="M202 134 L234 134 L240 202 L204 204 Z" fill="#0d0d0d" stroke="#444" stroke-width="2"/>
         </svg>
 
-        <svg id="svg-pm" class="weapon-4k" viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">
-            <rect x="82" y="68" width="152" height="34" fill="#374151" stroke="#111" stroke-width="2" rx="5"/>
-            <path d="M86 102 L228 102 L220 122 L192 122 L212 198 L162 200 L146 122 L92 118 Z" fill="#181a1d"/>
-            <path d="M174 126 L204 126 L208 190 L172 192 Z" fill="#7c2d12" stroke="#240b05" stroke-width="2"/>
-            <circle cx="190" cy="158" r="6" fill="#d97757"/>
+        <!-- Makarov 4K -->
+        <svg id="svg-pm" class="weapon-4k" viewBox="0 0 340 240" xmlns="http://www.w3.org/2000/svg">
+            <rect x="86" y="68" width="160" height="36" fill="url(#akSteel)" stroke="#000" stroke-width="2" rx="5"/>
+            <path d="M90 104 L240 104 L232 126 L202 126 L222 206 L170 208 L154 126 L98 122 Z" fill="#181a1d"/>
+            <path d="M182 130 L214 130 L218 198 L180 200 Z" fill="url(#akBakelite)" stroke="#240b05" stroke-width="2"/>
+            <circle cx="198" cy="164" r="6" fill="#ff9e66"/>
+        </svg>
+[22.12.2026 21:32] Murodjon Qurbonov: <!-- SVD 4K -->
+        <svg id="svg-svd" class="weapon-4k" viewBox="0 0 520 240" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="88" width="190" height="9" fill="url(#akSteel)"/>
+            <path d="M144 76 L254 76 L254 102 L144 98 Z" fill="url(#akWood4k)" stroke="#2e1505" stroke-width="2"/>
+            <rect x="248" y="73" width="132" height="34" fill="url(#akSteel)" stroke="#050608" stroke-width="2" rx="3"/>
+            <rect x="274" y="107" width="42" height="54" fill="#1b1e22" transform="rotate(-12 274 107)"/>
+            <rect x="254" y="34" width="120" height="24" fill="url(#akSteel)" stroke="#000" stroke-width="1.5" rx="4"/>
+            <circle cx="254" cy="46" r="10" fill="#00ccff" fill-opacity="0.5" stroke="#222" stroke-width="2"/>
+            <path d="M380 80 L504 96 L498 154 L380 107 Z" fill="url(#akWood4k)" stroke="#2e1505" stroke-width="2"/>
         </svg>
 
-        <svg id="svg-svd" class="weapon-4k" viewBox="0 0 500 230" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="86" width="184" height="9" fill="#374151"/>
-            <path d="M138 76 L242 76 L242 100 L138 96 Z" fill="#9a3412" stroke="#2e1505" stroke-width="2"/>
-            <rect x="236" y="73" width="126" height="32" fill="#25292e" stroke="#111" stroke-width="2" rx="3"/>
-            <rect x="262" y="105" width="40" height="52" fill="#1b1e22" transform="rotate(-12 262 105)"/>
-            <rect x="242" y="38" width="112" height="22" fill="#4b5563" stroke="#111" stroke-width="1.5" rx="4"/>
-            <circle cx="242" cy="49" r="9" fill="#00ccff" fill-opacity="0.4" stroke="#222" stroke-width="2"/>
-            <path d="M362 80 L482 94 L476 148 L362 105 Z" fill="#9a3412" stroke="#2e1505" stroke-width="2"/>
+        <!-- RPG-7 4K -->
+        <svg id="svg-rpg7" class="weapon-4k" viewBox="0 0 500 240" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 102 L72 64 L106 76 L106 128 L72 140 Z" fill="#5b6e3f" stroke="#111" stroke-width="2"/>
+            <rect x="72" y="72" width="14" height="60" fill="#ffbe0b"/>
+            <rect x="102" y="82" width="380" height="40" fill="#3a4727" stroke="#000" stroke-width="2" rx="5"/>
+            <rect x="226" y="78" width="124" height="48" fill="url(#akWood4k)" stroke="#241004" stroke-width="2" rx="4"/>
+            <rect x="188" y="122" width="26" height="60" fill="#1e2226" transform="rotate(10 188 122)"/>
+            <rect x="284" y="122" width="24" height="50" fill="#1e2226" transform="rotate(8 284 122)"/>
+            <rect x="140" y="34" width="60" height="20" fill="#111" rx="3"/>
         </svg>
 
-        <svg id="svg-rpg7" class="weapon-4k" viewBox="0 0 480 230" xmlns="http://www.w3.org/2000/svg">
-            <path d="M8 100 L68 64 L100 76 L100 124 L68 136 Z" fill="#4d5e35" stroke="#111" stroke-width="2"/>
-            <rect x="68" y="72" width="12" height="56" fill="#ffbe0b"/>
-            <rect x="96" y="80" width="366" height="38" fill="#364224" stroke="#111" stroke-width="2" rx="5"/>
-            <rect x="216" y="76" width="118" height="46" fill="#8f4a1c" stroke="#241004" stroke-width="2" rx="4"/>
-            <rect x="180" y="118" width="24" height="58" fill="#1e2226" transform="rotate(10 180 118)"/>
-            <rect x="272" y="118" width="22" height="48" fill="#1e2226" transform="rotate(8 272 118)"/>
-            <rect x="134" y="34" width="56" height="18" fill="#111" rx="3"/>
-        </svg>
-
+        <!-- Granata 4K -->
         <svg id="svg-grenade" class="weapon-4k" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="130" cy="148" rx="62" ry="74" fill="#4d612a" stroke="#111" stroke-width="3"/>
-            <path d="M70 136 Q130 158 190 136 M74 168 Q130 188 186 168 M94 102 Q130 118 166 102" stroke="#18210d" stroke-width="4" fill="none"/>
-            <rect x="114" y="54" width="32" height="24" fill="#6b7280" stroke="#111" stroke-width="2" rx="3"/>
-            <path d="M114 58 L196 96 L182 158" stroke="#9ca3af" stroke-width="11" fill="none" stroke-linecap="round"/>
-            <circle cx="90" cy="68" r="18" stroke="#d1d5db" stroke-width="5" fill="none"/>
+            <ellipse cx="130" cy="148" rx="64" ry="76" fill="#4d612a" stroke="#0d1117" stroke-width="3"/>
+            <path d="M68 136 Q130 160 192 136 M72 168 Q130 190 188 168 M92 102 Q130 120 168 102" stroke="#18210d" stroke-width="4" fill="none"/>
+            <rect x="114" y="52" width="32" height="26" fill="url(#akSteel)" stroke="#000" stroke-width="2" rx="3"/>
+            <path d="M114 56 L198 96 L184 160" stroke="#9ca3af" stroke-width="11" fill="none" stroke-linecap="round"/>
+            <circle cx="88" cy="68" r="18" stroke="#d1d5db" stroke-width="5" fill="none"/>
         </svg>
     </div>
 
@@ -298,6 +320,7 @@
 
     <button id="btn-fire">OTISH</button>
 
+    <!-- LOBBY MODAL -->
     <div id="lobby-modal" class="modal-overlay">
         <div class="modal-box">
             <h2>🎮 Kontrcamera 4K</h2>
@@ -306,12 +329,25 @@
             <input type="text" id="room-code" placeholder="Xona kodi (masalan: 777)" value="777">
             <div class="team-select">
                 <button class="team-pick active-blue" id="pick-blue" onclick="pickTeam('blue')">🔵 KO'K</button>
-                <button class="team-pick" id="pick-red" onclick="pickTeam('red')">🔴 QIZIL</button>
+[22.12.2026 21:32] Murodjon Qurbonov: <button class="team-pick" id="pick-red" onclick="pickTeam('red')">🔴 QIZIL</button>
             </div>
             <button class="full-btn btn-green" onclick="joinRoom()">O'YINNI BOSHLASH</button>
         </div>
     </div>
 
+    <!-- SCOREBOARD MODAL -->
+    <div id="board-modal" class="modal-overlay">
+        <div class="modal-box" style="border-color:#a855f7;">
+            <h3>🏆 G'oliblar va Mag'lublar</h3>
+            <table class="scoreboard">
+                <thead><tr><th>O'yinchi</th><th>Jamoa</th><th>O'ldirdi</th><th>O'ldi</th><th>Ball</th></tr></thead>
+                <tbody id="board-body"></tbody>
+            </table>
+            <button class="full-btn btn-gray" onclick="document.getElementById('board-modal').style.display='none'">YOPISH</button>
+        </div>
+    </div>
+
+    <!-- CODE MODAL -->
     <div id="code-modal" class="modal-overlay">
         <div class="modal-box" style="border-color:#ff9900;">
             <h3>Maxfiy kodni kiriting</h3>
@@ -325,10 +361,11 @@
         </div>
     </div>
 
+    <!-- DEAD MODAL -->
     <div id="dead-modal" class="modal-overlay">
         <div class="modal-box" style="border-color:#ff3333;">
             <h2 style="color:#ff3333;">💀 SIZ MAG'LUB BO'LDINGIZ</h2>
-            <p style="font-size:13px; color:#ccc; margin:10px 0;">Qayta jangga qaytish uchun tugmani bosing</p>
+            <p id="killer-info" style="font-size:13px; color:#ffdd00; margin:10px 0;"></p>
             <button class="full-btn btn-green" onclick="respawn()">QAYTA TIRILISH</button>
         </div>
     </div>
@@ -345,30 +382,17 @@
         let currentStream = null;
         async function startCamera() {
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                showToast("Brauzer kamerani qo'llamaydi");
-                return;
+                showToast("Brauzer kamerani qo'llamaydi"); return;
             }
-            if (currentStream) {
-                currentStream.getTracks().forEach(t => t.stop());
-            }
+            if (currentStream) currentStream.getTracks().forEach(t => t.stop());
             try {
-                currentStream = await navigator.mediaDevices.getUserMedia({
-                    video: { facingMode: { ideal: "environment" } },
-                    audio: false
-                });
-                video.srcObject = currentStream;
-                await video.play();
+                currentStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+                video.srcObject = currentStream; await video.play();
             } catch (err) {
                 try {
-                    currentStream = await navigator.mediaDevices.getUserMedia({
-                        video: true,
-                        audio: false
-                    });
-                    video.srcObject = currentStream;
-                    await video.play();
-                } catch (e) {
-                    showToast("📷 Kamera ruxsati berilmadi");
-                }
+                    currentStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                    video.srcObject = currentStream; await video.play();
+                } catch (e) { showToast("📷 Kamera ruxsati berilmadi"); }
             }
         }
         startCamera();
@@ -378,15 +402,17 @@
             glock:   { name: 'Glock 17',   icon: '🔫', anim: 'anim-pistol',  dmg: 15, pts: 12, unlocked: false },
             m9:      { name: 'Beretta M9', icon: '🔫', anim: 'anim-pistol',  dmg: 15, pts: 12, unlocked: false },
             pm:      { name: 'Makarov',    icon: '🔫', anim: 'anim-pistol',  dmg: 14, pts: 10, unlocked: false },
-            svd:     { name: 'SVD',        icon: '🎯', anim: 'anim-sniper',  dmg: 65, pts: 45, unlocked: false },
+[22.12.2026 21:32] Murodjon Qurbonov: svd:     { name: 'SVD',        icon: '🎯', anim: 'anim-sniper',  dmg: 65, pts: 45, unlocked: false },
             rpg7:    { name: 'RPG-7',      icon: '🚀', anim: 'anim-rpg',     dmg: 95, pts: 60, unlocked: false },
             grenade: { name: 'Granata',    icon: '💣', anim: 'anim-grenade', dmg: 80, pts: 40, unlocked: false }
         };
 
-        let currentWeapon = 'ak74', autoMode = true, autoTimer = null, score = 0;
+        let currentWeapon = 'ak74', autoMode = true, autoTimer = null;
         let myId = 'p_' + Math.random().toString(36).substr(2, 7);
-        let myName = "O'yinchi", myTeam = 'blue', roomCode = '777', myHp = 100;
-        let selectedTargetId = null, roomRef = null;
+        let myName = "O'yinchi", myTeam = 'blue', roomCode = '777';
+        let myHp = 100, myKills = 0, myDeaths = 0, score = 0;
+        let selectedTargetId = null, roomRef = null, killFeedRef = null, lastPlayersData = {};
+        let isDead = false;
 
         function pickTeam(t) {
             myTeam = t;
@@ -402,54 +428,93 @@
             startCamera();
 
             roomRef = db.ref('rooms/' + roomCode + '/players');
+            killFeedRef = db.ref('rooms/' + roomCode + '/kills');
+
             const myRef = roomRef.child(myId);
-            myRef.set({ name: myName, team: myTeam, hp: 100, score: 0 });
+            myRef.set({ name: myName, team: myTeam, hp: 100, kills: 0, deaths: 0, score: 0, lastAttacker: '' });
             myRef.onDisconnect().remove();
+
+            killFeedRef.limitToLast(4).on('child_added', snap => {
+                const k = snap.val();
+                if (!k) return;
+                const feed = document.getElementById('kill-feed');
+                const div = document.createElement('div');
+                div.textContent = 💀 ${k.killer} → ${k.victim};
+                feed.appendChild(div);
+                setTimeout(() => div.remove(), 5000);
+            });
 
             roomRef.on('value', snap => {
                 const players = snap.val() || {};
+                lastPlayersData = players;
                 const panel = document.getElementById('targets-panel');
                 panel.innerHTML = '<div style="font-size:10px; text-align:right; color:#aaa;">Raqibni belgilang:</div>';
 
                 if (players[myId]) {
-                    const newHp = players[myId].hp;
+                    const me = players[myId];
+                    myKills = me.kills || 0;
+                    myDeaths = me.deaths || 0;
+                    score = me.score || 0;
+                    document.getElementById('kd-mini').textContent = ${myKills} / ${myDeaths};
+                    document.getElementById('score').textContent = ${score} pt;
+
+                    const newHp = me.hp;
                     if (newHp < myHp) {
                         flashScreen('rgba(255, 0, 0, 0.55)');
                         if (navigator.vibrate) navigator.vibrate([100, 30, 100]);
-                        showToast(`⚠️ -${myHp - newHp} HP`);
+                        showToast(⚠️ -${myHp - newHp} HP);
                     }
                     myHp = newHp;
                     updateHpUI();
-                    if (myHp <= 0) { stopAutoFire(); document.getElementById('dead-modal').style.display = 'flex'; }
+
+                    if (myHp <= 0 && !isDead) {
+                        isDead = true;
+                        stopAutoFire();
+                        document.getElementById('killer-info').textContent = me.lastAttacker ? Sizni ${me.lastAttacker} yo'q qildi! : '';
+                        document.getElementById('dead-modal').style.display = 'flex';
+                        myRef.update({ deaths: myDeaths + 1 });
+                    }
                 }
 
                 Object.keys(players).forEach(id => {
-                    if (id === myId) return;
+[22.12.2026 21:32] Murodjon Qurbonov: if (id === myId) return;
                     const p = players[id];
                     const btn = document.createElement('button');
-                    btn.className = `target-btn team-${p.team}` + (id === selectedTargetId ? ' selected' : '');
-                    btn.textContent = `${p.team === 'blue' ? '🔵' : '🔴'} ${p.name} (${p.hp} HP)`;
+                    btn.className = target-btn team-${p.team} + (p.hp <= 0 ? ' dead' : '') + (id === selectedTargetId ? ' selected' : '');
+                    btn.textContent = ${p.team === 'blue' ? '🔵' : '🔴'} ${p.name} (${p.hp} HP);
                     btn.onclick = () => {
                         selectedTargetId = (selectedTargetId === id) ? null : id;
                         document.getElementById('crosshair').classList.toggle('locked', !!selectedTargetId);
-                        showToast(selectedTargetId ? `🎯 Nishon: ${p.name}` : 'Nishon bekor qilindi');
+                        showToast(selectedTargetId ? 🎯 Nishon: ${p.name} : 'Nishon bekor qilindi');
                     };
                     panel.appendChild(btn);
                 });
             });
         }
 
+        function openBoard() {
+            const tbody = document.getElementById('board-body');
+            tbody.innerHTML = '';
+            const arr = Object.values(lastPlayersData).sort((a, b) => (b.kills  0) - (a.kills  0));
+            arr.forEach(p => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = <td>${p.name}</td><td>${p.team === 'blue' ? '🔵' : '🔴'}</td><td><b>${p.kills || 0}</b></td><td>${p.deaths || 0}</td><td>${p.score || 0}</td>;
+                tbody.appendChild(tr);
+            });
+            document.getElementById('board-modal').style.display = 'flex';
+        }
+
         function updateHpUI() {
-            document.getElementById('hp-text').textContent = `❤️ Jon: ${Math.max(0, myHp)}/100`;
+            document.getElementById('hp-text').firstChild.textContent = ❤️ Jon: ${Math.max(0, myHp)};
             const fill = document.getElementById('hp-fill');
             fill.style.width = Math.max(0, myHp) + '%';
             fill.style.background = myHp > 50 ? '#00ff66' : (myHp > 25 ? '#ffaa00' : '#ff2200');
         }
 
         function respawn() {
-            myHp = 100; updateHpUI();
+            isDead = false; myHp = 100; updateHpUI();
             document.getElementById('dead-modal').style.display = 'none';
-            if (roomRef) roomRef.child(myId).update({ hp: 100 });
+            if (roomRef) roomRef.child(myId).update({ hp: 100, lastAttacker: '' });
         }
 
         function showToast(text) {
@@ -479,12 +544,12 @@
             if (type === 'ak74') {
                 n.buffer = createNoise(0.14); f.type = 'bandpass'; f.frequency.value = 1100;
                 g.gain.setValueAtTime(0.9, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.13);
-            } else if (type === 'glock' || type === 'm9' || type === 'pm') {
+            } else if (type === 'glock'  type === 'm9'  type === 'pm') {
                 n.buffer = createNoise(0.12); f.type = 'highpass'; f.frequency.value = type === 'glock' ? 1450 : (type === 'm9' ? 1150 : 850);
                 g.gain.setValueAtTime(0.85, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.11);
             } else if (type === 'svd') {
                 n.buffer = createNoise(0.45); f.type = 'bandpass'; f.frequency.value = 700;
-                g.gain.setValueAtTime(1.2, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.44);
+[22.12.2026 21:32] Murodjon Qurbonov: g.gain.setValueAtTime(1.2, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.44);
             } else if (type === 'rpg7') {
                 n.buffer = createNoise(0.9); f.type = 'lowpass'; f.frequency.setValueAtTime(1200, now); f.frequency.exponentialRampToValueAtTime(120, now + 0.85);
                 g.gain.setValueAtTime(0.95, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.88);
@@ -517,7 +582,7 @@
         function selectWeapon(w) {
             if (!weaponInfo[w].unlocked) {
                 document.getElementById('code-modal').style.display = 'flex';
-                document.getElementById('code-msg').textContent = `${weaponInfo[w].name} ni ochish uchun kod kiriting!`;
+                document.getElementById('code-msg').textContent = ${weaponInfo[w].name} ni ochish uchun kod kiriting!;
                 return;
             }
             stopAutoFire(); currentWeapon = w;
@@ -528,8 +593,9 @@
             document.getElementById('weapon-name').textContent = weaponInfo[w].name;
             document.getElementById('btn-mode').style.display = (w === 'ak74') ? 'inline-block' : 'none';
         }
+
         function fireOnce() {
-            if (myHp <= 0) return;
+            if (isDead || myHp <= 0) return;
             initAudio();
             const info = weaponInfo[currentWeapon];
             const svg = document.getElementById('svg-' + currentWeapon);
@@ -537,25 +603,43 @@
             svg.classList.remove('anim-rifle', 'anim-pistol', 'anim-sniper', 'anim-rpg', 'anim-grenade');
             void svg.offsetWidth; svg.classList.add(info.anim);
             play5DSound(currentWeapon);
+
             if (currentWeapon !== 'grenade') {
                 muzzle.style.opacity = '1';
                 setTimeout(() => muzzle.style.opacity = '0', currentWeapon === 'rpg7' ? 160 : 55);
-                flashScreen(currentWeapon === 'rpg7' ? 'rgba(255,100,0,0.4)' : 'rgba(255,220,100,0.22)');
+                flashScreen(currentWeapon === 'rpg7' ? 'rgba(255,100,0,0.45)' : 'rgba(255,220,100,0.22)');
                 if (navigator.vibrate) navigator.vibrate(currentWeapon === 'svd' || currentWeapon === 'rpg7' ? 120 : 35);
             }
-            if (roomRef && selectedTargetId) {
-                roomRef.child(selectedTargetId).child('hp').transaction(hp => hp === null ? hp : Math.max(0, hp - info.dmg));
-                showToast(`💥 TEGDI! -${info.dmg} HP`);
+
+            if (roomRef && selectedTargetId && lastPlayersData[selectedTargetId]) {
+                const target = lastPlayersData[selectedTargetId];
+[22.12.2026 21:32] Murodjon Qurbonov: if (target.hp > 0) {
+                    const targetRef = roomRef.child(selectedTargetId);
+                    targetRef.update({ lastAttacker: myName });
+                    targetRef.child('hp').transaction(hp => {
+                        if (hp === null || hp <= 0) return hp;
+                        return Math.max(0, hp - info.dmg);
+                    }, (err, committed, snap) => {
+                        if (committed && snap.val() === 0) {
+                            roomRef.child(myId).child('kills').transaction(k => (k || 0) + 1);
+                            roomRef.child(myId).child('score').transaction(s => (s || 0) + 100);
+                            killFeedRef.push({ killer: myName, victim: target.name, time: Date.now() });
+                            showToast(🏆 YO'Q QILINDI! +1 KILL);
+                        } else if (committed) {
+                            showToast(💥 TEGDI! -${info.dmg} HP);
+                        }
+                    });
+                } else {
+                    showToast(⚠️ ${target.name} allaqachon o'lgan);
+                }
             }
-            score += info.pts;
-            document.getElementById('score').textContent = score;
-            if (roomRef) roomRef.child(myId).update({ score: score });
         }
+
         function stopAutoFire() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
         const fireBtn = document.getElementById('btn-fire');
         fireBtn.addEventListener('pointerdown', (e) => {
             e.preventDefault(); fireOnce();
-            if (currentWeapon === 'ak74' && autoMode) { stopAutoFire(); autoTimer = setInterval(fireOnce, 115); }
+            if (currentWeapon === 'ak74' && autoMode) { stopAutoFire(); autoTimer = setInterval(fireOnce, 125); }
         });
         window.addEventListener('pointerup', stopAutoFire);
         window.addEventListener('pointercancel', stopAutoFire);
@@ -565,7 +649,7 @@
             if (e.gamma !== null && e.beta !== null) {
                 const mx = Math.max(-25, Math.min(25, e.gamma * 0.8));
                 const my = Math.max(-15, Math.min(15, (e.beta - 45) * 0.5));
-                weaponBox.style.transform = `translate3d(${mx}px, ${my}px, 0) rotateY(${-mx * 0.6}deg) rotateX(${my * 0.4}deg)`;
+                weaponBox.style.transform = translate3d(${mx}px, ${my}px, 0) rotateY(${-mx * 0.6}deg) rotateX(${my * 0.4}deg);
             }
         });
 
@@ -573,7 +657,7 @@
             weaponInfo[key].unlocked = true;
             const b = document.getElementById('btn-w-' + key);
             b.classList.remove('locked');
-            b.textContent = `${weaponInfo[key].icon} ${weaponInfo[key].name}`;
+            b.textContent = ${weaponInfo[key].icon} ${weaponInfo[key].name};
         }
         document.getElementById('btn-code').onclick = () => {
             document.getElementById('code-modal').style.display = 'flex';
@@ -586,7 +670,7 @@
             const val = document.getElementById('code-input').value.trim().toUpperCase();
             const msg = document.getElementById('code-msg');
             const codes = { GLOCK: 'glock', M9: 'm9', PM: 'pm', SVD: 'svd', RPG7: 'rpg7', GRENADE: 'grenade' };
-            if (codes[val]) { unlockWeapon(codes[val]); selectWeapon(codes[val]); msg.textContent = `✅ ${weaponInfo[codes[val]].name} ochildi!`; }
+            if (codes[val]) { unlockWeapon(codes[val]); selectWeapon(codes[val]); msg.textContent = ✅ ${weaponInfo[codes[val]].name} ochildi!; }
             else if (val === 'ALL') { Object.keys(codes).forEach(k => unlockWeapon(codes[k])); msg.textContent = '✅ Barcha qurollar ochildi!'; }
             else { msg.textContent = '❌ Noto‘g‘ri kod!'; return; }
             document.getElementById('code-input').value = '';
@@ -595,3 +679,618 @@
     </script>
 </body>
 </html>
+[22.12.2026 21:34] Murodjon Qurbonov: <!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kontrcamera 4K AR - Jamoaviy</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+        body { background: #000; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #fff; }
+
+        #camera-feed {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            object-fit: cover; z-index: 1; background: #000;
+        }
+        #fx-layer {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none; z-index: 2; transition: background 0.08s;
+        }
+
+        #crosshair {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 40px; height: 40px; z-index: 4; pointer-events: none;
+        }
+        #crosshair::before, #crosshair::after {
+            content: ''; position: absolute; background: #00ff66; box-shadow: 0 0 10px #00ff66;
+        }
+        #crosshair::before { top: 19px; left: 0; width: 40px; height: 2px; }
+        #crosshair::after { top: 0; left: 19px; width: 2px; height: 40px; }
+        #crosshair.locked::before, #crosshair.locked::after {
+            background: #ff1100; box-shadow: 0 0 14px #ff1100;
+        }
+
+        #weapon-container {
+            position: fixed; bottom: -16px; right: 0; width: 88vw; max-width: 500px;
+            z-index: 3; pointer-events: none;
+            perspective: 1100px; transform-style: preserve-3d;
+            transition: transform 0.05s ease-out;
+        }
+        .weapon-4k {
+            display: none; width: 100%; height: auto; transform-origin: bottom right;
+            filter: drop-shadow(0 22px 28px rgba(0,0,0,0.95)) contrast(1.22) saturate(1.15);
+        }
+        .weapon-4k.active { display: block; }
+
+        @keyframes recoilRifle {
+            0% { transform: translateZ(0) rotateX(0deg) translate(0, 0); }
+            30% { transform: translateZ(-60px) rotateX(20deg) rotateY(-6deg) translate(16px, 22px); }
+            100% { transform: translateZ(0) rotateX(0deg) translate(0, 0); }
+        }
+        @keyframes recoilPistol {
+            0% { transform: translateZ(0) rotateX(0deg) translate(0, 0); }
+            30% { transform: translateZ(-45px) rotateX(28deg) translate(10px, 18px); }
+            100% { transform: translateZ(0) rotateX(0deg) translate(0, 0); }
+        }
+        @keyframes recoilSniper {
+            0% { transform: translateZ(0) rotateX(0deg) translate(0, 0); }
+            25% { transform: translateZ(-85px) rotateX(28deg) translate(28px, 34px); }
+            100% { transform: translateZ(0) rotateX(0deg) translate(0, 0); }
+        }
+        @keyframes recoilRPG {
+            0% { transform: translateZ(0) rotateX(0deg) translate(0, 0); }
+            25% { transform: translateZ(-100px) rotateX(30deg) translate(38px, 44px) scale(1.09); }
+            100% { transform: translateZ(0) rotateX(0deg) translate(0, 0); }
+        }
+        @keyframes throwGrenade {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            40% { transform: translate(-60px, -190px) scale(0.7) rotate(-50deg); opacity: 0.9; }
+            60% { transform: translate(-110px, -290px) scale(0.2) rotate(-100deg); opacity: 0; }
+            100% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+        }
+        .anim-rifle { animation: recoilRifle 0.1s ease-out; }
+        .anim-pistol { animation: recoilPistol 0.14s ease-out; }
+        .anim-sniper { animation: recoilSniper 0.35s ease-out; }
+        .anim-rpg { animation: recoilRPG 0.45s ease-out; }
+        .anim-grenade { animation: throwGrenade 0.7s ease-in-out; }
+[22.12.2026 21:34] Murodjon Qurbonov: #muzzle-flash {
+            position: absolute; top: 26%; left: 10%; width: 160px; height: 160px;
+            background: radial-gradient(circle, #fff 10%, #ffdd00 35%, rgba(255,60,0,0.6) 60%, rgba(255,60,0,0) 80%);
+            border-radius: 50%; opacity: 0; pointer-events: none; z-index: 4;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: screen;
+        }
+        #kill-feed {
+            position: fixed; top: 88px; left: 8px; z-index: 12;
+            font-size: 11px; font-weight: bold; color: #ffdd00;
+            text-shadow: 0 2px 6px #000; pointer-events: none;
+            display: flex; flex-direction: column; gap: 3px;
+        }
+        #hit-toast {
+            position: fixed; top: 38%; left: 50%; transform: translate(-50%, -50%);
+            font-size: 20px; font-weight: bold; color: #ffdd00;
+            text-shadow: 0 2px 12px #000; z-index: 15; pointer-events: none;
+            opacity: 0; transition: opacity 0.2s; text-align: center;
+        }
+
+        #hud-top {
+            position: fixed; top: 8px; left: 8px; right: 8px; z-index: 10;
+            display: flex; justify-content: space-between; align-items: center; gap: 4px;
+        }
+        .hud-badge {
+            background: rgba(0, 0, 0, 0.8); border: 1px solid #00ff66;
+            padding: 5px 8px; border-radius: 9px; font-size: 11px; font-weight: bold;
+        }
+        #hp-bar-wrap {
+            position: fixed; top: 42px; left: 8px; z-index: 10;
+            background: rgba(0,0,0,0.78); border: 1px solid #444;
+            border-radius: 8px; padding: 4px 8px; width: 175px;
+        }
+        #hp-text { font-size: 11px; font-weight: bold; margin-bottom: 3px; display:flex; justify-content:space-between; }
+        #hp-track { width: 100%; height: 8px; background: #333; border-radius: 4px; overflow: hidden; }
+        #hp-fill { width: 100%; height: 100%; background: #00ff66; transition: width 0.2s; }
+
+        #targets-panel {
+            position: fixed; top: 42px; right: 8px; z-index: 10;
+            display: flex; flex-direction: column; gap: 4px; max-width: 175px;
+            max-height: 30vh; overflow-y: auto;
+        }
+        .target-btn {
+            background: rgba(15, 15, 15, 0.88); color: #fff; border: 1.5px solid #555;
+            padding: 5px 8px; border-radius: 8px; font-size: 11px; font-weight: bold;
+            text-align: left; cursor: pointer;
+        }
+        .target-btn.team-blue { border-left: 4px solid #00aaff; }
+        .target-btn.team-red { border-left: 4px solid #ff3333; }
+        .target-btn.dead { opacity: 0.4; text-decoration: line-through; }
+        .target-btn.selected {
+            border-color: #ffdd00; background: rgba(255, 40, 0, 0.5);
+            box-shadow: 0 0 10px rgba(255, 40, 0, 0.85);
+        }
+
+        .top-btn {
+            border: none; padding: 6px 8px; border-radius: 8px;
+            font-weight: bold; font-size: 11px; cursor: pointer; color: #000;
+        }
+        #btn-cam { background: #22c55e; }
+        #btn-board { background: #a855f7; color: #fff; }
+        #btn-mode { background: #00ccff; }
+        #btn-code { background: #ff9900; }
+
+        #weapon-switcher {
+            position: fixed; bottom: 16px; left: 10px; z-index: 10;
+            display: flex; flex-direction: column; gap: 5px;
+            max-height: 44vh; overflow-y: auto; padding-right: 4px;
+        }
+        .w-btn {
+            background: rgba(20, 20, 20, 0.85); color: #fff; border: 1.5px solid #555;
+            padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: bold;
+            cursor: pointer; text-align: left; white-space: nowrap;
+        }
+        .w-btn.active { border-color: #00ff66; background: rgba(0, 255, 102, 0.25); color: #00ff66; }
+        .w-btn.locked { opacity: 0.45; }
+
+        #btn-fire {
+[22.12.2026 21:34] Murodjon Qurbonov: position: fixed; bottom: 22px; right: 20px; z-index: 10;
+            width: 86px; height: 86px; border-radius: 50%;
+            background: radial-gradient(circle, #ff3300, #770000);
+            border: 3px solid #fff; color: #fff; font-weight: bold; font-size: 15px;
+            box-shadow: 0 0 24px rgba(255, 51, 0, 0.85); cursor: pointer;
+            touch-action: none;
+        }
+        #btn-fire:active { transform: scale(0.92); }
+
+        .modal-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92);
+            z-index: 50; justify-content: center; align-items: center; padding: 16px;
+        }
+        #lobby-modal { display: flex; }
+        .modal-box {
+            background: #14161a; border: 2px solid #00ff66; border-radius: 16px;
+            padding: 18px; width: 100%; max-width: 360px; text-align: center;
+        }
+        .modal-box input {
+            width: 100%; padding: 11px; margin: 8px 0; border-radius: 8px;
+            border: 1px solid #444; background: #000; color: #00ff66;
+            font-size: 16px; text-align: center;
+        }
+        .team-select { display: flex; gap: 10px; margin: 10px 0; }
+        .team-pick {
+            flex: 1; padding: 10px; border-radius: 8px; border: 2px solid #444;
+            background: #222; color: #fff; font-weight: bold; cursor: pointer;
+        }
+        .team-pick.active-blue { border-color: #00aaff; background: rgba(0,170,255,0.28); }
+        .team-pick.active-red { border-color: #ff3333; background: rgba(255,51,51,0.28); }
+        .modal-btns { display: flex; gap: 10px; margin-top: 10px; }
+        .modal-btns button, .full-btn {
+            flex: 1; width: 100%; padding: 11px; border: none; border-radius: 8px;
+            font-weight: bold; font-size: 14px; cursor: pointer;
+        }
+        .btn-green { background: #00ff66; color: #000; }
+        .btn-gray { background: #444; color: #fff; }
+        #code-msg { margin-top: 10px; font-size: 13px; color: #ffdd00; min-height: 18px; }
+
+        table.scoreboard { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 12px; }
+        table.scoreboard th, table.scoreboard td { padding: 6px 4px; border-bottom: 1px solid #333; text-align: center; }
+        table.scoreboard th { color: #00ff66; font-size: 11px; }
+    </style>
+</head>
+<body>
+
+    <video id="camera-feed" autoplay playsinline muted></video>
+    <div id="fx-layer"></div>
+    <div id="crosshair"></div>
+    <div id="hit-toast"></div>
+    <div id="kill-feed"></div>
+
+    <div id="hud-top">
+        <div class="hud-badge">🔥 <span id="weapon-name">AK-74</span> | 🏆 <span id="kd-mini">0 / 0</span></div>
+        <div style="display:flex; gap:4px;">
+            <button id="btn-cam" class="top-btn" onclick="startCamera()">📷</button>
+            <button id="btn-board" class="top-btn" onclick="openBoard()">🏆</button>
+            <button id="btn-mode" class="top-btn" onclick="toggleFireMode()">AUTO</button>
+            <button id="btn-code" class="top-btn">🔑</button>
+        </div>
+    </div>
+
+    <div id="hp-bar-wrap">
+        <div id="hp-text"><span>❤️ Jon: 100</span><span id="score">0 pt</span></div>
+        <div id="hp-track"><div id="hp-fill"></div></div>
+    </div>
+
+    <div id="targets-panel">
+        <div style="font-size:10px; text-align:right; color:#aaa;">Raqibni belgilang:</div>
+    </div>
+
+    <div id="weapon-container">
+        <div id="muzzle-flash"></div>
+
+        <!-- AK-74 4K -->
+        <svg id="svg-ak74" class="weapon-4k active" viewBox="0 0 500 240" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="akSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b0b8c1"/><stop offset="25%" stop-color="#586069"/><stop offset="60%" stop-color="#24292e"/><stop offset="100%" stop-color="#050608"/></linearGradient>
+[22.12.2026 21:34] Murodjon Qurbonov: <linearGradient id="akWood4k" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e07a32"/><stop offset="50%" stop-color="#9c4212"/><stop offset="100%" stop-color="#3b1504"/></linearGradient>
+                <linearGradient id="akBakelite" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#c2591a"/><stop offset="100%" stop-color="#4f1e06"/></linearGradient>
+            </defs>
+            <rect x="10" y="76" width="32" height="16" fill="url(#akSteel)" stroke="#0d1117" stroke-width="1.5" rx="2"/>
+            <rect x="42" y="79" width="142" height="10" fill="url(#akSteel)" rx="1"/>
+            <rect x="52" y="65" width="104" height="9" fill="url(#akSteel)" stroke="#0d1117" rx="2"/>
+            <polygon points="48,79 54,52 62,52 64,79" fill="url(#akSteel)" stroke="#0d1117"/>
+            <path d="M138 69 L216 69 L216 101 L138 96 Z" fill="url(#akWood4k)" stroke="#2b1104" stroke-width="2"/>
+            <rect x="150" y="76" width="52" height="4" fill="#2b1104" rx="2"/>
+            <rect x="150" y="86" width="52" height="4" fill="#2b1104" rx="2"/>
+            <rect x="210" y="67" width="146" height="38" fill="url(#akSteel)" stroke="#050608" stroke-width="2" rx="4"/>
+            <rect x="234" y="74" width="76" height="9" fill="#090a0c" rx="2"/>
+            <line x1="216" y1="71" x2="350" y2="71" stroke="#fff" stroke-opacity="0.28" stroke-width="1.5"/>
+            <path d="M222 105 Q204 162 174 198 L208 206 Q240 162 252 105 Z" fill="url(#akBakelite)" stroke="#2e1205" stroke-width="2"/>
+            <path d="M302 105 L324 176 L354 168 L330 105 Z" fill="#1e1918" stroke="#000" stroke-width="2"/>
+            <path d="M356 76 L474 96 L468 156 L356 106 Z" fill="url(#akWood4k)" stroke="#2b1104" stroke-width="2"/>
+        </svg>
+
+        <!-- Glock 17 4K -->
+        <svg id="svg-glock" class="weapon-4k" viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="gSlide" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8b949e"/><stop offset="40%" stop-color="#3c4248"/><stop offset="100%" stop-color="#111"/></linearGradient>
+            </defs>
+            <rect x="70" y="60" width="204" height="44" fill="url(#gSlide)" stroke="#000" stroke-width="2.5" rx="3"/>
+            <line x1="76" y1="65" x2="268" y2="65" stroke="#fff" stroke-opacity="0.3" stroke-width="2"/>
+            <rect x="82" y="53" width="12" height="7" fill="#00ff66"/>
+            <rect x="246" y="53" width="12" height="7" fill="#00ff66"/>
+            <path d="M220 68 v30 M228 68 v30 M236 68 v30 M244 68 v30" stroke="#090a0c" stroke-width="3.5"/>
+            <path d="M78 104 L264 104 L256 128 L218 128 L238 212 L182 216 L164 128 L86 124 Z" fill="#181a1c" stroke="#333" stroke-width="2"/>
+            <path d="M148 128 L154 152 L178 152" stroke="#1a1a1a" stroke-width="6" fill="none"/>
+        </svg>
+
+        <!-- Beretta M9 4K -->
+        <svg id="svg-m9" class="weapon-4k" viewBox="0 0 380 240" xmlns="http://www.w3.org/2000/svg">
+            <rect x="46" y="72" width="38" height="16" fill="url(#akSteel)" rx="2"/>
+            <rect x="82" y="64" width="198" height="38" fill="url(#akSteel)" stroke="#050608" stroke-width="2" rx="4"/>
+            <path d="M88 102 L270 102 L260 128 L224 128 L246 214 L188 218 L168 128 L98 122 Z" fill="#1c1f24" stroke="#333" stroke-width="2"/>
+            <path d="M202 134 L234 134 L240 202 L204 204 Z" fill="#0d0d0d" stroke="#444" stroke-width="2"/>
+        </svg>
+
+        <!-- Makarov 4K -->
+        <svg id="svg-pm" class="weapon-4k" viewBox="0 0 340 240" xmlns="http://www.w3.org/2000/svg">
+            <rect x="86" y="68" width="160" height="36" fill="url(#akSteel)" stroke="#000" stroke-width="2" rx="5"/>
+            <path d="M90 104 L240 104 L232 126 L202 126 L222 206 L170 208 L154 126 L98 122 Z" fill="#181a1d"/>
+            <path d="M182 130 L214 130 L218 198 L180 200 Z" fill="url(#akBakelite)" stroke="#240b05" stroke-width="2"/>
+            <circle cx="198" cy="164" r="6" fill="#ff9e66"/>
+        </svg>
+[22.12.2026 21:34] Murodjon Qurbonov: <!-- SVD 4K -->
+        <svg id="svg-svd" class="weapon-4k" viewBox="0 0 520 240" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="88" width="190" height="9" fill="url(#akSteel)"/>
+            <path d="M144 76 L254 76 L254 102 L144 98 Z" fill="url(#akWood4k)" stroke="#2e1505" stroke-width="2"/>
+            <rect x="248" y="73" width="132" height="34" fill="url(#akSteel)" stroke="#050608" stroke-width="2" rx="3"/>
+            <rect x="274" y="107" width="42" height="54" fill="#1b1e22" transform="rotate(-12 274 107)"/>
+            <rect x="254" y="34" width="120" height="24" fill="url(#akSteel)" stroke="#000" stroke-width="1.5" rx="4"/>
+            <circle cx="254" cy="46" r="10" fill="#00ccff" fill-opacity="0.5" stroke="#222" stroke-width="2"/>
+            <path d="M380 80 L504 96 L498 154 L380 107 Z" fill="url(#akWood4k)" stroke="#2e1505" stroke-width="2"/>
+        </svg>
+
+        <!-- RPG-7 4K -->
+        <svg id="svg-rpg7" class="weapon-4k" viewBox="0 0 500 240" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 102 L72 64 L106 76 L106 128 L72 140 Z" fill="#5b6e3f" stroke="#111" stroke-width="2"/>
+            <rect x="72" y="72" width="14" height="60" fill="#ffbe0b"/>
+            <rect x="102" y="82" width="380" height="40" fill="#3a4727" stroke="#000" stroke-width="2" rx="5"/>
+            <rect x="226" y="78" width="124" height="48" fill="url(#akWood4k)" stroke="#241004" stroke-width="2" rx="4"/>
+            <rect x="188" y="122" width="26" height="60" fill="#1e2226" transform="rotate(10 188 122)"/>
+            <rect x="284" y="122" width="24" height="50" fill="#1e2226" transform="rotate(8 284 122)"/>
+            <rect x="140" y="34" width="60" height="20" fill="#111" rx="3"/>
+        </svg>
+
+        <!-- Granata 4K -->
+        <svg id="svg-grenade" class="weapon-4k" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="130" cy="148" rx="64" ry="76" fill="#4d612a" stroke="#0d1117" stroke-width="3"/>
+            <path d="M68 136 Q130 160 192 136 M72 168 Q130 190 188 168 M92 102 Q130 120 168 102" stroke="#18210d" stroke-width="4" fill="none"/>
+            <rect x="114" y="52" width="32" height="26" fill="url(#akSteel)" stroke="#000" stroke-width="2" rx="3"/>
+            <path d="M114 56 L198 96 L184 160" stroke="#9ca3af" stroke-width="11" fill="none" stroke-linecap="round"/>
+            <circle cx="88" cy="68" r="18" stroke="#d1d5db" stroke-width="5" fill="none"/>
+        </svg>
+    </div>
+
+    <div id="weapon-switcher">
+        <button class="w-btn active" id="btn-w-ak74" onclick="selectWeapon('ak74')">🔫 AK-74</button>
+        <button class="w-btn locked" id="btn-w-glock" onclick="selectWeapon('glock')">🔒 Glock 17</button>
+        <button class="w-btn locked" id="btn-w-m9" onclick="selectWeapon('m9')">🔒 Beretta M9</button>
+        <button class="w-btn locked" id="btn-w-pm" onclick="selectWeapon('pm')">🔒 Makarov</button>
+        <button class="w-btn locked" id="btn-w-svd" onclick="selectWeapon('svd')">🔒 SVD</button>
+        <button class="w-btn locked" id="btn-w-rpg7" onclick="selectWeapon('rpg7')">🔒 RPG-7</button>
+        <button class="w-btn locked" id="btn-w-grenade" onclick="selectWeapon('grenade')">🔒 Granata</button>
+    </div>
+
+    <button id="btn-fire">OTISH</button>
+
+    <!-- LOBBY MODAL -->
+    <div id="lobby-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h2>🎮 Kontrcamera 4K</h2>
+            <p style="font-size:12px; color:#aaa; margin-top:4px;">Do'stlar bilan bir xonaga kiring</p>
+            <input type="text" id="player-name" placeholder="Ismingiz (masalan: Murodjon)">
+            <input type="text" id="room-code" placeholder="Xona kodi (masalan: 777)" value="777">
+            <div class="team-select">
+                <button class="team-pick active-blue" id="pick-blue" onclick="pickTeam('blue')">🔵 KO'K</button>
+[22.12.2026 21:34] Murodjon Qurbonov: <button class="team-pick" id="pick-red" onclick="pickTeam('red')">🔴 QIZIL</button>
+            </div>
+            <button class="full-btn btn-green" onclick="joinRoom()">O'YINNI BOSHLASH</button>
+        </div>
+    </div>
+
+    <!-- SCOREBOARD MODAL -->
+    <div id="board-modal" class="modal-overlay">
+        <div class="modal-box" style="border-color:#a855f7;">
+            <h3>🏆 G'oliblar va Mag'lublar</h3>
+            <table class="scoreboard">
+                <thead><tr><th>O'yinchi</th><th>Jamoa</th><th>O'ldirdi</th><th>O'ldi</th><th>Ball</th></tr></thead>
+                <tbody id="board-body"></tbody>
+            </table>
+            <button class="full-btn btn-gray" onclick="document.getElementById('board-modal').style.display='none'">YOPISH</button>
+        </div>
+    </div>
+
+    <!-- CODE MODAL -->
+    <div id="code-modal" class="modal-overlay">
+        <div class="modal-box" style="border-color:#ff9900;">
+            <h3>Maxfiy kodni kiriting</h3>
+            <p style="font-size:12px; color:#aaa; margin-top:4px;">Kodlar: <b>GLOCK</b>, <b>M9</b>, <b>PM</b>, <b>SVD</b>, <b>RPG7</b>, <b>GRENADE</b>, <b>ALL</b></p>
+            <input type="text" id="code-input" placeholder="Masalan: ALL" style="text-transform:uppercase;">
+            <div class="modal-btns">
+                <button class="btn-green" id="apply-code">OCHISH</button>
+                <button class="btn-gray" id="close-modal">YOPISH</button>
+            </div>
+            <div id="code-msg"></div>
+        </div>
+    </div>
+
+    <!-- DEAD MODAL -->
+    <div id="dead-modal" class="modal-overlay">
+        <div class="modal-box" style="border-color:#ff3333;">
+            <h2 style="color:#ff3333;">💀 SIZ MAG'LUB BO'LDINGIZ</h2>
+            <p id="killer-info" style="font-size:13px; color:#ffdd00; margin:10px 0;"></p>
+            <button class="full-btn btn-green" onclick="respawn()">QAYTA TIRILISH</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+    <script>
+        const firebaseConfig = { databaseURL: "https://kontrcamera-default-rtdb.firebaseio.com/" };
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        const video = document.getElementById('camera-feed');
+        let currentStream = null;
+        async function startCamera() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast("Brauzer kamerani qo'llamaydi"); return;
+            }
+            if (currentStream) currentStream.getTracks().forEach(t => t.stop());
+            try {
+                currentStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
+                video.srcObject = currentStream; await video.play();
+            } catch (err) {
+                try {
+                    currentStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                    video.srcObject = currentStream; await video.play();
+                } catch (e) { showToast("📷 Kamera ruxsati berilmadi"); }
+            }
+        }
+        startCamera();
+
+        const weaponInfo = {
+            ak74:    { name: 'AK-74',      icon: '🔫', anim: 'anim-rifle',   dmg: 18, pts: 10, unlocked: true },
+            glock:   { name: 'Glock 17',   icon: '🔫', anim: 'anim-pistol',  dmg: 15, pts: 12, unlocked: false },
+            m9:      { name: 'Beretta M9', icon: '🔫', anim: 'anim-pistol',  dmg: 15, pts: 12, unlocked: false },
+            pm:      { name: 'Makarov',    icon: '🔫', anim: 'anim-pistol',  dmg: 14, pts: 10, unlocked: false },
+[22.12.2026 21:34] Murodjon Qurbonov: svd:     { name: 'SVD',        icon: '🎯', anim: 'anim-sniper',  dmg: 65, pts: 45, unlocked: false },
+            rpg7:    { name: 'RPG-7',      icon: '🚀', anim: 'anim-rpg',     dmg: 95, pts: 60, unlocked: false },
+            grenade: { name: 'Granata',    icon: '💣', anim: 'anim-grenade', dmg: 80, pts: 40, unlocked: false }
+        };
+
+        let currentWeapon = 'ak74', autoMode = true, autoTimer = null;
+        let myId = 'p_' + Math.random().toString(36).substr(2, 7);
+        let myName = "O'yinchi", myTeam = 'blue', roomCode = '777';
+        let myHp = 100, myKills = 0, myDeaths = 0, score = 0;
+        let selectedTargetId = null, roomRef = null, killFeedRef = null, lastPlayersData = {};
+        let isDead = false;
+
+        function pickTeam(t) {
+            myTeam = t;
+            document.getElementById('pick-blue').className = 'team-pick' + (t === 'blue' ? ' active-blue' : '');
+            document.getElementById('pick-red').className = 'team-pick' + (t === 'red' ? ' active-red' : '');
+        }
+
+        function joinRoom() {
+            myName = document.getElementById('player-name').value.trim() || ('Jangchi-' + Math.floor(Math.random() * 99));
+            roomCode = document.getElementById('room-code').value.trim().toUpperCase() || '777';
+            document.getElementById('lobby-modal').style.display = 'none';
+            initAudio();
+            startCamera();
+
+            roomRef = db.ref('rooms/' + roomCode + '/players');
+            killFeedRef = db.ref('rooms/' + roomCode + '/kills');
+
+            const myRef = roomRef.child(myId);
+            myRef.set({ name: myName, team: myTeam, hp: 100, kills: 0, deaths: 0, score: 0, lastAttacker: '' });
+            myRef.onDisconnect().remove();
+
+            killFeedRef.limitToLast(4).on('child_added', snap => {
+                const k = snap.val();
+                if (!k) return;
+                const feed = document.getElementById('kill-feed');
+                const div = document.createElement('div');
+                div.textContent = 💀 ${k.killer} → ${k.victim};
+                feed.appendChild(div);
+                setTimeout(() => div.remove(), 5000);
+            });
+
+            roomRef.on('value', snap => {
+                const players = snap.val() || {};
+                lastPlayersData = players;
+                const panel = document.getElementById('targets-panel');
+                panel.innerHTML = '<div style="font-size:10px; text-align:right; color:#aaa;">Raqibni belgilang:</div>';
+
+                if (players[myId]) {
+                    const me = players[myId];
+                    myKills = me.kills || 0;
+                    myDeaths = me.deaths || 0;
+                    score = me.score || 0;
+                    document.getElementById('kd-mini').textContent = ${myKills} / ${myDeaths};
+                    document.getElementById('score').textContent = ${score} pt;
+
+                    const newHp = me.hp;
+                    if (newHp < myHp) {
+                        flashScreen('rgba(255, 0, 0, 0.55)');
+                        if (navigator.vibrate) navigator.vibrate([100, 30, 100]);
+                        showToast(⚠️ -${myHp - newHp} HP);
+                    }
+                    myHp = newHp;
+                    updateHpUI();
+
+                    if (myHp <= 0 && !isDead) {
+                        isDead = true;
+                        stopAutoFire();
+                        document.getElementById('killer-info').textContent = me.lastAttacker ? Sizni ${me.lastAttacker} yo'q qildi! : '';
+                        document.getElementById('dead-modal').style.display = 'flex';
+                        myRef.update({ deaths: myDeaths + 1 });
+                    }
+                }
+
+                Object.keys(players).forEach(id => {
+[22.12.2026 21:34] Murodjon Qurbonov: if (id === myId) return;
+                    const p = players[id];
+                    const btn = document.createElement('button');
+                    btn.className = target-btn team-${p.team} + (p.hp <= 0 ? ' dead' : '') + (id === selectedTargetId ? ' selected' : '');
+                    btn.textContent = ${p.team === 'blue' ? '🔵' : '🔴'} ${p.name} (${p.hp} HP);
+                    btn.onclick = () => {
+                        selectedTargetId = (selectedTargetId === id) ? null : id;
+                        document.getElementById('crosshair').classList.toggle('locked', !!selectedTargetId);
+                        showToast(selectedTargetId ? 🎯 Nishon: ${p.name} : 'Nishon bekor qilindi');
+                    };
+                    panel.appendChild(btn);
+                });
+            });
+        }
+
+        function openBoard() {
+            const tbody = document.getElementById('board-body');
+            tbody.innerHTML = '';
+            const arr = Object.values(lastPlayersData).sort((a, b) => (b.kills  0) - (a.kills  0));
+            arr.forEach(p => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = <td>${p.name}</td><td>${p.team === 'blue' ? '🔵' : '🔴'}</td><td><b>${p.kills || 0}</b></td><td>${p.deaths || 0}</td><td>${p.score || 0}</td>;
+                tbody.appendChild(tr);
+            });
+            document.getElementById('board-modal').style.display = 'flex';
+        }
+
+        function updateHpUI() {
+            document.getElementById('hp-text').firstChild.textContent = ❤️ Jon: ${Math.max(0, myHp)};
+            const fill = document.getElementById('hp-fill');
+            fill.style.width = Math.max(0, myHp) + '%';
+            fill.style.background = myHp > 50 ? '#00ff66' : (myHp > 25 ? '#ffaa00' : '#ff2200');
+        }
+
+        function respawn() {
+            isDead = false; myHp = 100; updateHpUI();
+            document.getElementById('dead-modal').style.display = 'none';
+            if (roomRef) roomRef.child(myId).update({ hp: 100, lastAttacker: '' });
+        }
+
+        function showToast(text) {
+            const t = document.getElementById('hit-toast');
+            t.textContent = text; t.style.opacity = '1';
+            setTimeout(() => { t.style.opacity = '0'; }, 900);
+        }
+
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+        function initAudio() {
+            if (!audioCtx) audioCtx = new AudioCtx();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+        function createNoise(dur) {
+            const b = audioCtx.createBuffer(1, audioCtx.sampleRate * dur, audioCtx.sampleRate);
+            const d = b.getChannelData(0);
+            for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+            return b;
+        }
+        function play5DSound(type) {
+            initAudio();
+            const now = audioCtx.currentTime;
+            const n = audioCtx.createBufferSource();
+            const f = audioCtx.createBiquadFilter();
+            const g = audioCtx.createGain();
+            if (type === 'ak74') {
+                n.buffer = createNoise(0.14); f.type = 'bandpass'; f.frequency.value = 1100;
+                g.gain.setValueAtTime(0.9, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.13);
+            } else if (type === 'glock'  type === 'm9'  type === 'pm') {
+                n.buffer = createNoise(0.12); f.type = 'highpass'; f.frequency.value = type === 'glock' ? 1450 : (type === 'm9' ? 1150 : 850);
+                g.gain.setValueAtTime(0.85, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.11);
+            } else if (type === 'svd') {
+                n.buffer = createNoise(0.45); f.type = 'bandpass'; f.frequency.value = 700;
+[22.12.2026 21:34] Murodjon Qurbonov: g.gain.setValueAtTime(1.2, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.44);
+            } else if (type === 'rpg7') {
+                n.buffer = createNoise(0.9); f.type = 'lowpass'; f.frequency.setValueAtTime(1200, now); f.frequency.exponentialRampToValueAtTime(120, now + 0.85);
+                g.gain.setValueAtTime(0.95, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.88);
+            } else if (type === 'grenade') {
+                setTimeout(() => {
+                    const t = audioCtx.currentTime;
+                    const gn = audioCtx.createBufferSource(); gn.buffer = createNoise(1.0);
+                    const gf = audioCtx.createBiquadFilter(); gf.type = 'lowpass'; gf.frequency.setValueAtTime(550, t); gf.frequency.exponentialRampToValueAtTime(50, t + 0.95);
+                    const gg = audioCtx.createGain(); gg.gain.setValueAtTime(1.2, t); gg.gain.exponentialRampToValueAtTime(0.01, t + 0.98);
+                    gn.connect(gf); gf.connect(gg); gg.connect(audioCtx.destination); gn.start(t);
+                    flashScreen('rgba(255, 130, 0, 0.65)');
+                    if (navigator.vibrate) navigator.vibrate([120, 40, 200]);
+                }, 550);
+                return;
+            }
+            n.connect(f); f.connect(g); g.connect(audioCtx.destination); n.start(now);
+        }
+
+        function flashScreen(color) {
+            const fx = document.getElementById('fx-layer');
+            fx.style.background = color;
+            setTimeout(() => fx.style.background = 'transparent', 90);
+        }
+        function toggleFireMode() {
+            autoMode = !autoMode;
+            const b = document.getElementById('btn-mode');
+            b.textContent = autoMode ? 'AUTO' : 'SEMI';
+            b.style.background = autoMode ? '#00ccff' : '#cccccc';
+        }
+        function selectWeapon(w) {
+            if (!weaponInfo[w].unlocked) {
+                document.getElementById('code-modal').style.display = 'flex';
+                document.getElementById('code-msg').textContent = ${weaponInfo[w].name} ni ochish uchun kod kiriting!;
+                return;
+            }
+            stopAutoFire(); currentWeapon = w;
+            document.querySelectorAll('.weapon-4k').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.w-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById('svg-' + w).classList.add('active');
+            document.getElementById('btn-w-' + w).classList.add('active');
+            document.getElementById('weapon-name').textContent = weaponInfo[w].name;
+            document.getElementById('btn-mode').style.display = (w === 'ak74') ? 'inline-block' : 'none';
+        }
+
+        function fireOnce() {
+            if (isDead || myHp <= 0) return;
+            initAudio();
+            const info = weaponInfo[currentWeapon];
+            const svg = document.getElementById('svg-' + currentWeapon);
+            const muzzle = document.getElementById('muzzle-flash');
+            svg.classList.remove('anim-rifle', 'anim-pistol', 'anim-sniper', 'anim-rpg', 'anim-grenade');
+            void svg.offsetWidth; svg.classList.add(info.anim);
+            play5DSound(currentWeapon);
+
+            if (currentWeapon !== 'grenade') {
+                muzzle.style.opacity = '1';
+                setTimeout(() => muzzle.style.opacity = '0', currentWeapon === 'rpg7' ? 160 : 55);
+                flashScreen(currentWeapon === 'rpg7' ? 'rgba(255,100,0,0.45)' : 'rgba(255,220,100,0.22)');
+                if (navigator.vibrate) navigator.vibrate(currentWeapon === 'svd' || currentWeapon === 'rpg7' ? 120 : 35);
+            }
+
+            if (roomRef && selectedTargetId && lastPlayersData[selectedTargetId]) {
+                const target = lastPlayersData[selectedTargetId];
