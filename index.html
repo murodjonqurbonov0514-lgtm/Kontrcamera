@@ -27,7 +27,6 @@
     background: #ff2e2e; border-radius: 50%; transform: translate(-50%, -50%);
   }
 
-  /* Yuqori panel */
   #hud-top {
     position: fixed; top: 8px; left: 8px; right: 8px; z-index: 10;
     display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; pointer-events: none;
@@ -39,7 +38,6 @@
   #hp-bar-wrap { width: 110px; height: 10px; background: #333; border-radius: 5px; overflow: hidden; margin-top: 3px; }
   #hp-bar { width: 100%; height: 100%; background: linear-gradient(90deg, #00e676, #ffea00, #ff1744); transition: width 0.2s; }
 
-  /* Raqiblar ro‘yxati */
   #players-panel {
     position: fixed; top: 68px; left: 8px; z-index: 10;
     background: rgba(0,0,0,0.65); border: 1px solid rgba(255,255,255,0.2);
@@ -51,7 +49,6 @@
   }
   .player-btn.selected { border-color: #ff3b30; background: rgba(255,59,48,0.35); }
 
-  /* Qurol sahnasi */
   #weapon-stage {
     position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%);
     width: min(92vw, 420px); height: 220px; z-index: 4; pointer-events: none;
@@ -72,7 +69,6 @@
   @keyframes recoilRpg { 0% { transform: translateY(0); } 25% { transform: translateY(40px) scale(1.12); } 100% { transform: translateY(0); } }
   @keyframes throwGrenade { 0% { transform: translateY(0); } 50% { transform: translateY(-45px) scale(0.8); opacity: 0.4; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
 
-  /* Pastki boshqaruv */
   #hud-bottom {
     position: fixed; bottom: 12px; left: 10px; right: 10px; z-index: 12;
     display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none;
@@ -89,21 +85,18 @@
   }
   #btn-fire:active { transform: scale(0.92); background: rgba(255,0,0,0.95); }
 
-  /* Kirish oynasi */
   #overlay {
-    position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,0.92);
+    position: fixed; inset: 0; z-index: 99; background: rgba(0,0,0,0.94);
     display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center;
   }
   #overlay input {
-    width: 240px; padding: 10px; margin: 6px 0; border-radius: 8px;
-    border: 1px solid #555; background: #1a1a1a; color: #fff; font-size: 14px; text-align: center;
+    width: 240px; padding: 12px; margin: 6px 0; border-radius: 8px;
+    border: 1px solid #555; background: #1a1a1a; color: #fff; font-size: 15px; text-align: center;
   }
-  #overlay button {
-    margin-top: 10px; padding: 12px 26px; border-radius: 10px; border: none;
-    background: #00c853; color: #000; font-weight: bold; font-size: 15px;
+  #btn-start {
+    margin-top: 12px; padding: 14px 30px; border-radius: 10px; border: none;
+    background: #00c853; color: #000; font-weight: bold; font-size: 16px; cursor: pointer;
   }
-
-  /* O‘lim / G‘alaba */
   #dead-screen {
     display: none; position: fixed; inset: 0; z-index: 25; background: rgba(140,0,0,0.75);
     flex-direction: column; align-items: center; justify-content: center; text-align: center;
@@ -146,7 +139,6 @@
 </div>
 
 <div id="weapon-stage">
-  <!-- AK-74 -->
   <svg id="svg-ak74" class="weapon-svg active" viewBox="0 0 400 220">
     <defs>
       <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#555"/><stop offset="50%" stop-color="#222"/><stop offset="100%" stop-color="#111"/></linearGradient>
@@ -158,39 +150,33 @@
     <path d="M170 150 L230 150 L245 220 L155 220 Z" fill="url(#wood)"/>
     <rect x="185" y="120" width="30" height="55" rx="5" fill="url(#wood)"/>
   </svg>
-  <!-- Glock 17 -->
   <svg id="svg-glock" class="weapon-svg" viewBox="0 0 400 220">
     <rect x="178" y="75" width="44" height="90" rx="8" fill="#222"/>
     <rect x="184" y="55" width="32" height="35" rx="4" fill="#333"/>
     <rect x="192" y="42" width="16" height="18" fill="#111"/>
     <rect x="182" y="155" width="36" height="65" rx="6" fill="#1a1a1a"/>
   </svg>
-  <!-- Beretta M9 -->
   <svg id="svg-m9" class="weapon-svg" viewBox="0 0 400 220">
     <rect x="180" y="70" width="40" height="95" rx="7" fill="#3a3a3a"/>
     <rect x="190" y="38" width="20" height="40" rx="3" fill="#222"/>
     <rect x="184" y="155" width="32" height="65" rx="6" fill="#181818"/>
   </svg>
-  <!-- Makarov PM -->
   <svg id="svg-pm" class="weapon-svg" viewBox="0 0 400 220">
     <rect x="183" y="82" width="34" height="80" rx="7" fill="#2b2b2b"/>
     <rect x="193" y="52" width="14" height="35" fill="#151515"/>
     <rect x="185" y="155" width="30" height="65" rx="6" fill="#6b2e14"/>
   </svg>
-  <!-- SVD -->
   <svg id="svg-svd" class="weapon-svg" viewBox="0 0 400 220">
     <rect x="192" y="0" width="16" height="130" fill="#1c1c1c"/>
     <rect x="176" y="75" width="48" height="75" rx="6" fill="#2b2b2b"/>
     <circle cx="200" cy="65" r="18" fill="#111" stroke="#444" stroke-width="4"/>
     <path d="M174 150 L226 150 L240 220 L160 220 Z" fill="#6e3a16"/>
   </svg>
-  <!-- RPG-7 -->
   <svg id="svg-rpg7" class="weapon-svg" viewBox="0 0 400 220">
     <rect x="172" y="70" width="56" height="150" rx="14" fill="#3f4d2d"/>
     <polygon points="200,5 232,75 168,75" fill="#556b2f"/>
     <rect x="182" y="72" width="36" height="14" fill="#222"/>
   </svg>
-  <!-- Granata -->
   <svg id="svg-grenade" class="weapon-svg" viewBox="0 0 400 220">
     <ellipse cx="200" cy="140" rx="46" ry="58" fill="#3b5e2b" stroke="#1f3316" stroke-width="5"/>
     <rect x="182" y="65" width="36" height="22" rx="4" fill="#555"/>
@@ -211,7 +197,7 @@
   <h2>KONTRCAMERA 5D AR</h2>
   <input id="inp-name" placeholder="Ismingiz" value="Player">
   <input id="inp-room" placeholder="Xona kodi (masalan: 777)" value="777">
-  <button onclick="startGame()">O‘YINNI BOSHLASH</button>
+  <button id="btn-start" type="button" onclick="startGame()">O‘YINNI BOSHLASH</button>
 </div>
 
 <div id="dead-screen">
@@ -222,11 +208,17 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <script>
-const firebaseConfig = {
-  databaseURL: "https://kontrcamera-default-rtdb.firebaseio.com/"
-};
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
+let db = null;
+try {
+  if (typeof firebase !== 'undefined') {
+    firebase.initializeApp({
+      databaseURL: "https://kontrcamera-default-rtdb.firebaseio.com/"
+    });
+    db = firebase.database();
+  }
+} catch (e) {
+  console.log("Firebase xatosi:", e);
+}
 
 const weaponInfo = {
   ak74:    { name: "AK-74",      damage: 25,  ammo: 30, maxAmmo: 30, anim: "anim-rifle",   unlocked: true },
@@ -254,31 +246,229 @@ let selectedTargetId = null;
 let lastPlayersData = {};
 
 function initAudio() {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  if (audioCtx.state === 'suspended') audioCtx.resume();
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  } catch (e) {}
 }
 
 function play5DSound(w) {
+  try {
+    initAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (w === 'rpg7' || w === 'grenade') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(110, now);
+      osc.frequency.exponentialRampToValueAtTime(28, now + 0.35);
+      gain.gain.setValueAtTime(0.6, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.38);
+      osc.start(now); osc.stop(now + 0.4);
+    } else if (w === 'svd') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.exponentialRampToValueAtTime(45, now + 0.22);
+      gain.gain.setValueAtTime(0.5, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+      osc.start(now); osc.stop(now + 0.26);
+    } else {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(w === 'ak74' ? 190 : 320, now);
+      osc.frequency.exponentialRampToValueAtTime(55, now + 0.09);
+      gain.gain.setValueAtTime(0.4, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+      osc.start(now); osc.stop(now + 0.11);
+    }
+  } catch (e) {}
+}
+
+function flashScreen(color) {
+  const f = document.getElementById('flash');
+  f.style.background = color;
+  setTimeout(() => { f.style.background = 'transparent'; }, 90);
+}
+
+async function startCamera() {
+  try {
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+      document.getElementById('camera').srcObject = stream;
+    }
+  } catch (e) {
+    console.log("Kamera ruxsati berilmadi:", e);
+  }
+}
+
+function renderWeaponBar() {
+  const bar = document.getElementById('weapon-bar');
+  bar.innerHTML = '';
+  Object.keys(weaponInfo).forEach(k => {
+    if (!weaponInfo[k].unlocked) return;
+    const b = document.createElement('button');
+    b.className = 'w-tab' + (k === currentWeapon ? ' active' : '');
+    b.textContent = weaponInfo[k].name;
+    b.onclick = () => selectWeapon(k);
+    bar.appendChild(b);
+  });
+}
+
+function selectWeapon(w) {
+  currentWeapon = w;
+  document.querySelectorAll('.weapon-svg').forEach(el => el.classList.remove('active'));
+  document.getElementById('svg-' + w).classList.add('active');
+  document.getElementById('weapon-name').textContent = weaponInfo[w].name;
+  document.getElementById('ammo-text').textContent = weaponInfo[w].ammo;
+  document.getElementById('btn-mode').style.display = (w === 'ak74') ? 'inline-block' : 'none';
+  renderWeaponBar();
+}
+
+function toggleMode() {
+  fireMode = (fireMode === 'AUTO') ? 'SEMI' : 'AUTO';
+  document.getElementById('btn-mode').textContent = fireMode;
+}
+
+function reloadWeapon() {
+  weaponInfo[currentWeapon].ammo = weaponInfo[currentWeapon].maxAmmo;
+  document.getElementById('ammo-text').textContent = weaponInfo[currentWeapon].ammo;
+}
+
+function enterUnlockCode() {
+  const code = (prompt("Qurol kodini kiriting (RPG7, GRENADE, GLOCK, M9, PM, SVD, ALL):") || "").trim().toUpperCase();
+  if (code === 'RPG7') weaponInfo.rpg7.unlocked = true;
+  else if (code === 'GRENADE') weaponInfo.grenade.unlocked = true;
+  else if (code === 'GLOCK') weaponInfo.glock.unlocked = true;
+  else if (code === 'M9') weaponInfo.m9.unlocked = true;
+  else if (code === 'PM') weaponInfo.pm.unlocked = true;
+  else if (code === 'SVD') weaponInfo.svd.unlocked = true;
+  else if (code === 'ALL') Object.keys(weaponInfo).forEach(k => weaponInfo[k].unlocked = true);
+  renderWeaponBar();
+}
+
+function startGame() {
+  myName = document.getElementById('inp-name').value.trim() || 'Player';
+  const roomCode = document.getElementById('inp-room').value.trim() || '777';
+  document.getElementById('me-name').textContent = myName;
+  document.getElementById('overlay').style.display = 'none';
+
   initAudio();
-  const now = audioCtx.currentTime;
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  if (w === 'rpg7' || w === 'grenade') {
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(110, now);
-    osc.frequency.exponentialRampToValueAtTime(28, now + 0.35);
-    gain.gain.setValueAtTime(0.6, now);
-    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.38);
-    osc.start(now); osc.stop(now + 0.4);
-  } else if (w === 'svd') {
-    osc.type = 'square';
-    osc.frequency.setValueAtTime(240, now);
-    osc.frequency.exponentialRampToValueAtTime(45, now + 0.22);
-    gain.gain.setValueAtTime(0.5, now);
-    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
-    osc.start(now); osc.stop(now + 0.26);
+  startCamera();
+  renderWeaponBar();
+
+  if (db) {
+    try {
+      roomRef = db.ref('rooms/' + roomCode);
+      const myRef = roomRef.child('players/' + myId);
+      myRef.set({ name: myName, hp: 100, kills: 0, deaths: 0 });
+      myRef.onDisconnect().remove();
+
+      roomRef.child('players').on('value', snap => {
+        const data = snap.val() || {};
+        lastPlayersData = data;
+        updatePlayersUI(data);
+        if (data[myId]) {
+          const me = data[myId];
+          if (me.hp < myHp) flashScreen('rgba(255,0,0,0.55)');
+          myHp = me.hp ?? 100;
+          myKills = me.kills || 0;
+          myDeaths = me.deaths || 0;
+          document.getElementById('hp-text').textContent = myHp;
+          document.getElementById('hp-bar').style.width = Math.max(0, myHp) + '%';
+          document.getElementById('my-kills').textContent = myKills;
+          document.getElementById('my-deaths').textContent = myDeaths;
+          if (myHp <= 0 && !isDead) {
+            isDead = true;
+            document.getElementById('dead-screen').style.display = 'flex';
+          }
+        }
+      });
+    } catch (e) {
+      document.getElementById('players-list').textContent = 'Onlayn xato';
+    }
   } else {
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(w === 'ak74' ? 190 : 320,
+    document.getElementById('players-list').textContent = 'Oflayn rejim';
+  }
+}
+
+function updatePlayersUI(data) {
+  const list = document.getElementById('players-list');
+  list.innerHTML = '';
+  const ids = Object.keys(data).filter(id => id !== myId);
+  if (ids.length === 0) {
+    list.textContent = 'Raqiblar yo‘q';
+    selectedTargetId = null;
+    return;
+  }
+  if (!selectedTargetId || !data[selectedTargetId]) selectedTargetId = ids[0];
+  ids.forEach(id => {
+    const p = data[id];
+    const btn = document.createElement('button');
+    btn.className = 'player-btn' + (id === selectedTargetId ? ' selected' : '');
+    btn.textContent = `${p.name} | HP: ${p.hp ?? 100} | K:${p.kills || 0}`;
+    btn.onclick = () => { selectedTargetId = id; updatePlayersUI(lastPlayersData); };
+    list.appendChild(btn);
+  });
+}
+
+function respawn() {
+  isDead = false;
+  myHp = 100;
+  document.getElementById('dead-screen').style.display = 'none';
+  if (roomRef) roomRef.child('players/' + myId).update({ hp: 100 });
+}
+
+function fireOnce() {
+  if (isDead || myHp <= 0) return;
+  const info = weaponInfo[currentWeapon];
+  if (info.ammo <= 0) { reloadWeapon(); return; }
+  info.ammo--;
+  document.getElementById('ammo-text').textContent = info.ammo;
+
+  initAudio();
+  const svg = document.getElementById('svg-' + currentWeapon);
+  const muzzle = document.getElementById('muzzle-flash');
+  svg.classList.remove('anim-rifle', 'anim-pistol', 'anim-sniper', 'anim-rpg', 'anim-grenade');
+  void svg.offsetWidth;
+  svg.classList.add(info.anim);
+  play5DSound(currentWeapon);
+
+  if (currentWeapon !== 'grenade') {
+    muzzle.style.opacity = '1';
+    setTimeout(() => { muzzle.style.opacity = '0'; }, currentWeapon === 'rpg7' ? 160 : 55);
+    flashScreen(currentWeapon === 'rpg7' ? 'rgba(255,100,0,0.45)' : 'rgba(255,220,100,0.22)');
+    if (navigator.vibrate) navigator.vibrate(currentWeapon === 'svd' || currentWeapon === 'rpg7' ? 120 : 35);
+  }
+
+  if (roomRef && selectedTargetId && lastPlayersData[selectedTargetId]) {
+    const target = lastPlayersData[selectedTargetId];
+    if ((target.hp ?? 100) <= 0) return;
+    const newHp = Math.max(0, (target.hp ?? 100) - info.damage);
+    const targetRef = roomRef.child('players/' + selectedTargetId);
+    if (newHp <= 0) {
+      targetRef.update({ hp: 0, deaths: (target.deaths || 0) + 1 });
+      roomRef.child('players/' + myId + '/kills').transaction(k => (k || 0) + 1);
+    } else {
+      targetRef.update({ hp: newHp });
+    }
+  }
+}
+
+document.getElementById('btn-start').addEventListener('click', startGame);
+
+const fireBtn = document.getElementById('btn-fire');
+fireBtn.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  fireOnce();
+  if (currentWeapon === 'ak74' && fireMode === 'AUTO') {
+    clearInterval(autoTimer);
+    autoTimer = setInterval(fireOnce, 120);
+  }
+});
+window.addEventListener('pointerup', () => clearInterval(autoTimer));
+window.addEventListener('pointercancel', () => clearInterval(autoTimer));
+</script>
+</body>
+</html>
