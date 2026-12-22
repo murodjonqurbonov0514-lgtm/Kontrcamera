@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Kontrcamera 5D AR</title>
+    <title>Kontrcamera 4K AR - Jamoaviy</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; -webkit-user-select: none; }
         body { background: #000; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #fff; }
@@ -20,31 +20,34 @@
         /* Nishon */
         #crosshair {
             position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            width: 34px; height: 34px; z-index: 4; pointer-events: none;
+            width: 38px; height: 38px; z-index: 4; pointer-events: none;
         }
         #crosshair::before, #crosshair::after {
-            content: ''; position: absolute; background: #00ff66; box-shadow: 0 0 8px #00ff66;
+            content: ''; position: absolute; background: #00ff66; box-shadow: 0 0 10px #00ff66;
         }
-        #crosshair::before { top: 16px; left: 0; width: 34px; height: 2px; }
-        #crosshair::after { top: 0; left: 16px; width: 2px; height: 34px; }
+        #crosshair::before { top: 18px; left: 0; width: 38px; height: 2px; }
+        #crosshair::after { top: 0; left: 18px; width: 2px; height: 38px; }
+        #crosshair.locked::before, #crosshair.locked::after {
+            background: #ff2200; box-shadow: 0 0 12px #ff2200;
+        }
 
-        /* 5D Qurol konteyneri */
+        /* 4K Qurol konteyneri */
         #weapon-container {
-            position: fixed; bottom: -15px; right: 4%; width: 78vw; max-width: 430px;
+            position: fixed; bottom: -18px; right: 2%; width: 82vw; max-width: 460px;
             z-index: 3; pointer-events: none;
-            perspective: 900px;
+            perspective: 1000px;
             transform-style: preserve-3d;
-            transition: transform 0.07s ease-out;
+            transition: transform 0.06s ease-out;
         }
 
-        .weapon-5d {
+        .weapon-4k {
             display: none; width: 100%; height: auto;
             transform-origin: bottom right;
-            filter: drop-shadow(0 18px 22px rgba(0,0,0,0.88)) contrast(1.15);
+            filter: drop-shadow(0 20px 26px rgba(0,0,0,0.92)) contrast(1.18) saturate(1.1);
         }
-        .weapon-5d.active { display: block; }
+        .weapon-4k.active { display: block; }
 
-        /* 5D Otish animatsiyalari */
+        /* Otish animatsiyalari */
         @keyframes recoilRifle {
             0% { transform: translateZ(0) rotateX(0deg) translate(0, 0); }
             30% { transform: translateZ(-55px) rotateX(18deg) rotateY(-5deg) translate(14px, 20px); }
@@ -79,39 +82,74 @@
         .anim-grenade { animation: throwGrenade 0.7s ease-in-out; }
 
         #muzzle-flash {
-            position: absolute; top: 20%; left: 12%; width: 115px; height: 115px;
-            background: radial-gradient(circle, #fff 10%, #ffbb00 45%, rgba(255,60,0,0) 75%);
+            position: absolute; top: 22%; left: 12%; width: 130px; height: 130px;
+            background: radial-gradient(circle, #fff 8%, #ffcc00 40%, rgba(255,60,0,0) 75%);
             border-radius: 50%; opacity: 0; pointer-events: none; z-index: 4;
             transform: translate(-50%, -50%);
         }
 
-        /* Yuqori HUD */
-        #hud-top {
-            position: fixed; top: 10px; left: 10px; right: 10px; z-index: 10;
-            display: flex; justify-content: space-between; align-items: center; gap: 6px;
-        }
-        .hud-badge {
-            background: rgba(0, 0, 0, 0.7); border: 1px solid #00ff66;
-            padding: 6px 10px; border-radius: 10px; font-size: 13px; font-weight: bold;
-            backdrop-filter: blur(4px);
-        }
-        #btn-mode {
-            background: #00ccff; color: #000; border: none; padding: 7px 10px;
-            border-radius: 10px; font-weight: bold; font-size: 12px; cursor: pointer;
-        }
-        #btn-code {
-            background: #ff9900; color: #000; border: none; padding: 7px 12px;
-            border-radius: 10px; font-weight: bold; font-size: 13px; cursor: pointer;
+        /* Hit xabari (o'q tekkanda ekranda chiqadi) */
+        #hit-toast {
+            position: fixed; top: 42%; left: 50%; transform: translate(-50%, -50%);
+            font-size: 20px; font-weight: bold; color: #ffdd00;
+            text-shadow: 0 2px 10px #000; z-index: 15; pointer-events: none;
+            opacity: 0; transition: opacity 0.2s;
         }
 
-        /* Qurol almashtirish ro'yxati (scroll qilinadigan) */
+        /* Yuqori HUD */
+        #hud-top {
+            position: fixed; top: 8px; left: 8px; right: 8px; z-index: 10;
+            display: flex; justify-content: space-between; align-items: center; gap: 5px;
+        }
+        .hud-badge {
+            background: rgba(0, 0, 0, 0.78); border: 1px solid #00ff66;
+            padding: 6px 9px; border-radius: 10px; font-size: 12px; font-weight: bold;
+            backdrop-filter: blur(5px);
+        }
+        #hp-bar-wrap {
+            position: fixed; top: 46px; left: 8px; z-index: 10;
+            background: rgba(0,0,0,0.75); border: 1px solid #444;
+            border-radius: 8px; padding: 4px 8px; width: 170px;
+        }
+        #hp-text { font-size: 11px; font-weight: bold; margin-bottom: 3px; }
+        #hp-track { width: 100%; height: 8px; background: #333; border-radius: 4px; overflow: hidden; }
+        #hp-fill { width: 100%; height: 100%; background: #00ff66; transition: width 0.2s; }
+
+        /* Raqiblar / Nishon tanlash paneli */
+        #targets-panel {
+            position: fixed; top: 46px; right: 8px; z-index: 10;
+            display: flex; flex-direction: column; gap: 4px; max-width: 170px;
+            max-height: 28vh; overflow-y: auto;
+        }
+        .target-btn {
+            background: rgba(20, 20, 20, 0.85); color: #fff; border: 1.5px solid #555;
+            padding: 5px 8px; border-radius: 8px; font-size: 11px; font-weight: bold;
+            text-align: left; cursor: pointer;
+        }
+        .target-btn.team-blue { border-left: 4px solid #00aaff; }
+        .target-btn.team-red { border-left: 4px solid #ff3333; }
+        .target-btn.selected {
+            border-color: #ffdd00; background: rgba(255, 50, 0, 0.45);
+            box-shadow: 0 0 8px rgba(255, 50, 0, 0.8);
+        }
+
+        #btn-mode {
+            background: #00ccff; color: #000; border: none; padding: 6px 9px;
+            border-radius: 9px; font-weight: bold; font-size: 11px; cursor: pointer;
+        }
+        #btn-code {
+            background: #ff9900; color: #000; border: none; padding: 6px 10px;
+            border-radius: 9px; font-weight: bold; font-size: 11px; cursor: pointer;
+        }
+
+        /* Qurol almashtirish ro'yxati */
         #weapon-switcher {
             position: fixed; bottom: 16px; left: 10px; z-index: 10;
             display: flex; flex-direction: column; gap: 5px;
-            max-height: 48vh; overflow-y: auto; padding-right: 4px;
+            max-height: 44vh; overflow-y: auto; padding-right: 4px;
         }
         .w-btn {
-            background: rgba(20, 20, 20, 0.82); color: #fff; border: 1.5px solid #555;
+            background: rgba(20, 20, 20, 0.85); color: #fff; border: 1.5px solid #555;
             padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: bold;
             cursor: pointer; text-align: left; white-space: nowrap;
         }
@@ -129,26 +167,35 @@
         }
         #btn-fire:active { transform: scale(0.92); }
 
-        /* Kod oynasi */
-        #code-modal {
-            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.86);
+        /* Modallar (Lobby, Kod, O'lim ekrani) */
+        .modal-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9);
             z-index: 50; justify-content: center; align-items: center; padding: 20px;
         }
+        #lobby-modal { display: flex; }
         .modal-box {
-            background: #1a1a1a; border: 2px solid #ff9900; border-radius: 16px;
+            background: #16181c; border: 2px solid #00ff66; border-radius: 16px;
             padding: 18px; width: 100%; max-width: 340px; text-align: center;
         }
         .modal-box input {
-            width: 100%; padding: 12px; margin: 12px 0; border-radius: 8px;
+            width: 100%; padding: 11px; margin: 8px 0; border-radius: 8px;
             border: 1px solid #444; background: #000; color: #00ff66;
-            font-size: 18px; text-align: center; text-transform: uppercase;
+            font-size: 16px; text-align: center;
         }
-        .modal-btns { display: flex; gap: 10px; }
-        .modal-btns button {
-            flex: 1; padding: 10px; border: none; border-radius: 8px; font-weight: bold; font-size: 14px;
+        .team-select { display: flex; gap: 10px; margin: 10px 0; }
+        .team-pick {
+            flex: 1; padding: 10px; border-radius: 8px; border: 2px solid #444;
+            background: #222; color: #fff; font-weight: bold; cursor: pointer;
         }
-        #apply-code { background: #00ff66; color: #000; }
-        #close-modal { background: #444; color: #fff; }
+        .team-pick.active-blue { border-color: #00aaff; background: rgba(0,170,255,0.25); }
+        .team-pick.active-red { border-color: #ff3333; background: rgba(255,51,51,0.25); }
+        .modal-btns { display: flex; gap: 10px; margin-top: 10px; }
+        .modal-btns button, .full-btn {
+            flex: 1; width: 100%; padding: 11px; border: none; border-radius: 8px;
+            font-weight: bold; font-size: 14px; cursor: pointer;
+        }
+        .btn-green { background: #00ff66; color: #000; }
+        .btn-gray { background: #444; color: #fff; }
         #code-msg { margin-top: 10px; font-size: 13px; color: #ffdd00; min-height: 18px; }
     </style>
 </head>
@@ -157,96 +204,179 @@
     <video id="camera-feed" autoplay playsinline muted></video>
     <div id="fx-layer"></div>
     <div id="crosshair"></div>
+    <div id="hit-toast"></div>
 
-    <!-- HUD -->
+    <!-- Yuqori HUD -->
     <div id="hud-top">
         <div class="hud-badge">🔥 <span id="weapon-name">AK-74</span> | 🎯 <span id="score">0</span></div>
-        <div style="display:flex; gap:6px;">
+        <div style="display:flex; gap:5px;">
             <button id="btn-mode" onclick="toggleFireMode()">AUTO</button>
             <button id="btn-code">🔑 KOD</button>
         </div>
     </div>
 
-    <!-- 5D Qurollar -->
+    <!-- O'yinchi HP -->
+    <div id="hp-bar-wrap">
+        <div id="hp-text">❤️ Jon: 100/100</div>
+        <div id="hp-track"><div id="hp-fill"></div></div>
+    </div>
+
+    <!-- Nishon (Raqiblar ro'yxati) -->
+    <div id="targets-panel">
+        <div style="font-size:10px; text-align:right; color:#aaa;">Raqibni belgilang:</div>
+    </div>
+
+    <!-- 4K Qurollar -->
     <div id="weapon-container">
         <div id="muzzle-flash"></div>
 
-        <!-- AK-74 5D -->
-        <svg id="svg-ak74" class="weapon-5d active" viewBox="0 0 430 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- AK-74 4K -->
+        <svg id="svg-ak74" class="weapon-4k active" viewBox="0 0 460 230" xmlns="http://www.w3.org/2000/svg">
             <defs>
-                <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#5a5f66"/><stop offset="50%" stop-color="#222"/><stop offset="100%" stop-color="#0d0d0d"/>
+                <linearGradient id="akMetal" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#8b949e"/><stop offset="28%" stop-color="#3c4248"/>
+                    <stop offset="65%" stop-color="#181b1f"/><stop offset="100%" stop-color="#090a0c"/>
                 </linearGradient>
-                <linearGradient id="plum" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#4e3529"/><stop offset="100%" stop-color="#21140e"/>
+                <linearGradient id="akWood" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#c96b2c"/><stop offset="45%" stop-color="#8f3d14"/><stop offset="100%" stop-color="#3d1706"/>
+                </linearGradient>
+                <linearGradient id="akPlum" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#5d3f35"/><stop offset="50%" stop-color="#33201a"/><stop offset="100%" stop-color="#170d0a"/>
                 </linearGradient>
             </defs>
-            <rect x="10" y="74" width="22" height="14" fill="#333" rx="2"/>
-            <rect x="30" y="76" width="130" height="10" fill="url(#metal)" rx="2"/>
-            <rect x="40" y="65" width="90" height="8" fill="#2c2c2c" rx="2"/>
-            <path d="M125 70 L195 70 L195 96 L125 92 Z" fill="url(#plum)"/>
-            <rect x="188" y="68" width="130" height="34" fill="url(#metal)" rx="4"/>
-            <path d="M202 102 Q188 152 162 184 L190 190 Q218 152 228 102 Z" fill="#9c4213" stroke="#3b1806" stroke-width="2"/>
-            <path d="M275 102 L292 162 L318 156 L298 102 Z" fill="#1e1e1e"/>
-            <path d="M318 76 L416 90 L412 138 L318 102 Z" fill="url(#plum)"/>
+            <!-- Tormoz-kompensator -->
+            <rect x="8" y="74" width="26" height="16" fill="url(#akMetal)" stroke="#111" stroke-width="1.5" rx="2"/>
+            <line x1="16" y1="74" x2="16" y2="90" stroke="#000" stroke-width="2"/>
+            <line x1="24" y1="74" x2="24" y2="90" stroke="#000" stroke-width="2"/>
+            <!-- Stvol -->
+            <rect x="34" y="77" width="136" height="10" fill="url(#akMetal)" rx="1"/>
+            <!-- Gaz trubkasi -->
+            <rect x="46" y="64" width="96" height="9" fill="#2c3136" stroke="#111" rx="2"/>
+            <polygon points="42,77 48,54 56,54 58,77" fill="url(#akMetal)"/>
+            <!-- Oldingi qo'l ushlagich -->
+            <path d="M128 69 L204 69 L204 98 L128 93 Z" fill="url(#akWood)" stroke="#2b1104" stroke-width="2"/>
+            <line x1="142" y1="78" x2="192" y2="78" stroke="#421a06" stroke-width="2"/>
+            <!-- Korpus -->
+            <rect x="198" y="67" width="138" height="36" fill="url(#akMetal)" stroke="#0d0f12" stroke-width="2" rx="4"/>
+            <rect x="220" y="74" width="70" height="8" fill="#0d0f12" rx="2"/>
+            <circle cx="212" cy="86" r="3" fill="#777"/>
+            <circle cx="318" cy="86" r="3" fill="#777"/>
+            <!-- Magazin (Bakelit 5.45) -->
+            <path d="M210 103 Q194 156 166 190 L198 196 Q228 156 238 103 Z" fill="url(#akWood)" stroke="#2e1205" stroke-width="2"/>
+            <path d="M204 125 L228 128 M194 152 L218 156 M182 175 L206 180" stroke="#4f200a" stroke-width="1.5"/>
+            <!-- Qo'l ushlagich -->
+            <path d="M286 103 L305 168 L334 162 L312 103 Z" fill="url(#akPlum)" stroke="#111" stroke-width="2"/>
+            <!-- Priklad -->
+            <path d="M336 75 L444 92 L438 148 L336 103 Z" fill="url(#akPlum)" stroke="#111" stroke-width="2"/>
+            <line x1="354" y1="90" x2="424" y2="106" stroke="#1a100c" stroke-width="3"/>
         </svg>
 
-        <!-- Glock 17 5D -->
-        <svg id="svg-glock" class="weapon-5d" viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
-            <rect x="70" y="65" width="175" height="38" fill="#2b2f33" stroke="#111" stroke-width="3" rx="3"/>
-            <rect x="210" y="72" width="28" height="24" fill="#1a1d20" rx="2"/>
-            <path d="M80 103 L235 103 L228 122 L195 122 L212 195 L168 198 L152 122 L85 118 Z" fill="#181818" stroke="#333" stroke-width="2"/>
-            <path d="M140 122 L145 142 L162 142" stroke="#222" stroke-width="5" fill="none"/>
+        <!-- Glock 17 4K -->
+        <svg id="svg-glock" class="weapon-4k" viewBox="0 0 340 230" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="glockSlide" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#646d75"/><stop offset="50%" stop-color="#262a2e"/><stop offset="100%" stop-color="#111315"/>
+                </linearGradient>
+                <linearGradient id="glockPoly" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#2b2e30"/><stop offset="100%" stop-color="#0f1012"/>
+                </linearGradient>
+            </defs>
+            <rect x="65" y="60" width="190" height="42" fill="url(#glockSlide)" stroke="#0d0d0d" stroke-width="2.5" rx="3"/>
+            <rect x="75" y="54" width="12" height="6" fill="#00ff66"/>
+            <rect x="232" y="54" width="12" height="6" fill="#00ff66"/>
+            <!-- Chiziqlar (serrations) -->
+            <path d="M210 66 v30 M218 66 v30 M226 66 v30 M234 66 v30 M242 66 v30" stroke="#111" stroke-width="3"/>
+            <rect x="145" y="66" width="44" height="14" fill="#17191c" stroke="#444" stroke-width="1"/>
+            <!-- Ramka -->
+            <path d="M72 102 L248 102 L240 124 L205 124 L224 202 L172 206 L154 124 L80 120 Z" fill="url(#glockPoly)" stroke="#333" stroke-width="2"/>
+            <path d="M138 124 L144 148 L166 148" stroke="#1a1a1a" stroke-width="6" fill="none"/>
+            <rect x="85" y="106" width="38" height="6" fill="#111"/>
         </svg>
 
-        <!-- Beretta M9 5D -->
-        <svg id="svg-m9" class="weapon-5d" viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
-            <rect x="55" y="70" width="28" height="16" fill="#222" rx="2"/>
-            <rect x="80" y="64" width="172" height="34" fill="#3a3f45" stroke="#111" stroke-width="2" rx="4"/>
-            <path d="M85 98 L245 98 L235 120 L205 120 L225 198 L175 200 L158 120 L92 115 Z" fill="#222"/>
-            <path d="M190 126 L216 126 L222 186 L192 188 Z" fill="#141414" stroke="#444" stroke-width="2"/>
+        <!-- Beretta M9 4K -->
+        <svg id="svg-m9" class="weapon-4k" viewBox="0 0 360 230" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="m9Metal" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#9ca3af"/><stop offset="40%" stop-color="#374151"/><stop offset="100%" stop-color="#111827"/>
+                </linearGradient>
+            </defs>
+            <rect x="46" y="72" width="34" height="16" fill="url(#m9Metal)" rx="2"/>
+            <rect x="78" y="64" width="188" height="36" fill="url(#m9Metal)" stroke="#0f1115" stroke-width="2" rx="4"/>
+            <path d="M84 100 L258 100 L248 124 L212 124 L234 206 L178 210 L160 124 L92 118 Z" fill="#1c1f24" stroke="#333" stroke-width="2"/>
+            <path d="M192 130 L222 130 L228 194 L194 196 Z" fill="#121212" stroke="#444" stroke-width="2"/>
+            <circle cx="208" cy="162" r="4" fill="#666"/>
         </svg>
 
-        <!-- Makarov (PM) 5D -->
-        <svg id="svg-pm" class="weapon-5d" viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg">
-            <rect x="85" y="70" width="142" height="30" fill="#2d3033" stroke="#111" stroke-width="2" rx="4"/>
-            <path d="M88 100 L222 100 L215 118 L188 118 L205 188 L162 190 L146 118 L95 115 Z" fill="#1a1a1a"/>
-            <path d="M172 122 L198 122 L202 182 L170 184 Z" fill="#6b2c1a" stroke="#331208" stroke-width="2"/>
-            <circle cx="185" cy="152" r="5" fill="#9c4228"/>
+        <!-- Makarov 4K -->
+        <svg id="svg-pm" class="weapon-4k" viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="pmSteel" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#6b7280"/><stop offset="50%" stop-color="#272b30"/><stop offset="100%" stop-color="#0d0f12"/>
+                </linearGradient>
+                <linearGradient id="pmGrip" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#9c3f24"/><stop offset="100%" stop-color="#3b150b"/>
+                </linearGradient>
+            </defs>
+            <rect x="82" y="68" width="152" height="34" fill="url(#pmSteel)" stroke="#111" stroke-width="2" rx="5"/>
+            <path d="M86 102 L228 102 L220 122 L192 122 L212 198 L162 200 L146 122 L92 118 Z" fill="#181a1d"/>
+            <path d="M174 126 L204 126 L208 190 L172 192 Z" fill="url(#pmGrip)" stroke="#240b05" stroke-width="2"/>
+            <circle cx="190" cy="158" r="6" fill="#d97757" stroke="#240b05"/>
         </svg>
 
-        <!-- SVD 5D -->
-        <svg id="svg-svd" class="weapon-5d" viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg">
-            <rect x="8" y="84" width="175" height="8" fill="#222"/>
-            <path d="M135 76 L235 76 L235 98 L135 94 Z" fill="#7a4218" stroke="#3a1d08" stroke-width="2"/>
-            <rect x="230" y="74" width="120" height="30" fill="#2a2d30" rx="3"/>
-            <rect x="255" y="104" width="38" height="48" fill="#1e1e1e" transform="rotate(-12 255 104)"/>
+        <!-- SVD 4K -->
+        <svg id="svg-svd" class="weapon-4k" viewBox="0 0 500 230" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="svdMetal" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#7c858e"/><stop offset="50%" stop-color="#25292e"/><stop offset="100%" stop-color="#0c0e10"/>
+                </linearGradient>
+                <linearGradient id="svdWood" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#b86b2d"/><stop offset="55%" stop-color="#6e3813"/><stop offset="100%" stop-color="#2e1505"/>
+                </linearGradient>
+            </defs>
+            <rect x="6" y="86" width="184" height="9" fill="url(#svdMetal)"/>
+            <path d="M138 76 L242 76 L242 100 L138 96 Z" fill="url(#svdWood)" stroke="#2e1505" stroke-width="2"/>
+            <rect x="236" y="73" width="126" height="32" fill="url(#svdMetal)" stroke="#111" stroke-width="2" rx="3"/>
+            <rect x="262" y="105" width="40" height="52" fill="#1b1e22" transform="rotate(-12 262 105)" stroke="#000"/>
             <!-- PSO-1 Optika -->
-            <rect x="238" y="42" width="105" height="20" fill="#3a3f44" rx="4"/>
-            <rect x="260" y="62" width="26" height="14" fill="#222"/>
+            <rect x="242" y="38" width="112" height="22" fill="url(#svdMetal)" stroke="#111" stroke-width="1.5" rx="4"/>
+            <circle cx="242" cy="49" r="9" fill="#00ccff" fill-opacity="0.35" stroke="#222" stroke-width="2"/>
+            <rect x="266" y="60" width="28" height="14" fill="#1f2326"/>
             <!-- SVD Priklad -->
-            <path d="M350 80 L465 92 L460 142 L350 104 Z" fill="#7a4218" stroke="#3a1d08" stroke-width="2"/>
-            <ellipse cx="405" cy="112" rx="22" ry="12" fill="#000" fill-opacity="0.4"/>
+            <path d="M362 80 L482 94 L476 148 L362 105 Z" fill="url(#svdWood)" stroke="#2e1505" stroke-width="2"/>
+            <ellipse cx="420" cy="115" rx="24" ry="13" fill="#000" fill-opacity="0.45"/>
         </svg>
 
-        <!-- RPG-7 5D -->
-        <svg id="svg-rpg7" class="weapon-5d" viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg">
-            <path d="M10 98 L65 65 L95 75 L95 121 L65 131 Z" fill="#3a4a23"/>
-            <rect x="65" y="72" width="12" height="52" fill="#ffcc00"/>
-            <rect x="92" y="80" width="350" height="36" fill="#2e381e" rx="5"/>
-            <rect x="210" y="76" width="110" height="44" fill="#6e3a16" rx="4"/>
-            <rect x="175" y="116" width="22" height="55" fill="#222" transform="rotate(10 175 116)"/>
-            <rect x="260" y="116" width="20" height="45" fill="#222" transform="rotate(8 260 116)"/>
-            <rect x="128" y="34" width="52" height="16" fill="#111" rx="3"/>
+        <!-- RPG-7 4K -->
+        <svg id="svg-rpg7" class="weapon-4k" viewBox="0 0 480 230" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="rpgTube" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#607346"/><stop offset="50%" stop-color="#2e3b1f"/><stop offset="100%" stop-color="#141a0d"/>
+                </linearGradient>
+                <linearGradient id="rpgWood" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#a85a26"/><stop offset="100%" stop-color="#47220b"/>
+                </linearGradient>
+            </defs>
+            <path d="M8 100 L68 64 L100 76 L100 124 L68 136 Z" fill="url(#rpgTube)" stroke="#111" stroke-width="2"/>
+            <rect x="68" y="72" width="12" height="56" fill="#ffbe0b"/>
+            <rect x="96" y="80" width="366" height="38" fill="url(#rpgTube)" stroke="#111" stroke-width="2" rx="5"/>
+            <rect x="216" y="76" width="118" height="46" fill="url(#rpgWood)" stroke="#241004" stroke-width="2" rx="4"/>
+            <rect x="180" y="118" width="24" height="58" fill="#1e2226" transform="rotate(10 180 118)" stroke="#000"/>
+            <rect x="272" y="118" width="22" height="48" fill="#1e2226" transform="rotate(8 272 118)" stroke="#000"/>
+            <rect x="134" y="34" width="56" height="18" fill="#111" rx="3"/>
         </svg>
 
-        <!-- Granata 5D -->
-        <svg id="svg-grenade" class="weapon-5d" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="130" cy="145" rx="60" ry="72" fill="#3e5222" stroke="#111" stroke-width="3"/>
-            <path d="M72 135 Q130 155 188 135 M75 165 Q130 185 185 165 M95 100 Q130 115 165 100" stroke="#18210d" stroke-width="4" fill="none"/>
-            <rect x="114" y="55" width="32" height="24" fill="#555" rx="3"/>
-            <path d="M114 58 L195 95 L182 155" stroke="#888" stroke-width="10" fill="none" stroke-linecap="round"/>
-            <circle cx="92" cy="68" r="18" stroke="#ccc" stroke-width="5" fill="none"/>
+        <!-- Granata 4K -->
+        <svg id="svg-grenade" class="weapon-4k" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="grenBody" cx="35%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#7c9648"/><stop offset="55%" stop-color="#3a4a20"/><stop offset="100%" stop-color="#141a0a"/>
+                </radialGradient>
+            </defs>
+            <ellipse cx="130" cy="148" rx="62" ry="74" fill="url(#grenBody)" stroke="#111" stroke-width="3"/>
+            <path d="M70 136 Q130 158 190 136 M74 168 Q130 188 186 168 M94 102 Q130 118 166 102" stroke="#18210d" stroke-width="4" fill="none"/>
+            <rect x="114" y="54" width="32" height="24" fill="#6b7280" stroke="#111" stroke-width="2" rx="3"/>
+            <path d="M114 58 L196 96 L182 158" stroke="#9ca3af" stroke-width="11" fill="none" stroke-linecap="round"/>
+            <circle cx="90" cy="68" r="18" stroke="#d1d5db" stroke-width="5" fill="none"/>
         </svg>
     </div>
 
@@ -264,19 +394,43 @@
     <!-- Otish tugmasi -->
     <button id="btn-fire">OTISH</button>
 
-    <!-- Kod oynasi -->
-    <div id="code-modal">
+    <!-- Jamoaga kirish oynasi (Lobby) -->
+    <div id="lobby-modal" class="modal-overlay">
         <div class="modal-box">
+            <h2>🎮 Kontrcamera 4K</h2>
+            <p style="font-size:12px; color:#aaa; margin-top:4px;">Do'stlar bilan bir xonaga kiring</p>
+            <input type="text" id="player-name" placeholder="Ismingiz (masalan: Murodjon)">
+            <input type="text" id="room-code" placeholder="Xona kodi (masalan: 777)" value="777">
+            <div class="team-select">
+                <button class="team-pick active-blue" id="pick-blue" onclick="pickTeam('blue')">🔵 KO'K</button>
+                <button class="team-pick" id="pick-red" onclick="pickTeam('red')">🔴 QIZIL</button>
+            </div>
+            <button class="full-btn btn-green" onclick="joinRoom()">O'YINNI BOSHLASH</button>
+        </div>
+    </div>
+
+    <!-- Kod oynasi -->
+    <div id="code-modal" class="modal-overlay">
+        <div class="modal-box" style="border-color:#ff9900;">
             <h3>Maxfiy kodni kiriting</h3>
             <p style="font-size:12px; color:#aaa; margin-top:4px;">
                 Kodlar: <b>GLOCK</b>, <b>M9</b>, <b>PM</b>, <b>SVD</b>, <b>RPG7</b>, <b>GRENADE</b>, <b>ALL</b>
             </p>
-            <input type="text" id="code-input" placeholder="Masalan: ALL">
+            <input type="text" id="code-input" placeholder="Masalan: ALL" style="text-transform:uppercase;">
             <div class="modal-btns">
-                <button id="apply-code">OCHISH</button>
-                <button id="close-modal">YOPISH</button>
+                <button class="btn-green" id="apply-code">OCHISH</button>
+                <button class="btn-gray" id="close-modal">YOPISH</button>
             </div>
             <div id="code-msg"></div>
+        </div>
+    </div>
+
+    <!-- Mag'lubiyat (Respawn) oynasi -->
+    <div id="dead-modal" class="modal-overlay">
+        <div class="modal-box" style="border-color:#ff3333;">
+            <h2 style="color:#ff3333;">💀 SIZ MAG'LUB BO'LDINGIZ</h2>
+            <p style="font-size:13px; color:#ccc; margin:10px 0;">Qayta jangga qaytish uchun tugmani bosing</p>
+            <button class="full-btn btn-green" onclick="respawn()">QAYTA TIRILISH</button>
         </div>
     </div>
 
@@ -297,19 +451,113 @@
         }
 
         const weaponInfo = {
-            ak74:    { name: 'AK-74',      icon: '🔫', anim: 'anim-rifle',   pts: 10, unlocked: true },
-            glock:   { name: 'Glock 17',   icon: '🔫', anim: 'anim-pistol',  pts: 12, unlocked: false },
-            m9:      { name: 'Beretta M9', icon: '🔫', anim: 'anim-pistol',  pts: 12, unlocked: false },
-            pm:      { name: 'Makarov',    icon: '🔫', anim: 'anim-pistol',  pts: 10, unlocked: false },
-            svd:     { name: 'SVD',        icon: '🎯', anim: 'anim-sniper',  pts: 45, unlocked: false },
-            rpg7:    { name: 'RPG-7',      icon: '🚀', anim: 'anim-rpg',     pts: 60, unlocked: false },
-            grenade: { name: 'Granata',    icon: '💣', anim: 'anim-grenade', pts: 40, unlocked: false }
+            ak74:    { name: 'AK-74',      icon: '🔫', anim: 'anim-rifle',   dmg: 18, pts: 10, unlocked: true },
+            glock:   { name: 'Glock 17',   icon: '🔫', anim: 'anim-pistol',  dmg: 15, pts: 12, unlocked: false },
+            m9:      { name: 'Beretta M9', icon: '🔫', anim: 'anim-pistol',  dmg: 15, pts: 12, unlocked: false },
+            pm:      { name: 'Makarov',    icon: '🔫', anim: 'anim-pistol',  dmg: 14, pts: 10, unlocked: false },
+            svd:     { name: 'SVD',        icon: '🎯', anim: 'anim-sniper',  dmg: 65, pts: 45, unlocked: false },
+            rpg7:    { name: 'RPG-7',      icon: '🚀', anim: 'anim-rpg',     dmg: 95, pts: 60, unlocked: false },
+            grenade: { name: 'Granata',    icon: '💣', anim: 'anim-grenade', dmg: 80, pts: 40, unlocked: false }
         };
 
         let currentWeapon = 'ak74';
         let autoMode = true;
         let autoTimer = null;
         let score = 0;
+
+        // Multiplayer o'zgaruvchilari
+        let myId = 'p_' + Math.random().toString(36).substr(2, 7);
+        let myName = 'O\'yinchi';
+        let myTeam = 'blue';
+        let roomCode = '777';
+        let myHp = 100;
+        let selectedTargetId = null;
+        let roomRef = null;
+
+        function pickTeam(t) {
+            myTeam = t;
+            document.getElementById('pick-blue').className = 'team-pick' + (t === 'blue' ? ' active-blue' : '');
+            document.getElementById('pick-red').className = 'team-pick' + (t === 'red' ? ' active-red' : '');
+        }
+
+        function joinRoom() {
+            const nameInput = document.getElementById('player-name').value.trim();
+            const roomInput = document.getElementById('room-code').value.trim().toUpperCase();
+            myName = nameInput || ('Jangchi-' + Math.floor(Math.random() * 99));
+            roomCode = roomInput || '777';
+
+            document.getElementById('lobby-modal').style.display = 'none';
+            initAudio();
+
+            roomRef = db.ref('rooms/' + roomCode + '/players');
+            const myRef = roomRef.child(myId);
+            myRef.set({
+                name: myName,
+                team: myTeam,
+                hp: 100,
+                score: 0,
+                lastHit: 0
+            });
+            myRef.onDisconnect().remove();
+
+            // Xonadagi barcha o'yinchilarni real vaqtda kuzatish
+            roomRef.on('value', snap => {
+                const players = snap.val() || {};
+                const panel = document.getElementById('targets-panel');
+                panel.innerHTML = '<div style="font-size:10px; text-align:right; color:#aaa;">Raqibni belgilang:</div>';
+
+                if (players[myId]) {
+                    const newHp = players[myId].hp;
+                    if (newHp < myHp) {
+                        flashScreen('rgba(255, 0, 0, 0.55)');
+                        if (navigator.vibrate) navigator.vibrate([100, 30, 100]);
+                        showToast(`⚠️ -${myHp - newHp} HP`);
+                    }
+                    myHp = newHp;
+                    updateHpUI();
+                    if (myHp <= 0) {
+                        stopAutoFire();
+                        document.getElementById('dead-modal').style.display = 'flex';
+                    }
+                }
+
+                Object.keys(players).forEach(id => {
+                    if (id === myId) return;
+                    const p = players[id];
+                    const btn = document.createElement('button');
+                    const isSelected = (id === selectedTargetId);
+                    btn.className = `target-btn team-${p.team}` + (isSelected ? ' selected' : '');
+                    btn.textContent = `${p.team === 'blue' ? '🔵' : '🔴'} ${p.name} (${p.hp} HP)`;
+                    btn.onclick = () => {
+                        selectedTargetId = (selectedTargetId === id) ? null : id;
+                        document.getElementById('crosshair').classList.toggle('locked', !!selectedTargetId);
+                        showToast(selectedTargetId ? `🎯 Nishon: ${p.name}` : 'Nishon bekor qilindi');
+                    };
+                    panel.appendChild(btn);
+                });
+            });
+        }
+
+        function updateHpUI() {
+            document.getElementById('hp-text').textContent = `❤️ Jon: ${Math.max(0, myHp)}/100`;
+            const fill = document.getElementById('hp-fill');
+            fill.style.width = Math.max(0, myHp) + '%';
+            fill.style.background = myHp > 50 ? '#00ff66' : (myHp > 25 ? '#ffaa00' : '#ff2200');
+        }
+
+        function respawn() {
+            myHp = 100;
+            updateHpUI();
+            document.getElementById('dead-modal').style.display = 'none';
+            if (roomRef) roomRef.child(myId).update({ hp: 100 });
+        }
+
+        function showToast(text) {
+            const t = document.getElementById('hit-toast');
+            t.textContent = text;
+            t.style.opacity = '1';
+            setTimeout(() => { t.style.opacity = '0'; }, 700);
+        }
 
         // 5D Ovoz generatori
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -333,13 +581,11 @@
             panner.connect(audioCtx.destination);
 
             if (type === 'ak74') {
-                // Tez va aniq 5.45mm AK-74 ovozi
                 const n = audioCtx.createBufferSource(); n.buffer = createNoise(0.14);
                 const f = audioCtx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1100;
                 const g = audioCtx.createGain(); g.gain.setValueAtTime(0.9, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.13);
                 n.connect(f); f.connect(g); g.connect(panner); n.start(now);
             } else if (type === 'glock' || type === 'm9' || type === 'pm') {
-                // Har bir pistoletga alohida chastota
                 const freqMap = { glock: 1450, m9: 1150, pm: 850 };
                 const n = audioCtx.createBufferSource(); n.buffer = createNoise(0.12);
                 const f = audioCtx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = freqMap[type];
@@ -351,7 +597,6 @@
                 const og = audioCtx.createGain(); og.gain.setValueAtTime(0.6, now); og.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
                 o.connect(og); og.connect(panner); o.start(now); o.stop(now + 0.09);
             } else if (type === 'svd') {
-                // Kuchli snayper zarbasi + aks-sado
                 const n = audioCtx.createBufferSource(); n.buffer = createNoise(0.45);
                 const f = audioCtx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.setValueAtTime(700, now);
                 const g = audioCtx.createGain(); g.gain.setValueAtTime(1.3, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.44);
@@ -381,7 +626,7 @@
         function flashScreen(color) {
             const fx = document.getElementById('fx-layer');
             fx.style.background = color;
-            setTimeout(() => fx.style.background = 'transparent', 80);
+            setTimeout(() => fx.style.background = 'transparent', 90);
         }
 
         function toggleFireMode() {
@@ -399,7 +644,7 @@
             }
             stopAutoFire();
             currentWeapon = w;
-            document.querySelectorAll('.weapon-5d').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.weapon-4k').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.w-btn').forEach(el => el.classList.remove('active'));
             document.getElementById('svg-' + w).classList.add('active');
             document.getElementById('btn-w-' + w).classList.add('active');
@@ -408,6 +653,7 @@
         }
 
         function fireOnce() {
+            if (myHp <= 0) return;
             initAudio();
             const info = weaponInfo[currentWeapon];
             const svg = document.getElementById('svg-' + currentWeapon);
@@ -426,23 +672,32 @@
                 if (navigator.vibrate) navigator.vibrate(currentWeapon === 'svd' || currentWeapon === 'rpg7' ? 120 : 35);
             }
 
+            // Belgilangan raqibga o'q tegishi (Firebase orqali HP kamaytirish)
+            if (roomRef && selectedTargetId) {
+                const targetHpRef = roomRef.child(selectedTargetId).child('hp');
+                targetHpRef.transaction(currentHp => {
+                    if (currentHp === null) return currentHp;
+                    return Math.max(0, currentHp - info.dmg);
+                });
+                showToast(`💥 TEGDI! -${info.dmg} HP`);
+            }
+
             score += info.pts;
             document.getElementById('score').textContent = score;
-            db.ref('shots').push({ weapon: currentWeapon, score: score, time: Date.now() });
+            if (roomRef) roomRef.child(myId).update({ score: score });
         }
 
         function stopAutoFire() {
             if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
         }
 
-        // Otish tugmasini bosib turish (AK-74 AUTO uchun)
         const fireBtn = document.getElementById('btn-fire');
         fireBtn.addEventListener('pointerdown', (e) => {
             e.preventDefault();
             fireOnce();
             if (currentWeapon === 'ak74' && autoMode) {
                 stopAutoFire();
-                autoTimer = setInterval(fireOnce, 105);
+                autoTimer = setInterval(fireOnce, 115);
             }
         });
         window.addEventListener('pointerup', stopAutoFire);
