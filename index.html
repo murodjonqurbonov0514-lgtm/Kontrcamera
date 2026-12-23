@@ -245,14 +245,14 @@
       text-shadow: 0 1px 4px #000;
     }
 
-    /* === QUROL SAHNASI (PNG 4K + SVG ZAXIRA) === */
+    /* === QUROL SAHNASI (KATTALASHTIRILGAN PNG 4K + SVG ZAXIRA) === */
     #weapon-stage {
       position: fixed;
-      bottom: -24px;
-      right: -18px;
-      width: 390px;
-      max-width: 96vw;
-      height: 290px;
+      bottom: -26px;
+      right: -20px;
+      width: 470px;
+      max-width: 100vw;
+      height: 350px;
       pointer-events: none;
       z-index: 20;
       transform-origin: bottom right;
@@ -265,6 +265,8 @@
       height: 100%;
       object-fit: contain;
       object-position: bottom right;
+      transform: scale(1.25);
+      transform-origin: bottom right;
       display: none;
     }
 
@@ -289,21 +291,6 @@
       0% { transform: translate(0, 0) scale(1) rotate(0deg); }
       35% { transform: translate(22px, 30px) scale(1.08) rotate(-4.5deg); }
       100% { transform: translate(0, 0) scale(1) rotate(0deg); }
-    }
-
-    #muzzle-flash {
-      position: fixed;
-      top: 47%;
-      left: 52%;
-      transform: translate(-50%, -50%);
-      width: 150px;
-      height: 150px;
-      background: radial-gradient(circle, #fff 0%, #fff176 22%, #ff9800 50%, #ff3d00 68%, transparent 78%);
-      border-radius: 50%;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 22;
-      mix-blend-mode: screen;
     }
 
     .hud-bottom {
@@ -436,8 +423,6 @@
       <div id="crosshair">+</div>
       <div id="lock-label"></div>
     </div>
-
-    <div id="muzzle-flash"></div>
 
     <div id="weapon-stage">
       <!-- 1. Agar images/ papkada PNG rasm bo'lsa avtomatik shu ko'rinadi -->
@@ -930,33 +915,26 @@
         if (audioCtx.state === "suspended") audioCtx.resume();
 
         if (wKey === "ak74") {
-          // AK-74: qattiq metallik zarba + porox
           playTone("sawtooth", 190 + Math.random() * 20, 42, 0.13, 0.55);
           playNoiseBurst(0.16, 2200, 0.85);
         } else if (wKey === "glock") {
-          // Glock 17: tez, yengil va o'tkir
           playTone("square", 320, 85, 0.08, 0.35);
           playNoiseBurst(0.09, 3200, 0.6);
         } else if (wKey === "m9") {
-          // Beretta M9: qalinroq 9mm
           playTone("triangle", 260, 68, 0.11, 0.45);
           playNoiseBurst(0.12, 2600, 0.65);
         } else if (wKey === "pm") {
-          // Makarov PM: qisqa, bo'g'iq zarba
           playTone("square", 210, 58, 0.1, 0.4);
           playNoiseBurst(0.1, 1600, 0.55);
         } else if (wKey === "svd") {
-          // SVD: kuchli snayper + uzoq aks-sado
           playTone("sawtooth", 240, 32, 0.32, 0.85);
           playNoiseBurst(0.28, 3800, 0.95);
           playNoiseBurst(0.45, 900, 0.35);
         } else if (wKey === "rpg7") {
-          // RPG-7: uchish + katta portlash
           playNoiseBurst(0.28, 1200, 0.55);
           playTone("sawtooth", 110, 22, 0.65, 0.95, 0.08);
           playNoiseBurst(0.7, 650, 0.95);
         } else if (wKey === "grenade") {
-          // Granata: siring + chuqur portlash
           playTone("sine", 950, 620, 0.06, 0.25);
           playTone("sawtooth", 95, 20, 0.6, 0.95, 0.14);
           playNoiseBurst(0.65, 500, 0.9);
@@ -985,10 +963,6 @@
       stage.classList.remove("recoil-kick");
       void stage.offsetWidth;
       stage.classList.add("recoil-kick");
-
-      const flash = document.getElementById("muzzle-flash");
-      flash.style.opacity = "1";
-      setTimeout(() => flash.style.opacity = "0", 60);
 
       const targetId = aimedTargetId || selectedTargetId;
       if (targetId && lastPlayersData[targetId] && roomRef) {
