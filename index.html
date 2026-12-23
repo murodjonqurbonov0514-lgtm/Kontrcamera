@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kontrcamera 5D AR — CS Edition</title>
+  <title>Kontrcamera 5D AR — Pro Edition</title>
 
   <!-- Firebase Compat SDK -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -56,7 +56,6 @@
       transition: opacity 0.12s ease;
     }
 
-    /* Kirish oynasi */
     #lobby {
       position: fixed;
       inset: 0;
@@ -180,6 +179,11 @@
       border-color: #ffab91;
     }
 
+    .mini-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
     #target-bar {
       position: fixed;
       top: 86px;
@@ -207,7 +211,6 @@
       border-color: #fff;
     }
 
-    /* CS uslubidagi + pritsel */
     #crosshair-wrap {
       position: fixed;
       top: 50%;
@@ -242,7 +245,7 @@
       text-shadow: 0 1px 4px #000;
     }
 
-    /* === COUNTER-STRIKE FIRST-PERSON QUROL SAHNASI === */
+    /* === QUROL SAHNASI (PNG 4K + SVG ZAXIRA) === */
     #weapon-stage {
       position: fixed;
       bottom: -24px;
@@ -255,6 +258,14 @@
       transform-origin: bottom right;
       filter: drop-shadow(-8px 18px 28px rgba(0,0,0,0.95));
       animation: weaponBreath 2.6s ease-in-out infinite;
+    }
+
+    #weapon-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom right;
+      display: none;
     }
 
     #weapon-stage svg {
@@ -280,7 +291,6 @@
       100% { transform: translate(0, 0) scale(1) rotate(0deg); }
     }
 
-    /* Olov (Muzzle Flash) */
     #muzzle-flash {
       position: fixed;
       top: 47%;
@@ -390,7 +400,7 @@
 
   <div id="lobby">
     <h1>KONTRCAMERA 5D</h1>
-    <div class="subtitle">COUNTER-STRIKE AR EDITION</div>
+    <div class="subtitle">PRO AR EDITION</div>
     <input id="player-name" type="text" placeholder="Ismingiz (masalan: Murodjon)" maxlength="16" />
     <input id="room-code" type="text" placeholder="Xona kodi (masalan: 777)" value="777" maxlength="12" />
     <select id="team-select">
@@ -429,9 +439,11 @@
 
     <div id="muzzle-flash"></div>
 
-    <!-- REALISTIK CS FIRST-PERSON QUROLLAR -->
     <div id="weapon-stage">
-      <!-- AK-74 (First-Person CS Style) -->
+      <!-- 1. Agar images/ papkada PNG rasm bo'lsa avtomatik shu ko'rinadi -->
+      <img id="weapon-img" alt="weapon" />
+
+      <!-- 2. Agar PNG rasm hali yuklanmagan bo'lsa SVG ko'rinadi -->
       <svg id="svg-ak74" class="active" viewBox="0 0 420 300">
         <defs>
           <linearGradient id="akMetal" x1="0" y1="0" x2="1" y2="1">
@@ -449,22 +461,15 @@
             <stop offset="100%" stop-color="#14161a"/>
           </linearGradient>
         </defs>
-        <!-- O'ng qo'l/qo'lqop -->
         <path d="M275 190 L370 295 L420 295 L420 230 L325 165 Z" fill="url(#glove)"/>
-        <!-- Qurol stvoli va korpusi -->
         <path d="M138 64 L166 56 L295 168 L260 198 Z" fill="url(#akMetal)" stroke="#090a0c" stroke-width="2"/>
-        <!-- Yog'och qo'ndoq / tsevye -->
         <path d="M170 86 L205 74 L268 128 L235 156 Z" fill="url(#akWood)" stroke="#381a06" stroke-width="2"/>
         <path d="M278 184 L322 152 L410 218 L368 268 Z" fill="url(#akWood)" stroke="#381a06" stroke-width="2"/>
-        <!-- Magazin (Rojok) -->
         <path d="M235 170 Q208 228 192 272 L228 282 Q245 232 268 192 Z" fill="url(#akWood)" stroke="#331806" stroke-width="2"/>
-        <!-- Nishon (Mushka) -->
         <path d="M136 62 L148 42 L156 46 L146 66 Z" fill="#181b20"/>
-        <!-- Metall yaltiroqligi -->
         <line x1="168" y1="68" x2="288" y2="170" stroke="#7d8898" stroke-width="2" opacity="0.7"/>
       </svg>
 
-      <!-- Glock 17 -->
       <svg id="svg-glock" viewBox="0 0 420 300">
         <defs>
           <linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1">
@@ -478,7 +483,6 @@
         <line x1="170" y1="90" x2="298" y2="152" stroke="#8c96a6" stroke-width="2" opacity="0.65"/>
       </svg>
 
-      <!-- Beretta M9 -->
       <svg id="svg-m9" viewBox="0 0 420 300">
         <path d="M255 185 L335 295 L420 295 L420 218 L318 162 Z" fill="#222"/>
         <path d="M148 80 L218 58 L316 146 L266 184 Z" fill="#455a64" stroke="#111" stroke-width="2"/>
@@ -486,31 +490,26 @@
         <line x1="160" y1="82" x2="298" y2="148" stroke="#b0bec5" stroke-width="2.5" opacity="0.7"/>
       </svg>
 
-      <!-- Makarov PM -->
       <svg id="svg-pm" viewBox="0 0 420 300">
         <path d="M260 185 L335 295 L420 295 L420 220 L318 168 Z" fill="#1f2226"/>
         <path d="M170 96 L226 78 L308 152 L262 186 Z" fill="#37474f" stroke="#111" stroke-width="2"/>
         <path d="M256 164 L298 138 L342 222 L292 246 Z" fill="#5d4037" stroke="#2c1d18" stroke-width="2"/>
       </svg>
 
-      <!-- SVD Snayper -->
       <svg id="svg-svd" viewBox="0 0 420 300">
         <path d="M275 190 L370 295 L420 295 L420 225 L325 162 Z" fill="#1d2025"/>
         <path d="M105 42 L138 30 L315 178 L272 208 Z" fill="#263238" stroke="#000" stroke-width="2"/>
-        <!-- Optika -->
         <ellipse cx="195" cy="92" rx="22" ry="30" transform="rotate(-38 195 92)" fill="#111" stroke="#607d8b" stroke-width="4"/>
         <ellipse cx="195" cy="92" rx="14" ry="20" transform="rotate(-38 195 92)" fill="#00e5ff" opacity="0.35"/>
         <path d="M270 186 L318 152 L405 215 L362 262 Z" fill="#6d4c41" stroke="#2e1c16" stroke-width="2"/>
       </svg>
 
-      <!-- RPG-7 -->
       <svg id="svg-rpg7" viewBox="0 0 420 300">
         <polygon points="105,28 195,82 145,135" fill="#2e7d32" stroke="#1b5e20" stroke-width="3"/>
         <path d="M150 86 L205 56 L418 228 L358 292 Z" fill="#4e342e" stroke="#1c110e" stroke-width="3"/>
         <line x1="185" y1="82" x2="390" y2="250" stroke="#795548" stroke-width="3" opacity="0.6"/>
       </svg>
 
-      <!-- Granata -->
       <svg id="svg-grenade" viewBox="0 0 420 300">
         <path d="M250 185 L340 295 L420 295 L420 215 L310 150 Z" fill="#23262b"/>
         <rect x="218" y="88" width="46" height="32" rx="6" fill="#757575" stroke="#111" stroke-width="2"/>
@@ -570,14 +569,57 @@
     let isDead = false;
 
     const WEAPONS = {
-      ak74:    { name: "AK-74",       dmg: 22,  maxAmmo: 30, ammo: 30, unlocked: true,  rate: 115 },
-      glock:   { name: "Glock 17",    dmg: 18,  maxAmmo: 17, ammo: 17, unlocked: false, rate: 190 },
-      m9:      { name: "Beretta M9",  dmg: 20,  maxAmmo: 15, ammo: 15, unlocked: false, rate: 205 },
-      pm:      { name: "Makarov PM",  dmg: 24,  maxAmmo: 8,  ammo: 8,  unlocked: false, rate: 250 },
-      svd:     { name: "SVD Snayper", dmg: 65,  maxAmmo: 10, ammo: 10, unlocked: false, rate: 550 },
-      rpg7:    { name: "RPG-7",       dmg: 100, maxAmmo: 1,  ammo: 1,  unlocked: false, rate: 900 },
-      grenade: { name: "Granata",     dmg: 85,  maxAmmo: 3,  ammo: 3,  unlocked: false, rate: 800 }
+      ak74:    { name: "AK-74",       dmg: 22,  maxAmmo: 30, ammo: 30, unlocked: true,  rate: 115, hasAuto: true,  img: "images/ak74.png" },
+      glock:   { name: "Glock 17",    dmg: 18,  maxAmmo: 17, ammo: 17, unlocked: false, rate: 190, hasAuto: false, img: "images/glock.png" },
+      m9:      { name: "Beretta M9",  dmg: 20,  maxAmmo: 15, ammo: 15, unlocked: false, rate: 205, hasAuto: false, img: "images/m9.png" },
+      pm:      { name: "Makarov PM",  dmg: 24,  maxAmmo: 8,  ammo: 8,  unlocked: false, rate: 250, hasAuto: false, img: "images/pm.png" },
+      svd:     { name: "SVD Snayper", dmg: 65,  maxAmmo: 10, ammo: 10, unlocked: false, rate: 550, hasAuto: false, img: "images/svd.png" },
+      rpg7:    { name: "RPG-7",       dmg: 100, maxAmmo: 1,  ammo: 1,  unlocked: false, rate: 900, hasAuto: false, img: "images/rpg7.png" },
+      grenade: { name: "Granata",     dmg: 85,  maxAmmo: 3,  ammo: 3,  unlocked: false, rate: 800, hasAuto: false, img: "images/grenade.png" }
     };
+
+    function updateWeaponVisual(wKey) {
+      const img = document.getElementById("weapon-img");
+      const allSvgs = document.querySelectorAll("#weapon-stage svg");
+      allSvgs.forEach(s => s.classList.remove("active"));
+      img.style.display = "none";
+
+      const fallbackSvg = document.getElementById("svg-" + wKey);
+      const src = WEAPONS[wKey]?.img;
+
+      if (src) {
+        const testImg = new Image();
+        testImg.onload = () => {
+          if (currentWeapon === wKey) {
+            img.src = src;
+            img.style.display = "block";
+            allSvgs.forEach(s => s.classList.remove("active"));
+          }
+        };
+        testImg.onerror = () => {
+          if (currentWeapon === wKey && fallbackSvg) {
+            img.style.display = "none";
+            fallbackSvg.classList.add("active");
+          }
+        };
+        testImg.src = src;
+      } else if (fallbackSvg) {
+        fallbackSvg.classList.add("active");
+      }
+    }
+
+    function updateModeButton() {
+      const btn = document.getElementById("mode-btn");
+      const w = WEAPONS[currentWeapon];
+      if (!w.hasAuto) {
+        fireMode = "SEMI";
+        btn.innerText = "SEMI";
+        btn.disabled = true;
+      } else {
+        btn.disabled = false;
+        btn.innerText = fireMode;
+      }
+    }
 
     async function startGame() {
       try {
@@ -591,6 +633,8 @@
         document.getElementById("hud").style.display = "block";
 
         updateWeaponSelect();
+        updateWeaponVisual(currentWeapon);
+        updateModeButton();
 
         try { if (audioCtx && audioCtx.state === "suspended") await audioCtx.resume(); } catch (e) {}
 
@@ -794,10 +838,10 @@
 
     function switchWeapon(wKey) {
       if (!WEAPONS[wKey] || !WEAPONS[wKey].unlocked) return;
+      stopAutoFire();
       currentWeapon = wKey;
-      document.querySelectorAll("#weapon-stage svg").forEach(s => s.classList.remove("active"));
-      const svg = document.getElementById("svg-" + wKey);
-      if (svg) svg.classList.add("active");
+      updateWeaponVisual(wKey);
+      updateModeButton();
       updateAmmoUI();
     }
 
@@ -819,6 +863,10 @@
     }
 
     function toggleFireMode() {
+      if (!WEAPONS[currentWeapon].hasAuto) {
+        showToast("Avtomatik rejim faqat AK-74 da!");
+        return;
+      }
       fireMode = (fireMode === "AUTO") ? "SEMI" : "AUTO";
       document.getElementById("mode-btn").innerText = fireMode;
     }
@@ -835,53 +883,84 @@
       document.getElementById("hud-ammo").innerText = `${w.ammo}/${w.maxAmmo}`;
     }
 
+    // === HAR BIR QUROL UCHUN ALOHIDA 5D OVOZ EFFEKTI ===
+    function playNoiseBurst(duration, filterFreq, gainVal) {
+      const now = audioCtx.currentTime;
+      const len = Math.floor(audioCtx.sampleRate * duration);
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.25));
+      }
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(filterFreq, now);
+
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(gainVal, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + duration);
+
+      src.connect(filter);
+      filter.connect(g);
+      g.connect(audioCtx.destination);
+      src.start(now);
+    }
+
+    function playTone(type, startFreq, endFreq, duration, gainVal, delay = 0) {
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(startFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(18, endFreq), now + duration);
+      g.gain.setValueAtTime(gainVal, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + duration);
+      osc.connect(g);
+      g.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+
     function play5DSound(wKey) {
       if (!audioCtx) return;
       try {
         if (audioCtx.state === "suspended") audioCtx.resume();
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        const noiseBuf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.2, audioCtx.sampleRate);
-        const data = noiseBuf.getChannelData(0);
-        for (let i = 0; i < data.length; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.045));
-        }
 
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = noiseBuf;
-        const nGain = audioCtx.createGain();
-
-        if (wKey === "rpg7" || wKey === "grenade") {
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(115, now);
-          osc.frequency.exponentialRampToValueAtTime(24, now + 0.5);
-          gain.gain.setValueAtTime(0.95, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
-          nGain.gain.setValueAtTime(0.85, now);
-          nGain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+        if (wKey === "ak74") {
+          // AK-74: qattiq metallik zarba + porox
+          playTone("sawtooth", 190 + Math.random() * 20, 42, 0.13, 0.55);
+          playNoiseBurst(0.16, 2200, 0.85);
+        } else if (wKey === "glock") {
+          // Glock 17: tez, yengil va o'tkir
+          playTone("square", 320, 85, 0.08, 0.35);
+          playNoiseBurst(0.09, 3200, 0.6);
+        } else if (wKey === "m9") {
+          // Beretta M9: qalinroq 9mm
+          playTone("triangle", 260, 68, 0.11, 0.45);
+          playNoiseBurst(0.12, 2600, 0.65);
+        } else if (wKey === "pm") {
+          // Makarov PM: qisqa, bo'g'iq zarba
+          playTone("square", 210, 58, 0.1, 0.4);
+          playNoiseBurst(0.1, 1600, 0.55);
         } else if (wKey === "svd") {
-          osc.type = "triangle";
-          osc.frequency.setValueAtTime(210, now);
-          osc.frequency.exponentialRampToValueAtTime(38, now + 0.28);
-          gain.gain.setValueAtTime(0.9, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
-          nGain.gain.setValueAtTime(0.8, now);
-          nGain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
-        } else {
-          osc.type = "square";
-          osc.frequency.setValueAtTime(175 + Math.random() * 30, now);
-          osc.frequency.exponentialRampToValueAtTime(42, now + 0.11);
-          gain.gain.setValueAtTime(0.5, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.11);
-          nGain.gain.setValueAtTime(0.65, now);
-          nGain.gain.exponentialRampToValueAtTime(0.01, now + 0.11);
+          // SVD: kuchli snayper + uzoq aks-sado
+          playTone("sawtooth", 240, 32, 0.32, 0.85);
+          playNoiseBurst(0.28, 3800, 0.95);
+          playNoiseBurst(0.45, 900, 0.35);
+        } else if (wKey === "rpg7") {
+          // RPG-7: uchish + katta portlash
+          playNoiseBurst(0.28, 1200, 0.55);
+          playTone("sawtooth", 110, 22, 0.65, 0.95, 0.08);
+          playNoiseBurst(0.7, 650, 0.95);
+        } else if (wKey === "grenade") {
+          // Granata: siring + chuqur portlash
+          playTone("sine", 950, 620, 0.06, 0.25);
+          playTone("sawtooth", 95, 20, 0.6, 0.95, 0.14);
+          playNoiseBurst(0.65, 500, 0.9);
         }
-
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        noise.connect(nGain); nGain.connect(audioCtx.destination);
-        osc.start(now); osc.stop(now + 0.52);
-        noise.start(now);
       } catch (e) {}
     }
 
@@ -898,7 +977,9 @@
       updateAmmoUI();
       play5DSound(currentWeapon);
 
-      if (navigator.vibrate) navigator.vibrate(currentWeapon === "rpg7" ? 130 : 35);
+      if (navigator.vibrate) {
+        navigator.vibrate((currentWeapon === "rpg7" || currentWeapon === "grenade") ? 140 : currentWeapon === "svd" ? 80 : 32);
+      }
 
       const stage = document.getElementById("weapon-stage");
       stage.classList.remove("recoil-kick");
@@ -927,7 +1008,7 @@
 
     function startAutoFire() {
       fireOnce();
-      if (fireMode === "AUTO") {
+      if (WEAPONS[currentWeapon].hasAuto && fireMode === "AUTO") {
         stopAutoFire();
         autoInterval = setInterval(fireOnce, WEAPONS[currentWeapon].rate);
       }
