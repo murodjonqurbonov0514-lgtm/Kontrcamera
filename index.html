@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kontrcamera 5D AR</title>
+  <title>Kontrcamera 5D AR — CS Edition</title>
 
   <!-- Firebase Compat SDK -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -23,7 +23,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #090b0f;
+      background: #07090d;
       font-family: system-ui, -apple-system, sans-serif;
       color: #fff;
     }
@@ -39,28 +39,29 @@
     }
 
     .thermal-mode {
-      filter: invert(1) hue-rotate(180deg) saturate(3.8) contrast(1.9) brightness(1.05);
+      filter: invert(1) hue-rotate(180deg) saturate(4) contrast(2) brightness(1.05);
     }
 
     .night-vision {
-      filter: sepia(1) hue-rotate(70deg) saturate(3.5) contrast(1.6) brightness(0.95);
+      filter: sepia(1) hue-rotate(70deg) saturate(3.8) contrast(1.7) brightness(0.95);
     }
 
     #hit-flash {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle, rgba(255,0,0,0.15) 0%, rgba(255,0,0,0.75) 100%);
+      background: radial-gradient(circle, rgba(255,0,0,0.18) 0%, rgba(255,0,0,0.82) 100%);
       opacity: 0;
       pointer-events: none;
       z-index: 45;
       transition: opacity 0.12s ease;
     }
 
+    /* Kirish oynasi */
     #lobby {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: linear-gradient(180deg, rgba(8,12,20,0.95), rgba(16,24,36,0.98));
+      background: radial-gradient(circle at top, #182232 0%, #090c12 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -70,11 +71,18 @@
     }
 
     #lobby h1 {
-      margin: 0 0 6px;
-      font-size: 28px;
+      margin: 0 0 4px;
+      font-size: 30px;
       letter-spacing: 2px;
       color: #00ff9d;
-      text-shadow: 0 0 18px rgba(0,255,157,0.45);
+      text-shadow: 0 0 20px rgba(0,255,157,0.5);
+    }
+
+    #lobby .subtitle {
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: #ffab00;
+      margin-bottom: 10px;
     }
 
     #lobby input, #lobby select, #lobby button {
@@ -97,10 +105,10 @@
     #start-btn {
       background: linear-gradient(135deg, #00c853, #00e676);
       color: #001f0c;
-      font-weight: 800;
+      font-weight: 900;
       border: none;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0,230,118,0.35);
+      box-shadow: 0 6px 24px rgba(0,230,118,0.4);
     }
 
     #hud {
@@ -124,17 +132,17 @@
     }
 
     .stat-box {
-      background: rgba(0,0,0,0.6);
-      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(0,0,0,0.68);
+      border: 1px solid rgba(255,255,255,0.22);
       border-radius: 10px;
-      padding: 6px 10px;
+      padding: 7px 11px;
       font-size: 13px;
       line-height: 1.4;
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(5px);
     }
 
     .hp-bar {
-      width: 110px;
+      width: 115px;
       height: 8px;
       background: rgba(255,255,255,0.2);
       border-radius: 4px;
@@ -157,7 +165,7 @@
     }
 
     .mini-btn {
-      background: rgba(0,0,0,0.65);
+      background: rgba(0,0,0,0.72);
       color: #fff;
       border: 1px solid rgba(255,255,255,0.3);
       border-radius: 8px;
@@ -185,7 +193,7 @@
     }
 
     .target-chip {
-      background: rgba(0,0,0,0.65);
+      background: rgba(0,0,0,0.7);
       border: 1px solid rgba(255,255,255,0.25);
       border-radius: 20px;
       padding: 5px 10px;
@@ -195,10 +203,11 @@
     }
 
     .target-chip.selected {
-      background: rgba(255,40,40,0.85);
+      background: rgba(255,40,40,0.9);
       border-color: #fff;
     }
 
+    /* CS uslubidagi + pritsel */
     #crosshair-wrap {
       position: fixed;
       top: 50%;
@@ -210,18 +219,18 @@
     }
 
     #crosshair {
-      font-size: 46px;
-      font-weight: 300;
+      font-size: 38px;
+      font-weight: 400;
       line-height: 1;
       color: #00ff66;
-      text-shadow: 0 0 10px rgba(0,255,102,0.8);
-      transition: color 0.1s, transform 0.1s;
+      text-shadow: 0 0 8px rgba(0,255,102,0.9);
+      transition: color 0.08s, transform 0.08s;
     }
 
     #crosshair.locked {
       color: #ff1744;
       transform: scale(1.25);
-      text-shadow: 0 0 16px rgba(255,23,68,1);
+      text-shadow: 0 0 18px rgba(255,23,68,1);
     }
 
     #lock-label {
@@ -233,19 +242,19 @@
       text-shadow: 0 1px 4px #000;
     }
 
+    /* === COUNTER-STRIKE FIRST-PERSON QUROL SAHNASI === */
     #weapon-stage {
       position: fixed;
-      bottom: -8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 240px;
-      height: 190px;
+      bottom: -24px;
+      right: -18px;
+      width: 390px;
+      max-width: 96vw;
+      height: 290px;
       pointer-events: none;
       z-index: 20;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      filter: drop-shadow(0 12px 24px rgba(0,0,0,0.85));
+      transform-origin: bottom right;
+      filter: drop-shadow(-8px 18px 28px rgba(0,0,0,0.95));
+      animation: weaponBreath 2.6s ease-in-out infinite;
     }
 
     #weapon-stage svg {
@@ -256,24 +265,30 @@
 
     #weapon-stage svg.active { display: block; }
 
+    @keyframes weaponBreath {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(-5px, 6px) rotate(-0.7deg); }
+    }
+
     .recoil-kick {
-      animation: kickBack 0.11s cubic-bezier(0.2, 0.8, 0.2, 1);
+      animation: csRecoil 0.095s cubic-bezier(0.15, 0.85, 0.25, 1) !important;
     }
 
-    @keyframes kickBack {
-      0% { transform: translate(-50%, 0) scale(1); }
-      30% { transform: translate(-50%, 24px) scale(1.08) rotate(-2deg); }
-      100% { transform: translate(-50%, 0) scale(1); }
+    @keyframes csRecoil {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      35% { transform: translate(22px, 30px) scale(1.08) rotate(-4.5deg); }
+      100% { transform: translate(0, 0) scale(1) rotate(0deg); }
     }
 
+    /* Olov (Muzzle Flash) */
     #muzzle-flash {
       position: fixed;
-      bottom: 130px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 96px;
-      height: 96px;
-      background: radial-gradient(circle, #fff 0%, #ffeb3b 30%, #ff5722 60%, transparent 78%);
+      top: 47%;
+      left: 52%;
+      transform: translate(-50%, -50%);
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, #fff 0%, #fff176 22%, #ff9800 50%, #ff3d00 68%, transparent 78%);
       border-radius: 50%;
       opacity: 0;
       pointer-events: none;
@@ -297,15 +312,15 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      max-width: 165px;
+      max-width: 168px;
     }
 
     #weapon-select {
-      background: rgba(0,0,0,0.75);
+      background: rgba(0,0,0,0.8);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.3);
+      border: 1px solid rgba(255,255,255,0.35);
       border-radius: 8px;
-      padding: 6px 8px;
+      padding: 7px 8px;
       font-size: 12px;
     }
 
@@ -315,12 +330,12 @@
       width: 92px;
       height: 92px;
       border-radius: 50%;
-      border: 4px solid rgba(255,255,255,0.85);
+      border: 4px solid rgba(255,255,255,0.9);
       background: radial-gradient(circle, #ff5252 0%, #b71c1c 100%);
       color: #fff;
       font-weight: 900;
       font-size: 15px;
-      box-shadow: 0 0 24px rgba(255,23,68,0.6);
+      box-shadow: 0 0 26px rgba(255,23,68,0.65);
       cursor: pointer;
     }
 
@@ -330,7 +345,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(120, 0, 0, 0.85);
+      background: rgba(120, 0, 0, 0.88);
       z-index: 90;
       flex-direction: column;
       align-items: center;
@@ -352,10 +367,10 @@
 
     #toast {
       position: fixed;
-      top: 40%;
+      top: 38%;
       left: 50%;
       transform: translate(-50%, -50%);
-      background: rgba(0,0,0,0.85);
+      background: rgba(0,0,0,0.88);
       padding: 10px 18px;
       border-radius: 10px;
       font-weight: 700;
@@ -375,6 +390,7 @@
 
   <div id="lobby">
     <h1>KONTRCAMERA 5D</h1>
+    <div class="subtitle">COUNTER-STRIKE AR EDITION</div>
     <input id="player-name" type="text" placeholder="Ismingiz (masalan: Murodjon)" maxlength="16" />
     <input id="room-code" type="text" placeholder="Xona kodi (masalan: 777)" value="777" maxlength="12" />
     <select id="team-select">
@@ -413,51 +429,94 @@
 
     <div id="muzzle-flash"></div>
 
+    <!-- REALISTIK CS FIRST-PERSON QUROLLAR -->
     <div id="weapon-stage">
-      <svg id="svg-ak74" class="active" viewBox="0 0 220 200">
-        <rect x="98" y="25" width="24" height="55" rx="6" fill="#2c2f36" stroke="#111" stroke-width="2"/>
-        <circle cx="110" cy="30" r="8" fill="#15171a" stroke="#555" stroke-width="2"/>
-        <rect x="92" y="75" width="36" height="65" rx="6" fill="#8b5a2b" stroke="#3e2712" stroke-width="2"/>
-        <rect x="86" y="130" width="48" height="70" rx="8" fill="#20242a" stroke="#0d0f12" stroke-width="2"/>
-        <rect x="103" y="55" width="14" height="18" fill="#ff9800" opacity="0.4"/>
+      <!-- AK-74 (First-Person CS Style) -->
+      <svg id="svg-ak74" class="active" viewBox="0 0 420 300">
+        <defs>
+          <linearGradient id="akMetal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#4e5662"/>
+            <stop offset="50%" stop-color="#22262d"/>
+            <stop offset="100%" stop-color="#0f1115"/>
+          </linearGradient>
+          <linearGradient id="akWood" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#b56c35"/>
+            <stop offset="50%" stop-color="#87481c"/>
+            <stop offset="100%" stop-color="#4f260b"/>
+          </linearGradient>
+          <linearGradient id="glove" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2d3138"/>
+            <stop offset="100%" stop-color="#14161a"/>
+          </linearGradient>
+        </defs>
+        <!-- O'ng qo'l/qo'lqop -->
+        <path d="M275 190 L370 295 L420 295 L420 230 L325 165 Z" fill="url(#glove)"/>
+        <!-- Qurol stvoli va korpusi -->
+        <path d="M138 64 L166 56 L295 168 L260 198 Z" fill="url(#akMetal)" stroke="#090a0c" stroke-width="2"/>
+        <!-- Yog'och qo'ndoq / tsevye -->
+        <path d="M170 86 L205 74 L268 128 L235 156 Z" fill="url(#akWood)" stroke="#381a06" stroke-width="2"/>
+        <path d="M278 184 L322 152 L410 218 L368 268 Z" fill="url(#akWood)" stroke="#381a06" stroke-width="2"/>
+        <!-- Magazin (Rojok) -->
+        <path d="M235 170 Q208 228 192 272 L228 282 Q245 232 268 192 Z" fill="url(#akWood)" stroke="#331806" stroke-width="2"/>
+        <!-- Nishon (Mushka) -->
+        <path d="M136 62 L148 42 L156 46 L146 66 Z" fill="#181b20"/>
+        <!-- Metall yaltiroqligi -->
+        <line x1="168" y1="68" x2="288" y2="170" stroke="#7d8898" stroke-width="2" opacity="0.7"/>
       </svg>
 
-      <svg id="svg-glock" viewBox="0 0 220 200">
-        <rect x="90" y="65" width="40" height="38" rx="4" fill="#2b2d30" stroke="#000" stroke-width="2"/>
-        <circle cx="110" cy="80" r="9" fill="#0d0d0d" stroke="#666" stroke-width="2"/>
-        <rect x="94" y="103" width="32" height="97" rx="5" fill="#1b1d20" stroke="#000" stroke-width="2"/>
+      <!-- Glock 17 -->
+      <svg id="svg-glock" viewBox="0 0 420 300">
+        <defs>
+          <linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#484e57"/>
+            <stop offset="100%" stop-color="#17191d"/>
+          </linearGradient>
+        </defs>
+        <path d="M255 180 L330 295 L420 295 L420 220 L315 160 Z" fill="#23262b"/>
+        <path d="M160 88 L225 68 L315 148 L268 188 Z" fill="url(#gMetal)" stroke="#000" stroke-width="2"/>
+        <path d="M255 160 L300 132 L348 220 L296 248 Z" fill="#1b1d21" stroke="#000" stroke-width="2"/>
+        <line x1="170" y1="90" x2="298" y2="152" stroke="#8c96a6" stroke-width="2" opacity="0.65"/>
       </svg>
 
-      <svg id="svg-m9" viewBox="0 0 220 200">
-        <rect x="92" y="58" width="36" height="44" rx="10" fill="#455a64" stroke="#111" stroke-width="2"/>
-        <circle cx="110" cy="74" r="10" fill="#111" stroke="#90a4ae" stroke-width="2"/>
-        <rect x="95" y="102" width="30" height="98" rx="6" fill="#263238" stroke="#000" stroke-width="2"/>
+      <!-- Beretta M9 -->
+      <svg id="svg-m9" viewBox="0 0 420 300">
+        <path d="M255 185 L335 295 L420 295 L420 218 L318 162 Z" fill="#222"/>
+        <path d="M148 80 L218 58 L316 146 L266 184 Z" fill="#455a64" stroke="#111" stroke-width="2"/>
+        <path d="M258 162 L302 136 L345 225 L292 250 Z" fill="#263238" stroke="#000" stroke-width="2"/>
+        <line x1="160" y1="82" x2="298" y2="148" stroke="#b0bec5" stroke-width="2.5" opacity="0.7"/>
       </svg>
 
-      <svg id="svg-pm" viewBox="0 0 220 200">
-        <rect x="95" y="72" width="30" height="36" rx="8" fill="#37474f" stroke="#111" stroke-width="2"/>
-        <circle cx="110" cy="84" r="7" fill="#0a0a0a" stroke="#78909c" stroke-width="2"/>
-        <rect x="96" y="108" width="28" height="92" rx="6" fill="#5d4037" stroke="#2c1d18" stroke-width="2"/>
+      <!-- Makarov PM -->
+      <svg id="svg-pm" viewBox="0 0 420 300">
+        <path d="M260 185 L335 295 L420 295 L420 220 L318 168 Z" fill="#1f2226"/>
+        <path d="M170 96 L226 78 L308 152 L262 186 Z" fill="#37474f" stroke="#111" stroke-width="2"/>
+        <path d="M256 164 L298 138 L342 222 L292 246 Z" fill="#5d4037" stroke="#2c1d18" stroke-width="2"/>
       </svg>
 
-      <svg id="svg-svd" viewBox="0 0 220 200">
-        <circle cx="110" cy="48" r="24" fill="#111" stroke="#546e7a" stroke-width="4"/>
-        <circle cx="110" cy="48" r="16" fill="#00e5ff" opacity="0.25"/>
-        <rect x="98" y="72" width="24" height="58" fill="#263238" stroke="#000" stroke-width="2"/>
-        <rect x="88" y="130" width="44" height="70" rx="6" fill="#6d4c41" stroke="#2e1c16" stroke-width="2"/>
+      <!-- SVD Snayper -->
+      <svg id="svg-svd" viewBox="0 0 420 300">
+        <path d="M275 190 L370 295 L420 295 L420 225 L325 162 Z" fill="#1d2025"/>
+        <path d="M105 42 L138 30 L315 178 L272 208 Z" fill="#263238" stroke="#000" stroke-width="2"/>
+        <!-- Optika -->
+        <ellipse cx="195" cy="92" rx="22" ry="30" transform="rotate(-38 195 92)" fill="#111" stroke="#607d8b" stroke-width="4"/>
+        <ellipse cx="195" cy="92" rx="14" ry="20" transform="rotate(-38 195 92)" fill="#00e5ff" opacity="0.35"/>
+        <path d="M270 186 L318 152 L405 215 L362 262 Z" fill="#6d4c41" stroke="#2e1c16" stroke-width="2"/>
       </svg>
 
-      <svg id="svg-rpg7" viewBox="0 0 220 200">
-        <polygon points="110,10 132,75 88,75" fill="#2e7d32" stroke="#1b5e20" stroke-width="3"/>
-        <rect x="88" y="75" width="44" height="125" rx="10" fill="#4e342e" stroke="#1c110e" stroke-width="3"/>
-        <circle cx="110" cy="75" r="20" fill="#111" opacity="0.6"/>
+      <!-- RPG-7 -->
+      <svg id="svg-rpg7" viewBox="0 0 420 300">
+        <polygon points="105,28 195,82 145,135" fill="#2e7d32" stroke="#1b5e20" stroke-width="3"/>
+        <path d="M150 86 L205 56 L418 228 L358 292 Z" fill="#4e342e" stroke="#1c110e" stroke-width="3"/>
+        <line x1="185" y1="82" x2="390" y2="250" stroke="#795548" stroke-width="3" opacity="0.6"/>
       </svg>
 
-      <svg id="svg-grenade" viewBox="0 0 220 200">
-        <rect x="96" y="58" width="28" height="22" rx="4" fill="#757575" stroke="#111" stroke-width="2"/>
-        <ellipse cx="110" cy="128" rx="42" ry="52" fill="#33691e" stroke="#1b5e20" stroke-width="4"/>
-        <line x1="72" y1="115" x2="148" y2="115" stroke="#1b5e20" stroke-width="4"/>
-        <line x1="72" y1="142" x2="148" y2="142" stroke="#1b5e20" stroke-width="4"/>
+      <!-- Granata -->
+      <svg id="svg-grenade" viewBox="0 0 420 300">
+        <path d="M250 185 L340 295 L420 295 L420 215 L310 150 Z" fill="#23262b"/>
+        <rect x="218" y="88" width="46" height="32" rx="6" fill="#757575" stroke="#111" stroke-width="2"/>
+        <ellipse cx="242" cy="178" rx="58" ry="72" fill="#33691e" stroke="#1b5e20" stroke-width="4"/>
+        <line x1="188" y1="160" x2="296" y2="160" stroke="#1b5e20" stroke-width="5"/>
+        <line x1="190" y1="198" x2="294" y2="198" stroke="#1b5e20" stroke-width="5"/>
       </svg>
     </div>
 
@@ -488,9 +547,7 @@
       };
       firebase.initializeApp(firebaseConfig);
       db = firebase.database();
-    } catch (e) {
-      console.warn("Firebase init xato:", e);
-    }
+    } catch (e) {}
 
     let audioCtx = null;
     try {
@@ -513,10 +570,10 @@
     let isDead = false;
 
     const WEAPONS = {
-      ak74:    { name: "AK-74",       dmg: 22,  maxAmmo: 30, ammo: 30, unlocked: true,  rate: 120 },
-      glock:   { name: "Glock 17",    dmg: 18,  maxAmmo: 17, ammo: 17, unlocked: false, rate: 200 },
-      m9:      { name: "Beretta M9",  dmg: 20,  maxAmmo: 15, ammo: 15, unlocked: false, rate: 210 },
-      pm:      { name: "Makarov PM",  dmg: 24,  maxAmmo: 8,  ammo: 8,  unlocked: false, rate: 260 },
+      ak74:    { name: "AK-74",       dmg: 22,  maxAmmo: 30, ammo: 30, unlocked: true,  rate: 115 },
+      glock:   { name: "Glock 17",    dmg: 18,  maxAmmo: 17, ammo: 17, unlocked: false, rate: 190 },
+      m9:      { name: "Beretta M9",  dmg: 20,  maxAmmo: 15, ammo: 15, unlocked: false, rate: 205 },
+      pm:      { name: "Makarov PM",  dmg: 24,  maxAmmo: 8,  ammo: 8,  unlocked: false, rate: 250 },
       svd:     { name: "SVD Snayper", dmg: 65,  maxAmmo: 10, ammo: 10, unlocked: false, rate: 550 },
       rpg7:    { name: "RPG-7",       dmg: 100, maxAmmo: 1,  ammo: 1,  unlocked: false, rate: 900 },
       grenade: { name: "Granata",     dmg: 85,  maxAmmo: 3,  ammo: 3,  unlocked: false, rate: 800 }
@@ -535,9 +592,7 @@
 
         updateWeaponSelect();
 
-        try {
-          if (audioCtx && audioCtx.state === "suspended") await audioCtx.resume();
-        } catch (e) {}
+        try { if (audioCtx && audioCtx.state === "suspended") await audioCtx.resume(); } catch (e) {}
 
         try {
           const stream = await navigator.mediaDevices.getUserMedia({
@@ -598,8 +653,6 @@
               document.getElementById("dead-overlay").style.display = "flex";
             }
           });
-        } else {
-          showToast("Firebase ulanmadi — oflayn rejim");
         }
 
         setInterval(updateCrosshairLock, 120);
@@ -638,9 +691,7 @@
             roomRef.child(`players/${myPlayerId}`).update({ lat: myLat, lng: myLng });
           }
         },
-        () => {
-          document.getElementById("gps-status").innerText = "GPS o‘chiq";
-        },
+        () => { document.getElementById("gps-status").innerText = "GPS o‘chiq"; },
         { enableHighAccuracy: true, maximumAge: 1000 }
       );
     }
@@ -651,11 +702,8 @@
     }
 
     function handleOrientation(e) {
-      if (typeof e.webkitCompassHeading === "number") {
-        myHeading = e.webkitCompassHeading;
-      } else if (typeof e.alpha === "number") {
-        myHeading = (360 - e.alpha) % 360;
-      }
+      if (typeof e.webkitCompassHeading === "number") myHeading = e.webkitCompassHeading;
+      else if (typeof e.alpha === "number") myHeading = (360 - e.alpha) % 360;
     }
 
     function getBearing(lat1, lng1, lat2, lng2) {
@@ -689,13 +737,9 @@
       let smallest = maxAngle;
       for (const [id, p] of Object.entries(lastPlayersData)) {
         if (id === myPlayerId || !p.lat || !p.lng || (p.hp ?? 100) <= 0) continue;
-        const dist = getDistanceMeters(myLat, myLng, p.lat, p.lng);
-        if (dist > maxDist) continue;
+        if (getDistanceMeters(myLat, myLng, p.lat, p.lng) > maxDist) continue;
         const diff = angleDiff(myHeading, getBearing(myLat, myLng, p.lat, p.lng));
-        if (diff < smallest) {
-          smallest = diff;
-          bestId = id;
-        }
+        if (diff < smallest) { smallest = diff; bestId = id; }
       }
       return bestId;
     }
@@ -705,7 +749,6 @@
       const ch = document.getElementById("crosshair");
       const lbl = document.getElementById("lock-label");
       const activeTarget = aimedTargetId || selectedTargetId;
-
       if (aimedTargetId && lastPlayersData[aimedTargetId]) {
         ch.classList.add("locked");
         lbl.innerText = "NISHON: " + lastPlayersData[aimedTargetId].name;
@@ -799,10 +842,10 @@
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        const noiseBuf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.18, audioCtx.sampleRate);
+        const noiseBuf = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.2, audioCtx.sampleRate);
         const data = noiseBuf.getChannelData(0);
         for (let i = 0; i < data.length; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.05));
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.045));
         }
 
         const noise = audioCtx.createBufferSource();
@@ -811,33 +854,33 @@
 
         if (wKey === "rpg7" || wKey === "grenade") {
           osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(110, now);
-          osc.frequency.exponentialRampToValueAtTime(28, now + 0.45);
-          gain.gain.setValueAtTime(0.9, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
-          nGain.gain.setValueAtTime(0.8, now);
-          nGain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+          osc.frequency.setValueAtTime(115, now);
+          osc.frequency.exponentialRampToValueAtTime(24, now + 0.5);
+          gain.gain.setValueAtTime(0.95, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+          nGain.gain.setValueAtTime(0.85, now);
+          nGain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
         } else if (wKey === "svd") {
           osc.type = "triangle";
-          osc.frequency.setValueAtTime(190, now);
-          osc.frequency.exponentialRampToValueAtTime(42, now + 0.25);
-          gain.gain.setValueAtTime(0.85, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
-          nGain.gain.setValueAtTime(0.75, now);
-          nGain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.exponentialRampToValueAtTime(38, now + 0.28);
+          gain.gain.setValueAtTime(0.9, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+          nGain.gain.setValueAtTime(0.8, now);
+          nGain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
         } else {
           osc.type = "square";
-          osc.frequency.setValueAtTime(160 + Math.random()*30, now);
-          osc.frequency.exponentialRampToValueAtTime(45, now + 0.1);
-          gain.gain.setValueAtTime(0.45, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
-          nGain.gain.setValueAtTime(0.55, now);
-          nGain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+          osc.frequency.setValueAtTime(175 + Math.random() * 30, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.11);
+          gain.gain.setValueAtTime(0.5, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.11);
+          nGain.gain.setValueAtTime(0.65, now);
+          nGain.gain.exponentialRampToValueAtTime(0.01, now + 0.11);
         }
 
         osc.connect(gain); gain.connect(audioCtx.destination);
         noise.connect(nGain); nGain.connect(audioCtx.destination);
-        osc.start(now); osc.stop(now + 0.48);
+        osc.start(now); osc.stop(now + 0.52);
         noise.start(now);
       } catch (e) {}
     }
@@ -864,7 +907,7 @@
 
       const flash = document.getElementById("muzzle-flash");
       flash.style.opacity = "1";
-      setTimeout(() => flash.style.opacity = "0", 65);
+      setTimeout(() => flash.style.opacity = "0", 60);
 
       const targetId = aimedTargetId || selectedTargetId;
       if (targetId && lastPlayersData[targetId] && roomRef) {
@@ -872,10 +915,7 @@
         if ((target.hp ?? 100) <= 0) return;
 
         const newHp = Math.max(0, (target.hp ?? 100) - w.dmg);
-        roomRef.child(`players/${targetId}`).update({
-          hp: newHp,
-          lastHitBy: myName
-        });
+        roomRef.child(`players/${targetId}`).update({ hp: newHp, lastHitBy: myName });
 
         if (newHp <= 0) {
           roomRef.child(`players/${targetId}/deaths`).transaction(d => (d || 0) + 1);
