@@ -28,7 +28,6 @@
       color: #fff;
     }
 
-    /* Screen Shake (RPG / Granata portlashi) */
     body.shake {
       animation: screenShake 0.35s ease-out;
     }
@@ -52,7 +51,7 @@
     }
 
     #camera.scoped {
-      transform: scale(2.1);
+      transform: scale(2.2);
     }
 
     .thermal-mode {
@@ -63,25 +62,36 @@
       filter: sepia(1) hue-rotate(70deg) saturate(3.8) contrast(1.7) brightness(0.95);
     }
 
-    /* SVD Snayper Optika */
+    /* === TUZATILGAN SVD SNAYPER OPTIKASI (KENG VA SHAFFOF) === */
     #scope-overlay {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 28;
       pointer-events: none;
-      background: radial-gradient(circle at center, transparent 34%, rgba(0,0,0,0.98) 35%);
+      background: radial-gradient(circle at center, transparent 0%, transparent 48%, rgba(0, 0, 0, 0.55) 54%, rgba(0, 0, 0, 0.82) 100%);
     }
     #scope-overlay::before, #scope-overlay::after {
       content: "";
       position: absolute;
-      background: rgba(0, 255, 120, 0.7);
+      background: rgba(0, 255, 120, 0.75);
+      box-shadow: 0 0 6px rgba(0, 255, 120, 0.5);
     }
     #scope-overlay::before {
-      left: 50%; top: 0; width: 1px; height: 100%; transform: translateX(-50%);
+      left: 50%; top: 15%; width: 1.5px; height: 70%; transform: translateX(-50%);
     }
     #scope-overlay::after {
-      top: 50%; left: 0; height: 1px; width: 100%; transform: translateY(-50%);
+      top: 50%; left: 10%; height: 1.5px; width: 80%; transform: translateY(-50%);
+    }
+    .scope-ring {
+      position: fixed;
+      top: 50%; left: 50%;
+      width: min(82vw, 82vh);
+      height: min(82vw, 82vh);
+      border: 3px solid rgba(0, 255, 120, 0.55);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: inset 0 0 25px rgba(0,0,0,0.45);
     }
 
     #hit-flash {
@@ -236,7 +246,6 @@
       cursor: not-allowed;
     }
 
-    /* Kill Feed */
     #kill-feed {
       position: fixed;
       top: 124px;
@@ -291,7 +300,6 @@
       border-color: #fff;
     }
 
-    /* Mini Radar */
     #radar {
       position: fixed;
       bottom: 115px;
@@ -357,7 +365,6 @@
       text-shadow: 0 0 18px rgba(255,23,68,1);
     }
 
-    /* Hitmarker (Tekkanini bildiruvchi X) */
     #hitmarker {
       position: fixed;
       top: 50%;
@@ -382,7 +389,7 @@
       text-shadow: 0 1px 4px #000;
     }
 
-    /* === GILZA (SHELL CASING) EFFEKTI === */
+    /* === GILZA EFFEKTI === */
     #shell-layer {
       position: fixed;
       inset: 0;
@@ -405,7 +412,7 @@
       100% { transform: translate(190px, 140px) rotate(720deg) scale(0.75); opacity: 0; }
     }
 
-    /* === QUROL SAHNASI (YANADA KATTAROQ!) === */
+    /* === QUROL SAHNASI === */
     #weapon-stage {
       position: fixed;
       bottom: -36px;
@@ -550,7 +557,7 @@
 <body>
 
   <video id="camera" autoplay playsinline muted></video>
-  <div id="scope-overlay"></div>
+  <div id="scope-overlay"><div class="scope-ring"></div></div>
   <div id="hit-flash"></div>
   <div id="shell-layer"></div>
   <div id="toast"></div>
@@ -716,10 +723,23 @@
     } catch (e) {}
 
     let audioCtx = null;
-    try {
-      const AudioCtor = window.AudioContext || window.webkitAudioContext;
-      if (AudioCtor) audioCtx = new AudioCtor();
-    } catch (e) {}
+    let noiseBuffer = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtor) audioCtx = new AudioCtor();
+      }
+      if (audioCtx && !noiseBuffer) {
+        const len = audioCtx.sampleRate * 1.2;
+        noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+    }
 
     let roomRef = null;
     let myPlayerId = null;
@@ -736,15 +756,17 @@
     let isDead = false;
     let isReloading = false;
     let isScoped = false;
+    let lastShotTime = 0;
 
+    // SVD uchun rate: 900ms (dona-dona otadi!)
     const WEAPONS = {
       ak74:    { name: "AK-74",       dmg: 22,  maxAmmo: 30, ammo: 30, unlocked: true,  rate: 115, hasAuto: true,  reloadMs: 1600, hasShell: true,  img: "images/ak74.png" },
-      glock:   { name: "Glock 17",    dmg: 18,  maxAmmo: 17, ammo: 17, unlocked: false, rate: 190, hasAuto: false, reloadMs: 1200, hasShell: true,  img: "images/glock.png" },
-      m9:      { name: "Beretta M9",  dmg: 20,  maxAmmo: 15, ammo: 15, unlocked: false, rate: 205, hasAuto: false, reloadMs: 1250, hasShell: true,  img: "images/m9.png" },
-      pm:      { name: "Makarov PM",  dmg: 24,  maxAmmo: 8,  ammo: 8,  unlocked: false, rate: 250, hasAuto: false, reloadMs: 1100, hasShell: true,  img: "images/pm.png" },
-      svd:     { name: "SVD Snayper", dmg: 65,  maxAmmo: 10, ammo: 10, unlocked: false, rate: 550, hasAuto: false, reloadMs: 2100, hasShell: true,  img: "images/svd.png" },
-      rpg7:    { name: "RPG-7",       dmg: 100, maxAmmo: 1,  ammo: 1,  unlocked: false, rate: 900, hasAuto: false, reloadMs: 2500, hasShell: false, img: "images/rpg7.png" },
-      grenade: { name: "Granata",     dmg: 85,  maxAmmo: 3,  ammo: 3,  unlocked: false, rate: 800, hasAuto: false, reloadMs: 1500, hasShell: false, img: "images/grenade.png" }
+      glock:   { name: "Glock 17",    dmg: 18,  maxAmmo: 17, ammo: 17, unlocked: false, rate: 210, hasAuto: false, reloadMs: 1200, hasShell: true,  img: "images/glock.png" },
+      m9:      { name: "Beretta M9",  dmg: 20,  maxAmmo: 15, ammo: 15, unlocked: false, rate: 230, hasAuto: false, reloadMs: 1250, hasShell: true,  img: "images/m9.png" },
+      pm:      { name: "Makarov PM",  dmg: 24,  maxAmmo: 8,  ammo: 8,  unlocked: false, rate: 270, hasAuto: false, reloadMs: 1100, hasShell: true,  img: "images/pm.png" },
+      svd:     { name: "SVD Snayper", dmg: 65,  maxAmmo: 10, ammo: 10, unlocked: false, rate: 900, hasAuto: false, reloadMs: 2100, hasShell: true,  img: "images/svd.png" },
+      rpg7:    { name: "RPG-7",       dmg: 100, maxAmmo: 1,  ammo: 1,  unlocked: false, rate: 1000, hasAuto: false, reloadMs: 2500, hasShell: false, img: "images/rpg7.png" },
+      grenade: { name: "Granata",     dmg: 85,  maxAmmo: 3,  ammo: 3,  unlocked: false, rate: 900, hasAuto: false, reloadMs: 1500, hasShell: false, img: "images/grenade.png" }
     };
 
     function updateWeaponVisual(wKey) {
@@ -802,7 +824,7 @@
     function triggerHitmarker() {
       const hm = document.getElementById("hitmarker");
       hm.style.opacity = "1";
-      playTone("sine", 1400, 900, 0.05, 0.35);
+      playTone("sine", 1600, 950, 0.05, 0.35);
       setTimeout(() => hm.style.opacity = "0", 120);
     }
 
@@ -831,6 +853,7 @@
 
     async function startGame() {
       try {
+        initAudio();
         myName = (document.getElementById("player-name").value || "").trim() || "O'yinchi_" + Math.floor(Math.random() * 99);
         const roomCode = (document.getElementById("room-code").value || "").trim().toUpperCase() || "777";
         myTeam = document.getElementById("team-select").value;
@@ -843,8 +866,6 @@
         updateWeaponSelect();
         updateWeaponVisual(currentWeapon);
         updateModeButton();
-
-        try { if (audioCtx && audioCtx.state === "suspended") await audioCtx.resume(); } catch (e) {}
 
         try {
           const stream = await navigator.mediaDevices.getUserMedia({
@@ -938,7 +959,7 @@
       const box = document.getElementById("radar-dots");
       box.innerHTML = "";
       if (myLat === null || myLng === null) return;
-      const maxRange = 100; // metr
+      const maxRange = 100;
 
       for (const [id, p] of Object.entries(lastPlayersData)) {
         if (id === myPlayerId || !p.lat || !p.lng || (p.hp ?? 100) <= 0) continue;
@@ -1137,7 +1158,7 @@
       stage.classList.add("reloading");
       document.getElementById("reload-btn").disabled = true;
       showToast("O‘q solinmoqda...");
-      playTone("square", 300, 120, 0.08, 0.25);
+      playTone("square", 280, 110, 0.07, 0.2);
 
       setTimeout(() => {
         w.ammo = w.maxAmmo;
@@ -1145,7 +1166,7 @@
         stage.classList.remove("reloading");
         document.getElementById("reload-btn").disabled = false;
         isReloading = false;
-        playTone("triangle", 520, 740, 0.09, 0.3);
+        playTone("triangle", 520, 740, 0.08, 0.25);
         showToast("Tayyor!");
       }, w.reloadMs);
     }
@@ -1155,29 +1176,27 @@
       document.getElementById("hud-ammo").innerText = `${w.ammo}/${w.maxAmmo}`;
     }
 
-    function playNoiseBurst(duration, filterFreq, gainVal) {
-      const now = audioCtx.currentTime;
-      const len = Math.floor(audioCtx.sampleRate * duration);
-      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.25));
-      }
+    // === REALISTIK 3 QATLAMLI OVOZ DIZAYNI (Crack + Punch + Echo) ===
+    function playFilteredNoise(filterType, freq, Q, duration, gainVal, delay = 0) {
+      if (!audioCtx || !noiseBuffer) return;
+      const now = audioCtx.currentTime + delay;
       const src = audioCtx.createBufferSource();
-      src.buffer = buf;
+      src.buffer = noiseBuffer;
 
       const filter = audioCtx.createBiquadFilter();
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(filterFreq, now);
+      filter.type = filterType;
+      filter.frequency.setValueAtTime(freq, now);
+      filter.Q.setValueAtTime(Q, now);
 
       const g = audioCtx.createGain();
       g.gain.setValueAtTime(gainVal, now);
-      g.gain.exponentialRampToValueAtTime(0.01, now + duration);
+      g.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
       src.connect(filter);
       filter.connect(g);
       g.connect(audioCtx.destination);
       src.start(now);
+      src.stop(now + duration);
     }
 
     function playTone(type, startFreq, endFreq, duration, gainVal, delay = 0) {
@@ -1189,7 +1208,7 @@
       osc.frequency.setValueAtTime(startFreq, now);
       osc.frequency.exponentialRampToValueAtTime(Math.max(18, endFreq), now + duration);
       g.gain.setValueAtTime(gainVal, now);
-      g.gain.exponentialRampToValueAtTime(0.01, now + duration);
+      g.gain.exponentialRampToValueAtTime(0.001, now + duration);
       osc.connect(g);
       g.connect(audioCtx.destination);
       osc.start(now);
@@ -1197,33 +1216,40 @@
     }
 
     function play5DSound(wKey) {
+      initAudio();
       if (!audioCtx) return;
       try {
-        if (audioCtx.state === "suspended") audioCtx.resume();
         if (wKey === "ak74") {
-          playTone("sawtooth", 190 + Math.random() * 20, 42, 0.13, 0.55);
-          playNoiseBurst(0.16, 2200, 0.85);
+          playFilteredNoise("bandpass", 1450, 0.9, 0.14, 0.95);       // Crack
+          playFilteredNoise("lowpass", 420, 0.7, 0.22, 0.9);         // Punch
+          playTone("sine", 140, 38, 0.11, 0.75);                     // Bass kick
+          playFilteredNoise("lowpass", 900, 0.5, 0.35, 0.22, 0.04);  // Echo
         } else if (wKey === "glock") {
-          playTone("square", 320, 85, 0.08, 0.35);
-          playNoiseBurst(0.09, 3200, 0.6);
+          playFilteredNoise("bandpass", 2400, 1.1, 0.09, 0.8);
+          playTone("sine", 190, 55, 0.07, 0.55);
+          playFilteredNoise("lowpass", 1200, 0.6, 0.18, 0.18, 0.02);
         } else if (wKey === "m9") {
-          playTone("triangle", 260, 68, 0.11, 0.45);
-          playNoiseBurst(0.12, 2600, 0.65);
+          playFilteredNoise("bandpass", 2000, 1.0, 0.11, 0.85);
+          playTone("sine", 165, 48, 0.09, 0.65);
+          playFilteredNoise("lowpass", 1000, 0.5, 0.22, 0.2, 0.02);
         } else if (wKey === "pm") {
-          playTone("square", 210, 58, 0.1, 0.4);
-          playNoiseBurst(0.1, 1600, 0.55);
+          playFilteredNoise("bandpass", 1600, 1.2, 0.1, 0.78);
+          playTone("sine", 150, 44, 0.09, 0.6);
         } else if (wKey === "svd") {
-          playTone("sawtooth", 240, 32, 0.32, 0.85);
-          playNoiseBurst(0.28, 3800, 0.95);
-          playNoiseBurst(0.45, 900, 0.35);
+          // Kuchli snayper o'q ovozi + uzoq aks-sado + zator ovozi
+          playFilteredNoise("bandpass", 1100, 0.8, 0.24, 1.0);       // Kuchli zarba
+          playFilteredNoise("lowpass", 320, 0.8, 0.45, 1.0);         // Og'ir bass
+          playTone("sine", 125, 28, 0.25, 0.95);
+          playFilteredNoise("lowpass", 750, 0.5, 0.85, 0.35, 0.06);  // Uzoq aks-sado
+          playTone("triangle", 620, 420, 0.05, 0.16, 0.38);          // Zator (bolt)
         } else if (wKey === "rpg7") {
-          playNoiseBurst(0.28, 1200, 0.55);
-          playTone("sawtooth", 110, 22, 0.65, 0.95, 0.08);
-          playNoiseBurst(0.7, 650, 0.95);
+          playFilteredNoise("bandpass", 650, 0.8, 0.45, 0.9);        // Raketa chiqishi
+          playFilteredNoise("lowpass", 220, 0.6, 0.95, 1.0, 0.08);   // Portlash
+          playTone("sine", 95, 18, 0.75, 1.0, 0.08);
         } else if (wKey === "grenade") {
-          playTone("sine", 950, 620, 0.06, 0.25);
-          playTone("sawtooth", 95, 20, 0.6, 0.95, 0.14);
-          playNoiseBurst(0.65, 500, 0.9);
+          playTone("sine", 1100, 700, 0.05, 0.2);                    // Cheka
+          playFilteredNoise("lowpass", 260, 0.6, 0.9, 1.0, 0.14);    // Portlash
+          playTone("sine", 85, 18, 0.7, 1.0, 0.14);
         }
       } catch (e) {}
     }
@@ -1231,20 +1257,22 @@
     function fireOnce() {
       if (isDead || isReloading) return;
       const w = WEAPONS[currentWeapon];
+      const now = Date.now();
+      if (now - lastShotTime < w.rate) return; // SVD dona-dona otishi uchun himoya!
+
       if (w.ammo <= 0) {
         showToast("O‘q tugadi! O‘Q SOLISH ni bosing");
         stopAutoFire();
         return;
       }
 
+      lastShotTime = now;
       w.ammo--;
       updateAmmoUI();
       play5DSound(currentWeapon);
 
-      // Gilza chiqarish
       if (w.hasShell && !isScoped) spawnShellCasing();
 
-      // Screen shake (RPG va Granata)
       if (currentWeapon === "rpg7" || currentWeapon === "grenade") {
         document.body.classList.remove("shake");
         void document.body.offsetWidth;
@@ -1252,7 +1280,7 @@
       }
 
       if (navigator.vibrate) {
-        navigator.vibrate((currentWeapon === "rpg7" || currentWeapon === "grenade") ? 140 : currentWeapon === "svd" ? 80 : 32);
+        navigator.vibrate((currentWeapon === "rpg7" || currentWeapon === "grenade") ? 140 : currentWeapon === "svd" ? 85 : 32);
       }
 
       const stage = document.getElementById("weapon-stage");
